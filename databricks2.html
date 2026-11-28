@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databricks Notes: Tables &amp; Volumes</title>
+<style>
+:root{--bg:#0f172a;--panel:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--border:#334155;--accent:#38bdf8;--green:#4ade80}
+@media (prefers-color-scheme: light){:root{--bg:#f8fafc;--panel:#fff;--text:#0f172a;--muted:#475569;--border:#cbd5e1;--accent:#0369a1;--green:#15803d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:32px 16px}
+h1{margin:0 0 20px;font-size:1.8rem}
+h2{margin:28px 0 10px;font-size:1.25rem}
+h2.managed{color:var(--accent)}
+h2.external{color:var(--green)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{padding:9px 12px;border:1px solid var(--border);text-align:left}
+code,pre{font-family:Consolas,"Cascadia Code",monospace}
+pre{margin:0;padding:16px;overflow-x:auto;background:var(--panel);border:1px solid var(--border);border-radius:10px;font-size:.9rem}
+.note{color:var(--muted);font-size:.9rem}
+.tip{margin-top:24px;padding:14px 16px;background:var(--panel);border-left:4px solid var(--accent);border-radius:8px}
+a{color:var(--accent)}
+hr{margin:40px 0;border:0;border-top:2px solid var(--border)}
+ul{padding-left:20px}
+.path{padding:12px;text-align:center;background:var(--panel);border:1px dashed var(--accent);border-radius:10px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📘 Managed vs External Tables</h1>
+
+<div class="scroll">
+<table>
+<tr><th>Point</th><th>🔵 Managed</th><th>🟢 External</th></tr>
+<tr><td>Metadata</td><td>Databricks</td><td>Databricks</td></tr>
+<tr><td>Data</td><td>Databricks-managed storage</td><td>Aapka cloud path (ADLS, S3)</td></tr>
+<tr><td><code>LOCATION</code></td><td>❌</td><td>✅</td></tr>
+<tr><td><code>DROP TABLE</code></td><td>Metadata ❌ Data ❌*</td><td>Metadata ❌ Data ✅</td></tr>
+</table>
+</div>
+<p class="note">*Unity Catalog mein files turant delete nahi hoti; aam taur par 7 din tak <code>UNDROP TABLE</code> possible hai.</p>
+
+<h2 class="managed">🔵 Managed Table</h2>
+<pre><code>-- CREATE: LOCATION nahi hai
+CREATE TABLE emp_managed (
+  id INT,
+  name STRING,
+  salary DOUBLE
+) USING DELTA;
+
+-- INSERT
+INSERT INTO emp_managed VALUES
+  (1, 'Amit', 50000),
+  (2, 'Neha', 65000);
+
+-- SELECT
+SELECT * FROM emp_managed;
+
+-- DROP: metadata + data dono delete*
+DROP TABLE emp_managed;</code></pre>
+
+<h2 class="external">🟢 External Table</h2>
+<pre><code>-- CREATE: LOCATION diya hai
+CREATE TABLE emp_external (
+  id INT,
+  name STRING,
+  salary DOUBLE
+) USING DELTA
+LOCATION 'abfss://&lt;container&gt;@&lt;account&gt;.dfs.core.windows.net/emp/';
+-- AWS example: LOCATION 's3://&lt;bucket&gt;/emp/'
+
+-- INSERT
+INSERT INTO emp_external VALUES
+  (1, 'Amit', 50000),
+  (2, 'Neha', 65000);
+
+-- SELECT
+SELECT * FROM emp_external;
+
+-- DROP: sirf metadata drop, data safe
+DROP TABLE emp_external;</code></pre>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> <code>DROP TABLE</code> par Managed ka data jaata hai*, External ka data rehta hai.</div>
+
+<hr>
+
+<h1>📂 Volumes</h1>
+<p class="note">Video 9: Volumes in Databricks</p>
+
+<p><b>Volume</b> = Unity Catalog mein <b>unstructured / semi-structured files</b> (PDF, image, audio, video) ka logical container, folder jaisa.</p>
+<div class="path"><code>catalog.schema.volume</code></div>
+
+<ul>
+<li><b>Table</b> → structured data | <b>Volume</b> → files</li>
+<li><b>Pehle problem:</b> files raw folders mein bikhri hui; SAS token se zaroorat se zyada access; proper auditing nahi</li>
+<li><b>Fayde:</b> central namespace, access control, auditing, discovery, owner / tags / lineage</li>
+</ul>
+
+<div class="scroll">
+<table>
+<tr><th><code>DROP VOLUME</code></th><th>🔵 Managed</th><th>🟢 External</th></tr>
+<tr><td>Volume (UC se)</td><td>Drop</td><td>Drop</td></tr>
+<tr><td>Files</td><td>Delete**</td><td>Safe</td></tr>
+</table>
+</div>
+<p class="note">**Cloud storage se physical delete turant nahi bhi ho sakta.</p>
+
+<h2>💻 Volume Code</h2>
+<p class="note">Extra: yeh code is video mein nahi tha.</p>
+<pre><code>-- Managed volume
+CREATE VOLUME main.default.my_volume;
+
+-- External volume
+CREATE EXTERNAL VOLUME main.default.ext_volume
+LOCATION 'abfss://&lt;container&gt;@&lt;account&gt;.dfs.core.windows.net/files/';
+
+-- Files dekho
+LIST '/Volumes/main/default/my_volume/';
+
+-- Drop
+DROP VOLUME main.default.my_volume;</code></pre>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> Rows-columns = <b>Table</b>, Files = <b>Volume</b>.</div>
+
+<hr>
+
+<h1>🐍 PySpark Practical Setup</h1>
+<p class="note">Video 11: Introduction to PySpark</p>
+
+<ul>
+<li><b>Notebook:</b> Workspace → folder <code>pyspark_tutorial</code> → new notebook <code>pyspark</code></li>
+<li><b>Compute:</b> by default Serverless</li>
+<li><b>Catalog:</b> UI se <code>development</code> create karo</li>
+<li><b>Upload:</b> <code>files</code> volume → <code>orders</code> directory → orders CSV upload</li>
+<li><b>Next:</b> file read karna aur DataFrame banana</li>
+</ul>
+<div class="path"><code>development (catalog) → data (database) → files (volume) → orders/</code></div>
+
+<h2>💻 Setup Code</h2>
+<pre><code>-- SQL cell (Python notebook mein upar %sql lagao)
+CREATE DATABASE development.data;
+
+CREATE VOLUME development.data.files;</code></pre>
+
+<hr>
+
+<h1>📊 Create DataFrame (CSV)</h1>
+<p class="note">Video 12: Create DataFrame in PySpark</p>
+
+<ul>
+<li><b>Path:</b> Catalog mein file ke paas wale icon par click karo, path cell mein aa jayega</li>
+<li><code>df.show()</code> → text output | <code>display(df)</code> → proper table format</li>
+<li><b>Default:</b> columns <code>_c0, _c1…</code> aur sab data types <b>string</b></li>
+<li><code>header=True</code> → first row column names banti hai</li>
+<li><code>inferSchema=True</code> → data types auto-detect (int, date waghera)</li>
+<li><code>df.printSchema()</code> → column names + data types</li>
+<li><b>Heading:</b> Text cell add karke H1 / H2 / H3 ya bold lagao</li>
+</ul>
+
+<h2>💻 DataFrame Code</h2>
+<pre><code>path = "/Volumes/development/data/files/orders/orders.csv"  # apna path check karo
+
+# 1. Basic read
+df = spark.read.csv(path)
+df.show()
+display(df)
+
+# 2. Header + schema
+df = spark.read.csv(path, header=True, inferSchema=True)
+df.printSchema()
+
+# 3. format + options (CSV, JSON, Parquet... ke liye same style)
+df = spark.read.format("csv") \
+    .options(header=True, inferSchema=True) \
+    .load(path)
+display(df)</code></pre>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> Ek setting → <code>.option()</code>, multiple settings → <code>.options()</code>. <code>header</code> aur <code>inferSchema</code> CSV ke liye yaad rakho.</div>
+
+<hr>
+
+<h1>🗂️ JSON &amp; Parquet Read</h1>
+<p class="note">Video 13: Create DataFrame from JSON &amp; Parquet</p>
+
+<ul>
+<li><b>Upload:</b> <code>files</code> volume ke <code>orders</code> folder mein <code>orders.json</code> aur <code>orders.parquet</code></li>
+<li><b>JSON error:</b> ek record kai lines mein ho to normal read fail ho sakta hai (<code>_corrupt_record</code> error)</li>
+<li><b>Fix:</b> <code>multiLine=True</code> (by default Spark har line par ek JSON record expect karta hai)</li>
+<li><b>Parquet:</b> seedha read; schema file ke andar hi hota hai</li>
+</ul>
+
+<h2>💻 JSON &amp; Parquet Code</h2>
+<pre><code>base = "/Volumes/development/data/files/orders"  # apna path check karo
+
+# JSON: method 1
+df = spark.read.json(f"{base}/orders.json", multiLine=True)
+display(df)
+
+# JSON: method 2
+df = spark.read.format("json") \
+    .option("multiLine", True) \
+    .load(f"{base}/orders.json")
+display(df)
+
+# Parquet
+df = spark.read.parquet(f"{base}/orders.parquet")
+display(df)</code></pre>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> <code>spark.read.&lt;type&gt;(path)</code> ya <code>spark.read.format("&lt;type&gt;").load(path)</code></div>
+
+<hr>
+
+<h1>🎯 select() Transformation</h1>
+<p class="note">Video 14: Select Transformation in PySpark</p>
+
+<ul>
+<li><code>select()</code> → sirf zaroori columns chuno (bade data mein useful)</li>
+<li><b>3 tareeke:</b> column name string, <code>df.column</code>, <code>col("column")</code></li>
+<li><code>col()</code> ke liye <code>pyspark.sql.functions</code> se import chahiye</li>
+<li><code>.alias()</code> → output mein column ka naam badlo</li>
+<li><code>select()</code> naya DataFrame deta hai; original <code>df</code> nahi badalta</li>
+</ul>
+
+<h2>💻 select() Code</h2>
+<pre><code>df = spark.read.parquet("/Volumes/development/data/files/orders/orders.parquet")  # apna path check karo
+
+# 1. Column names
+df.select("order_id", "order_date", "product").show()
+
+# 2. df.column
+display(df.select(df.order_id, df.order_date, df.product))
+
+# 3. col()
+from pyspark.sql.functions import col
+display(df.select(col("order_id"), col("order_date"), col("product")))
+
+# Rename with alias
+df.select(
+    col("order_id"),
+    col("order_date"),
+    col("product").alias("product_name")
+).show()</code></pre>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> Columns chunne ke liye <code>select()</code>, naam badalne ke liye <code>alias()</code>.</div>
+
+<hr>
+
+<h1>🔧 withColumn vs withColumnRenamed</h1>
+<p class="note">Video 15: withColumn vs withColumnRenamed</p>
+
+<div class="scroll">
+<table>
+<tr><th>Function</th><th>Kaam</th></tr>
+<tr><td><code>withColumn(name, expr)</code></td><td>Naya column add karo, ya existing column modify karo</td></tr>
+<tr><td><code>withColumnRenamed(old, new)</code></td><td>Sirf column ka naam badlo</td></tr>
+</table>
+</div>
+
+<ul>
+<li><b>Naya naam</b> → naya column | <b>Existing naam</b> → wahi column replace</li>
+<li><code>lit()</code> → har row mein constant value</li>
+<li><code>col()</code> aur <code>lit()</code> → <code>pyspark.sql.functions</code> se import</li>
+<li>Original <code>df</code> nahi badalta; change rakhna ho to <code>df = df.withColumn(...)</code></li>
+</ul>
+
+<h2>💻 Column Code</h2>
+<pre><code>from pyspark.sql.functions import col, lit
+
+# 1. Naya column: order_id + 100
+display(df.withColumn("id1", col("order_id") + 100))
+
+# 2. Constant column
+display(df.withColumn("state", lit("abc")))
+
+# 3. Existing column modify: order_id - 1
+display(df.withColumn("order_id", col("order_id") - 1))
+
+# 4. Rename: order_id -> id
+display(df.withColumnRenamed("order_id", "id"))</code></pre>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> Value ya logic → <code>withColumn</code>, sirf naam → <code>withColumnRenamed</code>.</div>
+
+<hr>
+
+<h1>🔍 filter() Transformation</h1>
+<p class="note">Video 16: PySpark Filter</p>
+
+<ul>
+<li><code>filter()</code> → condition se rows chuno (SQL ke <code>WHERE</code> jaisa)</li>
+<li><code>&amp;</code> → AND (dono sahi) | <code>|</code> → OR (koi ek sahi)</li>
+<li>⚠️ Har condition ko <b>brackets ( )</b> mein rakho</li>
+<li><code>startswith()</code> / <code>endswith()</code> → shuru ya end ka text match (method names lowercase)</li>
+<li><code>like()</code> → pattern match; <code>%</code> = zero ya zyada characters</li>
+<li>Text matching <b>case-sensitive</b> hai: <code>"Ind"</code> aur <code>"ind"</code> alag hain</li>
+</ul>
+
+<h2>💻 Filter Code</h2>
+<pre><code># df = orders.parquet wala DataFrame
+
+# 1. Ek condition
+display(df.filter(df.payment_method == "Debit Card"))
+
+# 2. AND
+display(df.filter((df.payment_method == "Debit Card") &amp; (df.status == "Completed")))
+
+# 3. OR
+display(df.filter((df.payment_method == "Debit Card") | (df.status == "Completed")))
+
+# 4. Ends with
+display(df.filter(df.payment_method.endswith("Card")))
+
+# 5. Starts with
+display(df.filter(df.payment_method.startswith("C")))
+
+# 6. Contains pattern
+display(df.filter(df.country.like("%Ind%")))   # India, Ind</code></pre>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> <code>filter()</code> rows chunta hai, <code>select()</code> columns.</div>
+
+<hr>
+
+<h1>🧹 distinct vs dropDuplicates</h1>
+<p class="note">Video 17: Distinct vs DropDuplicates</p>
+
+<div class="scroll">
+<table>
+<tr><th>Method</th><th>Duplicate kab maana jayega?</th></tr>
+<tr><td><code>distinct()</code></td><td>Poori row same ho</td></tr>
+<tr><td><code>dropDuplicates()</code></td><td>Bina columns ke: <code>distinct()</code> jaisa</td></tr>
+<tr><td><code>dropDuplicates([cols])</code></td><td>Sirf diye hue columns same ho</td></tr>
+</table>
+</div>
+
+<ul>
+<li>Column names <b>list</b> mein do: <code>["age"]</code></li>
+<li><b>Multiple columns:</b> un sab ka <b>combination</b> same ho, tabhi duplicate (har column alag-alag check nahi hota)</li>
+<li>Output mein baaki columns bhi rehte hain</li>
+<li>Kaunsi duplicate row bachegi, iski guarantee mat maano</li>
+</ul>
+
+<h2>💻 Duplicates Code</h2>
+<pre><code>data = [(1, "Alice", 23), (2, "Bob", 34), (3, "Charlie", 29),
+        (1, "Alice", 23), (2, "Bob", 34), (6, "Alice", 30)]
+columns = ["id", "name", "age"]
+
+df = spark.createDataFrame(data, columns)
+display(df)                               # 6 rows
+
+# Poori row ke basis par
+display(df.distinct())                    # 4 rows
+display(df.dropDuplicates())              # 4 rows
+
+# Ek column
+display(df.dropDuplicates(["age"]))       # 4 rows
+
+# Multiple columns (extra example)
+display(df.dropDuplicates(["name", "age"]))        # 4 rows: dono Alice rehti hain (23, 30)
+display(df.dropDuplicates(["id", "name", "age"]))  # 4 rows
+
+# Compare: sirf name
+display(df.dropDuplicates(["name"]))      # 3 rows</code></pre>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> Poori row → <code>distinct()</code>, chune hue columns → <code>dropDuplicates([...])</code>.</div>
+
+<hr>
+
+<h1>📦 groupBy() Transformation</h1>
+<p class="note">Video 18: PySpark groupBy</p>
+
+<ul>
+<li><code>groupBy()</code> → column ki same values wali rows ka group (SQL ke <code>GROUP BY</code> jaisa)</li>
+<li>Result ke liye <b>aggregation</b> lagao: <code>count</code>, <code>sum</code>, <code>avg</code> (<code>mean</code>), <code>min</code>, <code>max</code></li>
+<li><code>agg()</code> mein dictionary: <code>{'column': 'function'}</code></li>
+</ul>
+
+<div class="scroll">
+<table>
+<tr><th>state</th><th>count</th><th>sum</th><th>avg</th><th>max</th><th>min</th></tr>
+<tr><td>NY</td><td>2</td><td>5000</td><td>2500</td><td>3000</td><td>2000</td></tr>
+<tr><td>CA</td><td>2</td><td>4000</td><td>2000</td><td>2500</td><td>1500</td></tr>
+<tr><td>TX</td><td>2</td><td>4000</td><td>2000</td><td>2200</td><td>1800</td></tr>
+</table>
+</div>
+
+<h2>💻 groupBy Code</h2>
+<pre><code>data = [(1, "Alice", "NY", 2000), (2, "Bob", "CA", 1500),
+        (3, "Charlie", "NY", 3000), (4, "David", "CA", 2500),
+        (5, "Eve", "TX", 1800), (6, "Frank", "TX", 2200)]
+columns = ["id", "name", "state", "salary"]
+
+df = spark.createDataFrame(data, columns)
+display(df)
+
+# Count
+display(df.groupBy('state').count())
+
+# Sum, Average, Max, Min
+display(df.groupBy('state').agg({'salary': 'sum'}))
+display(df.groupBy('state').agg({'salary': 'avg'}))
+display(df.groupBy('state').agg({'salary': 'max'}))
+display(df.groupBy('state').agg({'salary': 'min'}))</code></pre>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> Pehle group, phir aggregate → <code>df.groupBy(col).agg(...)</code></div>
+
+<hr>
+
+<h1>🔗 PySpark Joins</h1>
+<p class="note">Video 19: Joins in PySpark</p>
+
+<p><b>Join</b> = common key (yahan <code>dept_id</code>) par do DataFrames ko combine karna.<br>
+Pehla DataFrame = <b>left</b>, doosra = <b>right</b>.</p>
+
+<div class="scroll">
+<table>
+<tr><th>Join</th><th>Kya milega</th><th>Rows*</th></tr>
+<tr><td><code>inner</code></td><td>Sirf matching rows</td><td>3</td></tr>
+<tr><td><code>left</code></td><td>Left ki sab; right mein match nahi → <code>null</code></td><td>4</td></tr>
+<tr><td><code>right</code></td><td>Right ki sab; left mein match nahi → <code>null</code></td><td>4</td></tr>
+<tr><td><code>outer</code> (full)</td><td>Dono ki sab; no match → <code>null</code></td><td>5</td></tr>
+<tr><td><code>left_semi</code></td><td>Left ki <b>match wali</b> rows, sirf left ke columns</td><td>3</td></tr>
+<tr><td><code>left_anti</code></td><td>Left ki <b>bina match wali</b> rows, sirf left ke columns</td><td>1 (David)</td></tr>
+</table>
+</div>
+<p class="note">*Neeche wale sample data ke liye.</p>
+
+<h2>💻 Join Code</h2>
+<pre><code>emp_data = [(1, "Alice", 1), (2, "Bob", 2),
+            (3, "Charlie", 3), (4, "David", 5)]   # dept 5 match nahi karta
+emp_df = spark.createDataFrame(emp_data, ["emp_id", "name", "dept_id"])
+
+dept_data = [(1, "HR"), (2, "IT"), (3, "Finance"), (4, "Marketing")]
+dept_df = spark.createDataFrame(dept_data, ["dept_id", "dept_name"])
+
+cond = emp_df.dept_id == dept_df.dept_id
+
+emp_df.join(dept_df, cond, "inner").show()
+emp_df.join(dept_df, cond, "left").show()
+emp_df.join(dept_df, cond, "right").show()
+emp_df.join(dept_df, cond, "outer").show()
+emp_df.join(dept_df, cond, "left_semi").show()
+emp_df.join(dept_df, cond, "left_anti").show()
+
+# Extra tip: column name string do, dept_id ek hi baar aayega
+emp_df.join(dept_df, "dept_id", "inner").show()</code></pre>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> <b>Semi</b> = match hai, <b>Anti</b> = match nahi hai; dono mein sirf left ke columns.</div>
+
+<hr>
+
+<h1>➕ PySpark union()</h1>
+<p class="note">Video 20: PySpark UNION</p>
+
+<ul>
+<li><code>union()</code> → do DataFrames ko <b>row-wise</b> jodta hai (neeche append)</li>
+<li><b>Zaroori:</b> same schema: columns ki ginti, data types aur order</li>
+<li>⚠️ PySpark <code>union()</code> duplicates <b>nahi hatata</b> (SQL ke <code>UNION ALL</code> jaisa); <code>unionAll()</code> bhi same kaam karta hai</li>
+<li>Duplicates hatane ke liye <code>.distinct()</code> lagao</li>
+<li><b>Extra:</b> <code>union()</code> columns ko <b>position</b> se jodta hai; order alag ho to <code>unionByName()</code> use karo</li>
+</ul>
+
+<h2>💻 union Code</h2>
+<pre><code>columns = ["id", "name", "dept"]
+
+data1 = [(1, "Alice", "HR"), (2, "Bob", "IT")]
+df1 = spark.createDataFrame(data1, columns)
+
+data2 = [(3, "Charlie", "Finance"), (4, "David", "IT"),
+         (2, "Bob", "IT")]              # duplicate row
+df2 = spark.createDataFrame(data2, columns)
+
+df1.union(df2).show()                   # 5 rows
+df1.union(df2).distinct().show()        # 4 rows
+
+# Extra: column order alag ho
+df3 = df2.select("dept", "name", "id")
+df1.unionByName(df3).show()             # 5 rows, naam se match</code></pre>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> PySpark <code>union()</code> = sab rows; unique chahiye to <code>.distinct()</code>.</div>
+
+<hr>
+
+<h1>🏗️ StructType &amp; StructField</h1>
+<p class="note">Video 21: StructType &amp; StructField</p>
+
+<ul>
+<li>DataFrame ka <b>schema khud define</b> karne ke liye (jaise file mein column names na hon)</li>
+<li><code>StructField(name, type, nullable)</code> → <b>ek column</b> ki definition</li>
+<li><code>StructType([...])</code> → StructFields ki <b>list</b> = poora schema</li>
+<li><code>nullable</code>: <code>True</code> = null allowed, <code>False</code> = null allowed nahi</li>
+<li>Types aur classes <code>pyspark.sql.types</code> se import karo</li>
+</ul>
+
+<h2>💻 Schema Code</h2>
+<pre><code>from pyspark.sql.types import StructType, StructField, StringType, IntegerType
+
+# 1. List data se DataFrame
+schema = StructType([
+    StructField("id", IntegerType(), False),
+    StructField("name", StringType(), True),
+    StructField("age", IntegerType(), True)
+])
+
+data = [(1, "Alice", 30), (2, "Bob", 25), (3, None, 40)]
+df = spark.createDataFrame(data, schema)
+df.show()
+df.printSchema()
+
+# 2. CSV jisme column names nahi hain
+csv_schema = StructType([
+    StructField("id", IntegerType(), False),
+    StructField("name", StringType(), True),
+    StructField("age", IntegerType(), True),
+    StructField("salary", IntegerType(), True)
+])
+
+# header=False: pehli line bhi data hai
+df = spark.read.csv("/Volumes/&lt;catalog&gt;/&lt;schema&gt;/&lt;volume&gt;/employees.csv",
+                    header=False, schema=csv_schema)
+df.printSchema()
+df.show()</code></pre>
+
+<p class="note">⚠️ Video mein CSV ke liye <code>header=True</code> bola gaya hai. Woh tab use karo jab file mein header line ho; bina header wali file mein pehli data row chhoot jayegi.</p>
+<p class="note">File read par <code>nullable=False</code> par bharosa mat karo; Spark columns ko nullable dikha sakta hai.</p>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> <b>StructField</b> = ek column, <b>StructType</b> = poora schema.</div>
+
+<hr>
+
+<h1>🔄 Pivot &amp; Unpivot</h1>
+<p class="note">Video 22: Pivot &amp; Unpivot</p>
+
+<ul>
+<li><b>Pivot</b> → rows ki values ko <b>columns</b> banata hai (har unique value = ek column)</li>
+<li>Pattern: <code>groupBy().pivot().sum()</code></li>
+<li>Jis combination ka data nahi, wahan <code>null</code></li>
+<li><b>Unpivot</b> → multiple columns ko wapas <b>rows</b> banata hai (<code>expr</code> + <code>stack</code>)</li>
+<li><code>stack(n, 'label1', col1, 'label2', col2, ...)</code> → <code>n</code> = kitne columns rows banenge</li>
+<li><code>'Laptop'</code> (quotes) = text value | <code>Laptop</code> (bina quotes) = column ki value</li>
+</ul>
+
+<h2>💻 Pivot &amp; Unpivot Code</h2>
+<pre><code>data = [("North", "Laptop", 10), ("North", "Phone", 20),
+        ("South", "Laptop", 5),  ("South", "Phone", 15),
+        ("West", "Laptop", 7),   ("West", "Tablet", 3)]
+df = spark.createDataFrame(data, ["region", "product", "qty"])
+df.show()
+
+# Pivot: product ki values -> columns
+df1 = df.groupBy("region").pivot("product").sum("qty")
+df1.show()
+
+# Unpivot: columns -> rows
+from pyspark.sql.functions import expr
+
+df2 = df1.select(
+    "region",
+    expr("stack(3, 'Laptop', Laptop, 'Phone', Phone, 'Tablet', Tablet) as (product, qty)")
+)
+df2.show()                          # 9 rows, null wali bhi
+
+# Extra: null rows hatao
+df2.where("qty is not null").show() # 6 rows</code></pre>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> <b>Pivot</b> = rows → columns, <b>Unpivot</b> = columns → rows.</div>
+
+<hr>
+
+<h1>🛠️ UDF (User Defined Function)</h1>
+<p class="note">Video 23: UDF in Databricks</p>
+
+<ul>
+<li><b>UDF</b> → apna Python function jo DataFrame par use ho; baar-baar reuse</li>
+<li><b>Steps:</b> Python function banao → <code>udf(function, returnType)</code> se register → <code>withColumn()</code> mein use karo</li>
+<li>⚠️ UDF <b>mehenga (slow)</b> hota hai; built-in function ho to wahi use karo</li>
+<li><code>None</code> (null) ko function ke andar handle karo</li>
+</ul>
+
+<h2>💻 UDF Code</h2>
+<pre><code>data = [("Alice", "Delhi", 10), ("Bob", "Mumbai", 25),
+        ("Charlie", "Bangalore", 60), ("David", "Pune", None)]
+df = spark.createDataFrame(data, ["name", "city", "age"])
+
+# 1. Python function
+def age_grp(age):
+    if age is None:
+        return "UNKNOWN"
+    elif age &lt; 18:
+        return "MINOR"
+    elif age &gt;= 18 and age &lt; 40:
+        return "ADULT"
+    else:
+        return "SENIOR"          # 40 aur usse upar
+
+# 2. Register
+from pyspark.sql.functions import udf
+from pyspark.sql.types import StringType
+
+age_grp_category = udf(age_grp, StringType())
+
+# 3. Use
+df.withColumn("age_cat", age_grp_category(df.age)).show()</code></pre>
+
+<p class="note">Code ke hisaab se age 40 = SENIOR. Agar 40 ko ADULT rakhna ho to <code>age &lt;= 40</code> likho.</p>
+<p class="note">Extra: har word ka pehla letter capital karne ke liye built-in <code>initcap()</code> hai (video ke is example mein UDF zaroori nahi). SQL mein UDF use karna ho to <code>spark.udf.register()</code>.</p>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> Pehle built-in dhundo; na mile tabhi UDF.</div>
+
+<hr>
+
+<h1>👓 Temporary View</h1>
+<p class="note">Video 24: PySpark Temp View</p>
+
+<ul>
+<li><b>Temp view</b> → DataFrame par <b>virtual table</b>, jisse SQL query likh sakte ho</li>
+<li>Data alag se store nahi hota; catalog mein permanent table nahi banti</li>
+<li>Sirf <b>current session</b> mein dikhta hai; session khatam to view khatam</li>
+<li><code>createOrReplaceTempView("name")</code> → view banao; same naam ho to replace</li>
+<li>Python notebook mein SQL ke liye cell ke upar <code>%sql</code></li>
+<li><b>Use:</b> complex logic reuse, data analysis, data cleaning</li>
+</ul>
+
+<h2>💻 Temp View Code</h2>
+<p class="note">Cell 1 (Python)</p>
+<pre><code>data = [("Alice", 25), ("Bob", 30), ("Charlie", 35)]
+df = spark.createDataFrame(data, ["name", "age"])
+df.createOrReplaceTempView("test")</code></pre>
+<p class="note">Cell 2 (SQL)</p>
+<pre><code>%sql
+SELECT * FROM test;</code></pre>
+<p class="note">Cell 3 (Python): orders file</p>
+<pre><code>df = spark.read.parquet("/Volumes/development/data/files/orders/orders.parquet")  # apna path check karo
+df.createOrReplaceTempView("orders")</code></pre>
+<p class="note">Cell 4 (SQL)</p>
+<pre><code>%sql
+SELECT count(DISTINCT order_id) AS total_orders,
+       min(order_date) AS min_order_date
+FROM orders;</code></pre>
+<p class="note">⚠️ <code>order_date</code> agar string hai to <code>min()</code> text order se compare karega, asli sabse purani date nahi. Pehle date mein convert karo.</p>
+<p class="note">Extra: Python mein hi SQL chalane ke liye:</p>
+<pre><code>spark.sql("SELECT * FROM test").show()</code></pre>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> DataFrame → temp view → SQL.</div>
+
+<hr>
+
+<h1>🪟 Window Functions</h1>
+<p class="note">Video 25: PySpark Window Functions</p>
+
+<p>Har row ko rakhte hue, related rows ke <b>group (window)</b> par calculation.<br>
+<code>partitionBy</code> = group kaise banega | <code>orderBy</code> = group ke andar order</p>
+
+<div class="scroll">
+<table>
+<tr><th>Function</th><th>Kaam</th></tr>
+<tr><td><code>row_number()</code></td><td>Har row ko unique number (tie mein bhi)</td></tr>
+<tr><td><code>rank()</code></td><td>Tie = same rank, agla number <b>skip</b></td></tr>
+<tr><td><code>dense_rank()</code></td><td>Tie = same rank, <b>skip nahi</b></td></tr>
+<tr><td><code>lag(col, 1)</code></td><td><b>Pichhli</b> row ki value</td></tr>
+<tr><td><code>lead(col, 1)</code></td><td><b>Agli</b> row ki value</td></tr>
+</table>
+</div>
+
+<p><b>HR example</b> (salary descending):</p>
+<div class="scroll">
+<table>
+<tr><th>salary</th><th>row_number</th><th>rank</th><th>dense_rank</th><th>lag</th><th>lead</th></tr>
+<tr><td>5200</td><td>1</td><td>1</td><td>1</td><td>null</td><td>5100</td></tr>
+<tr><td>5100</td><td>2</td><td>2</td><td>2</td><td>5200</td><td>5100</td></tr>
+<tr><td>5100</td><td>3</td><td>2</td><td>2</td><td>5100</td><td>5000</td></tr>
+<tr><td>5000</td><td>4</td><td>4</td><td>3</td><td>5100</td><td>null</td></tr>
+</table>
+</div>
+
+<h2>💻 Window Code</h2>
+<p class="note">Yeh chhota sample hai; video ka data bada tha.</p>
+<pre><code>data = [("Pooja", "HR", 5200), ("Anil", "HR", 5100),
+        ("John", "HR", 5100), ("Seema", "HR", 5000),
+        ("Amit", "Sales", 5000), ("Ravi", "Sales", 4800),
+        ("Neha", "Sales", 4800), ("Karan", "Sales", 4700)]
+df = spark.createDataFrame(data, ["name", "dept", "salary"])
+
+from pyspark.sql.window import Window
+from pyspark.sql.functions import col, row_number, rank, dense_rank, lag, lead
+
+w = Window.partitionBy("dept").orderBy(col("salary").desc())
+
+result = (df
+    .withColumn("rn", row_number().over(w))
+    .withColumn("rnk", rank().over(w))
+    .withColumn("dense_rnk", dense_rank().over(w))
+    .withColumn("prev_salary", lag("salary", 1).over(w))
+    .withColumn("next_salary", lead("salary", 1).over(w)))
+result.show()
+
+# SQL wala tareeka
+df.createOrReplaceTempView("employee")
+spark.sql("""
+    SELECT *,
+           row_number() OVER (PARTITION BY dept ORDER BY salary DESC) AS rn
+    FROM employee
+""").show()
+
+# Extra: har dept ki 2nd highest salary (ties ke saath)
+result.where("dense_rnk = 2").show()</code></pre>
+
+<p class="note">Nth highest <b>salary</b> chahiye to <code>dense_rank</code> use karo; <code>row_number</code> tie wali salary ko alag-alag number deta hai. Tie mein kis row ko pehle number milega, yeh fix nahi hota.</p>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> salaries 5200, 5100, 5100, 5000 → row_number <b>1,2,3,4</b> | rank <b>1,2,2,4</b> | dense_rank <b>1,2,2,3</b></div>
+
+<hr>
+
+<h1>📅 date_format()</h1>
+<p class="note">Video 26: PySpark Date Format</p>
+
+<ul>
+<li><code>date_format(column, pattern)</code> → date / timestamp ko chahiye wale format ki <b>string</b> banata hai</li>
+<li>Output date type <b>nahi</b>, <b>string</b> hota hai</li>
+<li>⚠️ Pattern case-sensitive: <code>MM</code> = month, <code>mm</code> = <b>minute</b>; <code>dd</code> = din, <code>DD</code> = saal ka din; saal ke liye <code>yyyy</code></li>
+</ul>
+
+<div class="scroll">
+<table>
+<tr><th>Pattern</th><th>Output (2025-08-23)</th></tr>
+<tr><td><code>yyyy/MM/dd</code></td><td>2025/08/23</td></tr>
+<tr><td><code>yyyy-MMM-dd</code></td><td>2025-Aug-23</td></tr>
+<tr><td><code>yyyy-MMMM-dd</code></td><td>2025-August-23</td></tr>
+<tr><td><code>dd-MM-yyyy</code></td><td>23-08-2025</td></tr>
+<tr><td><code>dd MMMM yyyy</code></td><td>23 August 2025</td></tr>
+</table>
+</div>
+
+<h2>💻 Date Format Code</h2>
+<pre><code>from pyspark.sql.functions import date_format, to_date
+
+data = [(1, "2025-08-23"), (2, "2025-12-05"),
+        (3, "2024-01-01"), (4, "2023-07-15")]
+df = spark.createDataFrame(data, ["id", "date"])
+
+df.select("id", "date", date_format("date", "yyyy/MM/dd")).show()
+df.select("id", "date", date_format("date", "yyyy-MMM-dd")).show()
+df.select("id", "date", date_format("date", "yyyy-MMMM-dd")).show()
+df.select("id", "date", date_format("date", "dd-MM-yyyy")).show()
+df.select("id", "date", date_format("date", "dd MMMM yyyy")).show()
+
+# Extra: input dd-MM-yyyy string ho to pehle to_date()
+df2 = spark.createDataFrame([("23-08-2025",)], ["date"])
+df2.select(date_format(to_date("date", "dd-MM-yyyy"), "dd MMMM yyyy")).show()</code></pre>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> <code>to_date()</code> = string → date | <code>date_format()</code> = date → string</div>
+
+<hr>
+
+<h1>🧩 partitionBy vs repartition vs coalesce</h1>
+<p class="note">Topic 27 · ⚠️ <b>General knowledge notes: yeh video se nahi hain</b> (video dekha nahi gaya).</p>
+
+<div class="scroll">
+<table>
+<tr><th>Point</th><th><code>repartition()</code></th><th><code>coalesce()</code></th><th><code>partitionBy()</code></th></tr>
+<tr><td>Kaam kahan</td><td>Processing mein DataFrame partitions</td><td>Processing mein DataFrame partitions</td><td>Data <b>write</b> karte waqt folders</td></tr>
+<tr><td>Partitions</td><td>Badha ya ghata sakte ho</td><td>Sirf ghata sakte ho</td><td>Column value ke hisaab se folder</td></tr>
+<tr><td>Shuffle</td><td>Full shuffle</td><td>Full shuffle se bachta hai</td><td>Khud data ko column par repartition karne ki demand nahi karta</td></tr>
+<tr><td>Kab use</td><td>Parallelism badhana / data redistribute karna</td><td>Partitions ya output files kam karna</td><td>Jis column par aksar filter lagta hai</td></tr>
+</table>
+</div>
+
+<ul>
+<li><code>coalesce()</code> ke baad partitions ka size uneven ho sakta hai</li>
+<li><code>coalesce(1)</code> bade data par slow ho sakta hai</li>
+<li><code>partitionBy()</code> ke liye bahut zyada unique values wala column (jaise <code>id</code>) mat lo: bahut saare chhote folders / files banenge</li>
+<li>Partition column par filter → Spark sirf zaroori folders padh sakta hai (<b>partition pruning</b>)</li>
+</ul>
+
+<h2>💻 Partition Code</h2>
+<pre><code>from pyspark.sql.functions import spark_partition_id
+
+data = [(1, "NY", 2000), (2, "CA", 1500), (3, "NY", 3000),
+        (4, "CA", 2500), (5, "TX", 1800), (6, "TX", 2200)]
+df = spark.createDataFrame(data, ["id", "state", "salary"])
+
+# repartition: number se ya column se
+df_re = df.repartition(4)
+df_col = df.repartition("state")
+
+# coalesce: partitions kam karo
+df_co = df_re.coalesce(2)
+
+# Kaunsi row kis partition mein hai
+df_re.withColumn("partition_id", spark_partition_id()).show()
+
+# partitionBy: apne volume ka NAYA test folder do
+path = "/Volumes/&lt;catalog&gt;/&lt;schema&gt;/&lt;volume&gt;/partition_demo"
+df.write.partitionBy("state").parquet(path)
+# folders: state=CA/  state=NY/  state=TX/
+
+spark.read.parquet(path).where("state = 'NY'").show()</code></pre>
+
+<p class="note">Folder pehle se ho to yeh write error dega. <code>mode("overwrite")</code> purana data replace karta hai, isliye path check kiye bina use mat karo.</p>
+
+<div class="tip">🧠 <b>Yaad rakho:</b> <b>repartition</b> = reshuffle (up / down) | <b>coalesce</b> = kam karo | <b>partitionBy</b> = disk par folders</div>
+</div>
+</body>
+</html>
