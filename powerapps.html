@@ -28,88 +28,88 @@ ul,ol{padding-left:20px}
 <h1>🎛️ Basic Controls (Canvas App)</h1>
 <p class="note">Video 4</p>
 
-<h2>🚀 App Banana</h2>
-<p><code>make.powerapps.com</code> → Apps → New app → Canvas → naam → <b>Tablet</b> format → Create</p>
+<h2>🚀 Create an App</h2>
+<p><code>make.powerapps.com</code> → Apps → New app → Canvas → name → <b>Tablet</b> format → Create</p>
 
 <h2>🧩 Control Basics</h2>
 <ul>
-<li><b>Control</b> = screen par rakha element. <b>Insert</b> menu se add karo</li>
-<li>Har control ki apni <b>properties</b> hoti hain; sab ki same nahi (jaise Text input mein <code>Default</code> hai, Label mein nahi)</li>
-<li><b>Naam unique</b> hona chahiye. Rename: pencil ✏️ icon, jaise <code>lblFirstName</code></li>
-<li>Formula mein control ko uske <b>naam</b> se refer karte hain</li>
-<li>Copy/paste: <code>Ctrl+C</code>, <code>Ctrl+V</code>. Check: <b>Preview</b> button</li>
+<li>A <b>control</b> is an element on the screen. Add it from the <b>Insert</b> menu</li>
+<li>Each control has its own <b>properties</b>. Not all are the same (Text input has <code>Default</code>, Label does not)</li>
+<li>Each <b>name must be unique</b>. Rename with the pencil ✏️ icon, for example <code>lblFirstName</code></li>
+<li>Formulas refer to a control by its <b>name</b></li>
+<li>Copy and paste: <code>Ctrl+C</code>, <code>Ctrl+V</code>. Use the <b>Preview</b> button to test</li>
 </ul>
 
 <h2>📋 Controls</h2>
 <div class="scroll">
 <table>
-<tr><th>Control</th><th>Kaam</th></tr>
-<tr><td>Text label</td><td>Text dikhana (<code>Text</code> property)</td></tr>
-<tr><td>Text input</td><td>User se text lena (blank chahiye to <code>Default</code> khali)</td></tr>
-<tr><td>Edit form</td><td>Data source jodo → fields apne aap; data collect</td></tr>
-<tr><td>Display form</td><td>Sirf data dikhana</td></tr>
-<tr><td>Gallery</td><td>Repeat hone wale records ki list: vertical, horizontal, flexible height</td></tr>
+<tr><th>Control</th><th>Use</th></tr>
+<tr><td>Text label</td><td>Show text (<code>Text</code> property)</td></tr>
+<tr><td>Text input</td><td>Get text from the user (keep <code>Default</code> empty for a blank box)</td></tr>
+<tr><td>Edit form</td><td>Connect a data source → fields appear automatically; collects data</td></tr>
+<tr><td>Display form</td><td>Only shows data</td></tr>
+<tr><td>Gallery</td><td>List of repeating records: vertical, horizontal, flexible height</td></tr>
 <tr><td>Data table</td><td>Grid format</td></tr>
-<tr><td>Rectangle</td><td>Screen ke sections</td></tr>
-<tr><td>Date picker</td><td>Date chunna</td></tr>
-<tr><td>Button</td><td>Action: formula, data, navigation</td></tr>
-<tr><td>Pen input</td><td>Mouse / touch se likhna</td></tr>
-<tr><td>Drop down</td><td>Options mein se chunna (<code>Items</code>)</td></tr>
-<tr><td>Combo box</td><td>Options <b>search</b> kar sakte hain; data source ke multiple columns</td></tr>
-<tr><td>List box</td><td>List se selection (single / multiple)</td></tr>
-<tr><td>Check box / Radio</td><td>Tick / options mein se ek</td></tr>
+<tr><td>Rectangle</td><td>Make sections on the screen</td></tr>
+<tr><td>Date picker</td><td>Pick a date</td></tr>
+<tr><td>Button</td><td>Actions: formulas, data, navigation</td></tr>
+<tr><td>Pen input</td><td>Write with a mouse or touch</td></tr>
+<tr><td>Drop down</td><td>Pick from options (<code>Items</code>)</td></tr>
+<tr><td>Combo box</td><td>You can <b>search</b> options; can use multiple columns of a data source</td></tr>
+<tr><td>List box</td><td>Pick from a list (single or multiple)</td></tr>
+<tr><td>Check box / Radio</td><td>Tick / pick one option</td></tr>
 <tr><td>Toggle</td><td>On / Off</td></tr>
-<tr><td>Slider / Rating</td><td>Range se value / star rating</td></tr>
-<tr><td>Timer</td><td>Tay time ke baad kaam karwana</td></tr>
+<tr><td>Slider / Rating</td><td>Pick a value from a range / star rating</td></tr>
+<tr><td>Timer</td><td>Run something after a set time</td></tr>
 <tr><td>Rich text editor</td><td>Bold, italic, underline, numbering</td></tr>
-<tr><td>HTML text</td><td>HTML markup render</td></tr>
+<tr><td>HTML text</td><td>Shows HTML markup</td></tr>
 <tr><td>Media</td><td>Image, camera, video, audio, microphone</td></tr>
 <tr><td>Others</td><td>Icons, shapes, charts (column, line, pie), Power BI tile, AI Builder, mixed reality</td></tr>
 </table>
 </div>
-<p class="note">Video ke hisaab se Address input <b>premium</b> hai. Controls ki list aur naam aapke Power Apps version mein alag ho sakte hain.</p>
+<p class="note">As per the video, Address input is <b>premium</b>. The list and names of controls may be different in your Power Apps version.</p>
 
 <h2>🗄️ Data Source + Edit Form</h2>
 <ul>
 <li>Data → <b>Add data</b> → SharePoint / SQL / Excel</li>
-<li>Form ka <code>DataSource</code> set karo (example: Employee Details list) → fields choose karo</li>
-<li>Video mein: layout <b>Horizontal</b>, default mode <b>New</b></li>
+<li>Set the form's <code>DataSource</code> (example: Employee Details list) → choose fields</li>
+<li>In the video: layout <b>Horizontal</b>, default mode <b>New</b></li>
 </ul>
 
 <h2>💻 Code (Power Fx)</h2>
 <p><b>Drop down / Radio → Items</b></p>
 <pre><code>["India", "US", "UK"]     // Drop down
 [1, 2, 3]                 // Radio</code></pre>
-<p><b>Text input ki value Label mein (Label → Text)</b></p>
+<p><b>Show a Text input value in a Label (Label → Text)</b></p>
 <pre><code>TextInput1.Text</code></pre>
-<p class="note">Syntax: <code>ControlName.Property</code>. <code>TextInput1</code> ki jagah apne control ka naam likho. Quotes mein likhoge to wahi fixed text dikhega. Code run karke test nahi kiya.</p>
+<p class="note">Syntax: <code>ControlName.Property</code>. Use your control's name in place of <code>TextInput1</code>. If you put it in quotes, it shows as fixed text. Code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> Control add karo → unique naam do → properties set karo → <code>Naam.Property</code> se value use karo</div>
+<div class="tip">🧠 <b>Remember:</b> Add a control → give a unique name → set properties → use the value with <code>Name.Property</code></div>
 
 <hr>
 <h1>🧮 Power Fx Formulas</h1>
 <p class="note">Video 5</p>
 
 <ul>
-<li><b>Power Fx</b> = Power Platform ki <b>low-code</b> formula language</li>
-<li><b>Excel jaisa</b> (spreadsheet soch): property mein formula likho</li>
-<li><b>Hamesha live:</b> input (jaise slider) badlo → result apne aap update</li>
-<li>Human readable; kai kaam ek line mein (JavaScript mein zyada code)</li>
-<li>Syntax bhool jao → Microsoft docs ka <b>Power Fx formula reference</b> search karo</li>
+<li><b>Power Fx</b> is the <b>low-code</b> formula language of Power Platform</li>
+<li><b>Works like Excel</b> (think of a spreadsheet): you write formulas in properties</li>
+<li><b>Always live:</b> change an input (like a slider) → the result updates automatically</li>
+<li>Easy to read. Many tasks need only one line (JavaScript needs more code)</li>
+<li>Forgot the syntax? Search the <b>Power Fx formula reference</b> in Microsoft docs</li>
 </ul>
 
 <div class="scroll">
 <table>
-<tr><th>Function</th><th>Kya deta hai</th></tr>
-<tr><td><code>Average()</code></td><td>Numbers ka average</td></tr>
+<tr><th>Function</th><th>What it returns</th></tr>
+<tr><td><code>Average()</code></td><td>Average of numbers</td></tr>
 <tr><td><code>User()</code></td><td>Logged-in user: <code>Email</code>, <code>FullName</code>, <code>Image</code></td></tr>
-<tr><td><code>Now()</code></td><td>Current date + time</td></tr>
-<tr><td><code>Today()</code></td><td>Aaj ki date (time 00:00)*</td></tr>
+<tr><td><code>Now()</code></td><td>Current date and time</td></tr>
+<tr><td><code>Today()</code></td><td>Today's date (time 00:00)*</td></tr>
 <tr><td><code>RGBA()</code></td><td>Color: Red, Green, Blue (0–255), Alpha (0–1)</td></tr>
-<tr><td><code>LookUp()</code></td><td>Matching record dhundna (video mein sirf zikr, detail baad mein)</td></tr>
+<tr><td><code>LookUp()</code></td><td>Finds a matching record (only mentioned in this video; details later)</td></tr>
 </table>
 </div>
-<p class="note">*Extra: video mein Today ka sirf naam aaya.</p>
+<p class="note">*Extra: the video only mentions the name of Today.</p>
 
 <h2>💻 Code</h2>
 <p><b>Label → Text</b></p>
@@ -126,33 +126,33 @@ Today()</code></pre>
 <pre><code>RGBA(0, 0, 139, 1)        // dark blue
 RGBA(0, 0, 0, 0)          // transparent (Alpha = 0)
 
-// 3 sliders se live color (docs wala example; control names apne rakho)
+// live color from 3 sliders (example from docs; use your control names)
 RGBA(RedSlider.Value, GreenSlider.Value, BlueSlider.Value, 1)</code></pre>
-<p><b>Extra: date ko format karna</b></p>
+<p><b>Extra: format a date</b></p>
 <pre><code>Text(Now(), "dd-mm-yyyy hh:mm")</code></pre>
-<p class="note">Code run karke test nahi kiya.</p>
+<p class="note">Code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> <code>User()</code> mein brackets, phir dot → <code>User().Email</code>. RGBA mein chautha number = transparency (0 transparent, 1 solid)</div>
+<div class="tip">🧠 <b>Remember:</b> <code>User()</code> needs brackets, then a dot → <code>User().Email</code>. The 4th number in RGBA is transparency (0 = transparent, 1 = solid)</div>
 
 <hr>
 <h1>🔘 Button Control</h1>
 <p class="note">Video 6</p>
 
 <ul>
-<li>Button click par <b>action</b> chalta hai (jaise "Add to cart", "Place order")</li>
-<li><b>Insert → Button</b>. Formula ke bina click se kaam ka kuch nahi hota</li>
-<li><b><code>OnSelect</code></b> (sabse important): click par kya chale</li>
-<li><b><code>Navigate()</code></b>: dusri screen par jana</li>
-<li>Screen banao: <b>blank screen</b> ya <b>duplicate screen</b>, phir rename</li>
-<li>Style: <code>Text</code>, <code>Color</code> (text), <code>Fill</code> (background), Border, <code>Tooltip</code> (mouse hover par text)</li>
+<li>A button click runs an <b>action</b> (like "Add to cart" or "Place order")</li>
+<li><b>Insert → Button</b>. Without a formula, the click does nothing useful</li>
+<li><b><code>OnSelect</code></b> (most important): what runs on click</li>
+<li><b><code>Navigate()</code></b>: go to another screen</li>
+<li>Make a screen: <b>blank screen</b> or <b>duplicate screen</b>, then rename it</li>
+<li>Style: <code>Text</code>, <code>Color</code> (text), <code>Fill</code> (background), Border, <code>Tooltip</code> (text shown on mouse hover)</li>
 </ul>
 
 <div class="scroll">
 <table>
-<tr><th>DisplayMode</th><th>Click?</th><th>Dikhta kaisa</th></tr>
+<tr><th>DisplayMode</th><th>Can click?</th><th>How it looks</th></tr>
 <tr><td><b>Edit</b></td><td>✅</td><td>Normal</td></tr>
-<tr><td><b>View</b></td><td>❌</td><td>Video ke hisaab se disabled jaisa nahi dikhta</td></tr>
-<tr><td><b>Disabled</b></td><td>❌</td><td>Disabled (validation mein useful)</td></tr>
+<tr><td><b>View</b></td><td>❌</td><td>As per the video, it does not look disabled</td></tr>
+<tr><td><b>Disabled</b></td><td>❌</td><td>Disabled (useful for validation)</td></tr>
 </table>
 </div>
 
@@ -161,157 +161,157 @@ RGBA(RedSlider.Value, GreenSlider.Value, BlueSlider.Value, 1)</code></pre>
 <pre><code>Navigate(Screen2)</code></pre>
 <p><b>Screen2 button → OnSelect</b></p>
 <pre><code>Navigate(Screen1)</code></pre>
-<p><b>Extra: pichhli screen + transition</b></p>
+<p><b>Extra: previous screen + transition</b></p>
 <pre><code>Back()
 Navigate(Screen2, ScreenTransition.Fade)</code></pre>
-<p><b>Extra: naam khali ho to Submit button band (Button → DisplayMode)</b></p>
+<p><b>Extra: disable Submit when the name is empty (Button → DisplayMode)</b></p>
 <pre><code>If(IsBlank(TextInput1.Text), DisplayMode.Disabled, DisplayMode.Edit)</code></pre>
-<p class="note">Screen aur control ke naam apne app ke hisaab se rakho. Code run karke test nahi kiya.</p>
+<p class="note">Use your own screen and control names. Code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> <code>OnSelect</code> = click par kya ho; <code>DisplayMode</code> = click ho sakta hai ya nahi (sirf <b>Edit</b> mein)</div>
+<div class="tip">🧠 <b>Remember:</b> <code>OnSelect</code> = what happens on click. <code>DisplayMode</code> = whether you can click (only in <b>Edit</b>)</div>
 
 <hr>
 <h1>📦 Variables</h1>
 <p class="note">Video 7</p>
 
-<p><b>Variable</b> = value store karna (text, number, koi bhi type) aur baad mein use karna.</p>
+<p>A <b>variable</b> stores a value (text, number, any type) so you can use it later.</p>
 
 <div class="scroll">
 <table>
 <tr><th></th><th>Global</th><th>Context (local)</th></tr>
 <tr><td>Function</td><td><code>Set()</code></td><td><code>UpdateContext()</code></td></tr>
-<tr><td>Scope</td><td><b>Poori app</b>, sab screens</td><td><b>Sirf usi screen</b></td></tr>
-<tr><td>Syntax</td><td><code>naam, value</code></td><td><code>{naam: value}</code></td></tr>
+<tr><td>Scope</td><td><b>Whole app</b>, all screens</td><td><b>Only the same screen</b></td></tr>
+<tr><td>Syntax</td><td><code>name, value</code></td><td><code>{name: value}</code></td></tr>
 </table>
 </div>
 <ul>
-<li>Variable tabhi set hota hai jab formula chale (jaise button click)</li>
-<li>Dusri screen par context variable use karoge → error: <b>"Name isn't valid"</b></li>
-<li>Global aur context ke <b>alag naam</b> rakho; proper naming convention</li>
-<li><b>Collection</b> bhi ek concept hai → agle video mein</li>
+<li>A variable gets its value only when the formula runs (like on a button click)</li>
+<li>Using a context variable on another screen gives the error <b>"Name isn't valid"</b></li>
+<li>Use <b>different names</b> for global and context variables; follow a naming style</li>
+<li><b>Collections</b> are another concept → next video</li>
 </ul>
 
 <h2>💻 Code</h2>
 <p><b>Global (Button → OnSelect)</b></p>
 <pre><code>Set(varCountry, "India")</code></pre>
 <p><b>Context (Button → OnSelect)</b></p>
-<pre><code>UpdateContext({varName: "Rahul"})      // naam sample hai</code></pre>
+<pre><code>UpdateContext({varName: "Rahul"})      // sample name</code></pre>
 <p><b>Label → Text</b></p>
 <pre><code>varCountry
 varName</code></pre>
-<p><b>Extra: ek click mein kai kaam, aur value khali karna</b></p>
+<p><b>Extra: many actions in one click, and clearing a value</b></p>
 <pre><code>Set(varCountry, "India"); UpdateContext({varName: "Rahul"})
 
 Set(varCountry, Blank());
 UpdateContext({varName: Blank()})</code></pre>
-<p><b>Extra: dusri screen ko context value bhejna</b></p>
+<p><b>Extra: send a context value to another screen</b></p>
 <pre><code>Navigate(Screen2, ScreenTransition.None, {varName: "Rahul"})</code></pre>
-<p class="note">Last example mein <code>varName</code> Screen2 ka context variable banta hai. Code run karke test nahi kiya.</p>
+<p class="note">In the last example, <code>varName</code> becomes a context variable of Screen2. Code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> <code>Set(x, value)</code> = har jagah; <code>UpdateContext({x: value})</code> = sirf current screen</div>
+<div class="tip">🧠 <b>Remember:</b> <code>Set(x, value)</code> = works everywhere. <code>UpdateContext({x: value})</code> = current screen only</div>
 
 <hr>
 <h1>🗂️ Collections</h1>
 <p class="note">Video 8</p>
 
 <ul>
-<li><b>Collection</b> = items/records ka group = <b>table of records</b> (array of objects jaisa)</li>
-<li>App ke andar <b>locally, temporary</b> data; app refresh → data gayab, dobara initialize karo</li>
-<li>Naam: <code>col...</code> (variable ke liye <code>var...</code>)</li>
-<li>Gallery ki <b><code>Items</code></b> property mein collection do</li>
-<li>Data / columns dekhne ke liye left panel mein collection kholo</li>
-<li>Formula mein <b>red error</b> dikhe → "Edit in formula bar" se check karo (jaise galat collection ka naam)</li>
-<li>Video tip: same naam par structure badla to purana <code>Value</code> column reh gaya → naya naam use kiya</li>
+<li>A <b>collection</b> is a group of items or records = a <b>table of records</b> (like an array of objects)</li>
+<li>It is <b>local, temporary</b> data inside the app. Refresh the app → data is gone, so create it again</li>
+<li>Naming: <code>col...</code> (use <code>var...</code> for variables)</li>
+<li>Put the collection in the gallery's <b><code>Items</code></b> property</li>
+<li>Open the collection in the left panel to see its data and columns</li>
+<li>If a formula shows a <b>red error</b>, use "Edit in formula bar" to check it (for example, a wrong collection name)</li>
+<li>Video tip: after changing the structure under the same name, the old <code>Value</code> column stayed → a new name was used</li>
 </ul>
 
 <div class="scroll">
 <table>
-<tr><th>Function</th><th>Kaam</th></tr>
-<tr><td><code>ClearCollect()</code></td><td>Pehle khali, phir add (duplicate nahi badhte)</td></tr>
-<tr><td><code>Collect()</code></td><td><b>Append</b> (collection na ho to bana deta hai)</td></tr>
-<tr><td><code>Remove()</code></td><td>Diya hua record hatao</td></tr>
-<tr><td><code>RemoveIf()</code></td><td>Condition wale <b>saare</b> records hatao</td></tr>
-<tr><td><code>Clear()</code></td><td>Poori collection khali</td></tr>
-<tr><td><code>First()</code> / <code>Last()</code></td><td>Pehla / aakhri record</td></tr>
-<tr><td><code>FirstN()</code> / <code>LastN()</code></td><td>Pehle / aakhri N records</td></tr>
-<tr><td><code>LookUp()</code></td><td>Condition se match hone wala pehla record</td></tr>
+<tr><th>Function</th><th>Use</th></tr>
+<tr><td><code>ClearCollect()</code></td><td>Empty first, then add (no repeated copies)</td></tr>
+<tr><td><code>Collect()</code></td><td><b>Append</b> (creates the collection if it does not exist)</td></tr>
+<tr><td><code>Remove()</code></td><td>Remove the given record</td></tr>
+<tr><td><code>RemoveIf()</code></td><td>Remove <b>all</b> records that match a condition</td></tr>
+<tr><td><code>Clear()</code></td><td>Empty the whole collection</td></tr>
+<tr><td><code>First()</code> / <code>Last()</code></td><td>First / last record</td></tr>
+<tr><td><code>FirstN()</code> / <code>LastN()</code></td><td>First / last N records</td></tr>
+<tr><td><code>LookUp()</code></td><td>First record that matches a condition</td></tr>
 </table>
 </div>
 
 <h2>💻 Code</h2>
-<p><b>Initialize (Button → OnSelect)</b></p>
+<p><b>Create (Button → OnSelect)</b></p>
 <pre><code>ClearCollect(colCountries, "India", "US", "UK")
 
-Collect(colCountries1, "Germany", "Spain")   // har click par dobara add</code></pre>
-<p><b>Item add karna (➕ icon → OnSelect)</b></p>
+Collect(colCountries1, "Germany", "Spain")   // adds again on every click</code></pre>
+<p><b>Add an item (➕ icon → OnSelect)</b></p>
 <pre><code>Collect(colCountries, "Spain")</code></pre>
-<p><b>Item hatana</b></p>
-<pre><code>// Gallery ke bahar: condition se
+<p><b>Remove items</b></p>
+<pre><code>// Outside the gallery: by condition
 RemoveIf(colCountries, Value = "India")
 
-// Gallery ke bahar: LookUp se
+// Outside the gallery: with LookUp
 Remove(colCountries, LookUp(colCountries, Value = "India"))
 
-// Gallery ke andar 🗑️ icon: usi row ka record
+// 🗑️ icon inside the gallery: record of that row
 Remove(colCountries, ThisItem)
 
-// Sab hatao
+// Remove everything
 Clear(colCountries)</code></pre>
-<p><b>Records padhna</b></p>
+<p><b>Read records</b></p>
 <pre><code>First(colCountries).Value      // Label → Text
 Last(colCountries).Value
 
 FirstN(colCountries, 2)        // Gallery → Items
 LastN(colCountries, 2)</code></pre>
-<p><b>Multiple columns wali collection</b></p>
+<p><b>Collection with multiple columns</b></p>
 <pre><code>ClearCollect(colCountries2,
     {code: "+91", name: "India"},
     {code: "+1",  name: "US"},
     {code: "+44", name: "UK"}
 )
 // Gallery labels: ThisItem.code, ThisItem.name</code></pre>
-<p class="note">Country codes maine real wale likhe hain (video mein kuch dummy the).</p>
-<p><b>Screen → OnVisible</b> (screen par aate hi chalta hai)</p>
+<p class="note">I used real country codes (some codes in the video were dummy ones).</p>
+<p><b>Screen → OnVisible</b> (runs when you open the screen)</p>
 <pre><code>Collect(colCountries2, {code: "+34", name: "Spain"})</code></pre>
-<p class="note">Har visit par Spain dobara add hoga.</p>
-<p><b>Extra: duplicate se bachna</b></p>
+<p class="note">Spain is added again on every visit.</p>
+<p><b>Extra: avoid duplicates</b></p>
 <pre><code>If(IsBlank(LookUp(colCountries2, name = "Spain")),
     Collect(colCountries2, {code: "+34", name: "Spain"})
 )</code></pre>
-<p class="note">Code run karke test nahi kiya.</p>
+<p class="note">Code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> <code>Collect</code> = jodo; <code>ClearCollect</code> = saaf karke jodo; <code>Clear</code> = sab hatao. Text wali list mein column ka naam <code>Value</code> hota hai</div>
+<div class="tip">🧠 <b>Remember:</b> <code>Collect</code> = add. <code>ClearCollect</code> = clear, then add. <code>Clear</code> = remove all. In a simple text list, the column name is <code>Value</code></div>
 
 <hr>
 <h1>🖼️ Gallery</h1>
 <p class="note">Video 9</p>
 
 <ul>
-<li><b>Gallery</b> = <b>repeater</b> control: data ko list / table jaisa dikhana</li>
+<li>A <b>gallery</b> is a <b>repeater</b> control: it shows data like a list or table</li>
 <li><b>Items</b> (data source): collection, SharePoint, Excel, SQL</li>
 <li>Default sample data columns: <code>SampleHeading</code>, <code>SampleText</code>, <code>SampleImage</code></li>
-<li>Sirf <b>pehli row (template)</b> edit karo → change sab rows par lagta hai</li>
-<li>Poori gallery select: neeche khali jagah click → ✏️ edit icon</li>
-<li><code>TemplateSize</code> = har row ki height (extra khali jagah kam karo)</li>
-<li>Column headings: gallery ke <b>upar alag labels</b> rakho; chaho to border do</li>
+<li>Edit only the <b>first row (template)</b> → the change applies to all rows</li>
+<li>To select the whole gallery: click the empty area below → ✏️ edit icon</li>
+<li><code>TemplateSize</code> = height of each row (use it to reduce empty space)</li>
+<li>Column headings: put <b>separate labels above</b> the gallery; add a border if you like</li>
 </ul>
 
 <div class="scroll">
 <table>
-<tr><th>Gallery type</th><th>Kaisi</th></tr>
-<tr><td>Vertical</td><td>Items upar se neeche; default controls aur layout options</td></tr>
-<tr><td><b>Blank vertical</b></td><td>Khali; custom design (video: 95% cases yahi)</td></tr>
-<tr><td>Horizontal / Blank horizontal</td><td>Items side by side (shopping cards jaisa) / bina default controls</td></tr>
-<tr><td>Flexible height (blank bhi)</td><td>Row height content ke hisaab se; text ki length pata na ho tab</td></tr>
+<tr><th>Gallery type</th><th>What it is like</th></tr>
+<tr><td>Vertical</td><td>Items from top to bottom; has default controls and layout options</td></tr>
+<tr><td><b>Blank vertical</b></td><td>Empty; your own design (video: used in 95% of cases)</td></tr>
+<tr><td>Horizontal / Blank horizontal</td><td>Items side by side (like shopping cards) / without default controls</td></tr>
+<tr><td>Flexible height (also blank)</td><td>Row height depends on content; use when text length is unknown</td></tr>
 </table>
 </div>
 
 <div class="scroll">
 <table>
-<tr><th>Keyword</th><th>Matlab</th></tr>
-<tr><td><code>ThisItem</code></td><td>Current row ka record (gallery ke andar)</td></tr>
-<tr><td><code>ThisItem.IsSelected</code></td><td><b>true / false</b>: kya yeh row selected hai (andar)</td></tr>
-<tr><td><code>Gallery1.Selected</code></td><td>Selected row ka record (bahar se padhne ke liye)</td></tr>
+<tr><th>Keyword</th><th>Meaning</th></tr>
+<tr><td><code>ThisItem</code></td><td>Record of the current row (inside the gallery)</td></tr>
+<tr><td><code>ThisItem.IsSelected</code></td><td><b>true / false</b>: is this row selected (inside)</td></tr>
+<tr><td><code>Gallery1.Selected</code></td><td>Record of the selected row (to read from outside)</td></tr>
 </table>
 </div>
 
@@ -320,169 +320,169 @@ LastN(colCountries, 2)</code></pre>
 <pre><code>colCountries2      // Items
 
 100                // TemplateSize</code></pre>
-<p><b>Row ke andar Label → Text</b></p>
+<p><b>Label inside a row → Text</b></p>
 <pre><code>ThisItem.SampleHeading</code></pre>
-<p><b>Row ke andar ➡️ icon → OnSelect</b> (default)</p>
-<pre><code>Select(Parent)     // us row ko select karta hai</code></pre>
-<p><b>Gallery ke bahar Label → Text</b></p>
+<p><b>➡️ icon inside a row → OnSelect</b> (default)</p>
+<pre><code>Select(Parent)     // selects that row</code></pre>
+<p><b>Label outside the gallery → Text</b></p>
 <pre><code>Gallery1.Selected.SampleHeading
 
-Gallery1.Selected.Label1.Text    // row ke control ki value</code></pre>
-<p><b>Selected row highlight (Gallery → TemplateFill)</b></p>
+Gallery1.Selected.Label1.Text    // value of a control in the row</code></pre>
+<p><b>Highlight the selected row (Gallery → TemplateFill)</b></p>
 <pre><code>If(ThisItem.IsSelected, Orange, RGBA(0, 0, 0, 0))</code></pre>
-<p><b>Flexible height (gallery ke andar Label)</b></p>
+<p><b>Flexible height (Label inside the gallery)</b></p>
 <pre><code>true               // AutoHeight</code></pre>
-<p><b>Extra: row select karke detail screen par jana (icon → OnSelect)</b></p>
+<p><b>Extra: select a row and open a detail screen (icon → OnSelect)</b></p>
 <pre><code>Select(Parent); Navigate(DetailScreen)
 
-// DetailScreen ke Label → Text
+// Label on DetailScreen → Text
 Gallery1.Selected.SampleHeading</code></pre>
-<p class="note">Sample columns aur <code>colCountries2</code> alag examples hain: Items badloge to column names bhi badlo. Gallery aur screen ke naam apne rakho. Code run karke test nahi kiya.</p>
+<p class="note">The sample columns and <code>colCountries2</code> are separate examples: if you change Items, change the column names too. Use your own gallery and screen names. Code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> Andar <code>ThisItem</code>, bahar <code>GalleryName.Selected</code>, highlight ke liye <code>ThisItem.IsSelected</code></div>
+<div class="tip">🧠 <b>Remember:</b> Inside use <code>ThisItem</code>, outside use <code>GalleryName.Selected</code>, to highlight use <code>ThisItem.IsSelected</code></div>
 
 <hr>
 <h1>🟩 SharePoint Basics</h1>
-<p class="note">Video 10 (isme code nahi hai)</p>
+<p class="note">Video 10 (no code in this one)</p>
 
 <ul>
-<li>App ko data rakhne ke liye <b>backend</b> chahiye: Power Apps = app, data = SharePoint / SQL / Dataverse</li>
-<li><b>SharePoint</b> = Microsoft ka web-based platform: info + documents share aur manage; aksar <b>intranet</b></li>
+<li>An app needs a <b>backend</b> to keep data: Power Apps = the app, data = SharePoint / SQL / Dataverse</li>
+<li><b>SharePoint</b> is Microsoft's web-based platform to share and manage information and documents; often used as an <b>intranet</b></li>
 <li>Features: lists, libraries, calendars, discussion boards, surveys, tasks, pages/wiki, workflows</li>
-<li>Microsoft 365, Teams, Exchange se integrate; <b>on-premises</b> deploy bhi ho sakta hai</li>
+<li>Works with Microsoft 365, Teams and Exchange; can also be set up <b>on-premises</b></li>
 </ul>
 
-<h2>🌐 Site + List Banana</h2>
+<h2>🌐 Create a Site and List</h2>
 <ul>
-<li><b>Site:</b> lists / libraries ki jagah, team ke saath share</li>
+<li><b>Site:</b> the place for lists and libraries; you share it with your team</li>
 <li>office.com → SharePoint → <b>Create site</b> → Team site / Communication site</li>
-<li><b>List</b> (Excel jaisi rows + columns): Site contents → New → List → Blank list</li>
-<li>Default <b><code>Title</code></b> column; Add column: single line text, multiple lines, number, date, choice, person</li>
+<li><b>List</b> (rows and columns like Excel): Site contents → New → List → Blank list</li>
+<li>It has a default <b><code>Title</code></b> column. Add column types: single line text, multiple lines, number, date, choice, person</li>
 <li>System columns: Created, Created By, Modified, Modified By</li>
-<li>Data: <b>New</b> (form) se add; edit, delete; <b>Grid view</b> mein Excel jaisa edit / paste</li>
-<li>Column <b>default value</b> aur validation set kar sakte ho; column settings: ⋯ / ⚙️ → list settings</li>
-<li><b>Views:</b> same data, alag columns (jaise sirf Full Name); public ya private</li>
+<li>Data: add with <b>New</b> (form); you can edit and delete; <b>Grid view</b> lets you edit and paste like Excel</li>
+<li>You can set a column <b>default value</b> and validation. Column settings: ⋯ / ⚙️ → list settings</li>
+<li><b>Views:</b> same data, different columns (for example, only Full Name); public or private</li>
 </ul>
 
 <h2>📁 List vs Document Library</h2>
 <div class="scroll">
 <table>
 <tr><th></th><th>List</th><th>Document Library</th></tr>
-<tr><td>Kya store</td><td>Records (items)</td><td>Files + folders</td></tr>
-<tr><td>Files</td><td>Item ke <b>attachments</b> (ek item mein kai)</td><td>File khud item hai</td></tr>
-<tr><td>Columns (metadata)</td><td>Har item ke</td><td>Har document ke (jaise expiry date, owner)</td></tr>
+<tr><td>Stores</td><td>Records (items)</td><td>Files and folders</td></tr>
+<tr><td>Files</td><td>As <b>attachments</b> of an item (many per item)</td><td>The file itself is the item</td></tr>
+<tr><td>Columns (metadata)</td><td>For each item</td><td>For each document (like expiry date, owner)</td></tr>
 </table>
 </div>
 
 <h2>⭐ Library Features</h2>
 <ul>
-<li><b>Version history:</b> kisne, kab badla; purana version <b>restore</b></li>
-<li><b>Co-authoring:</b> kai log ek saath edit (jaise Word)</li>
-<li><b>Check out</b> → baaki log edit nahi kar sakte; <b>Check in</b> → dobara sabke liye khula</li>
+<li><b>Version history:</b> who changed it and when; you can <b>restore</b> an old version</li>
+<li><b>Co-authoring:</b> many people edit at the same time (like in Word)</li>
+<li><b>Check out</b> → others cannot edit. <b>Check in</b> → open for everyone again</li>
 </ul>
 
 <h2>🔐 Permissions</h2>
 <ul>
 <li><b>Owner:</b> full control</li>
-<li><b>Member:</b> view + edit, kam privileges</li>
-<li><b>Visitor:</b> sirf read (Extra)</li>
-<li>Library ya item level par bhi permission restrict ho sakti hai</li>
+<li><b>Member:</b> view and edit, fewer rights</li>
+<li><b>Visitor:</b> read only (Extra)</li>
+<li>You can also limit permission on a library or a single item</li>
 </ul>
 
-<p><b>📝 Practice:</b> Employee list banao: First name, Last name, Mobile, Address, Gender.</p>
-<p class="note">Extra: SharePoint technically poora database nahi, collaboration platform hai; Power Apps mein uski <b>list data source</b> ki tarah use hoti hai. Menu ke naam aapke version mein alag ho sakte hain.</p>
+<p><b>📝 Practice:</b> Create an employee list: First name, Last name, Mobile, Address, Gender.</p>
+<p class="note">Extra: Technically, SharePoint is a collaboration platform, not a full database. In Power Apps, its <b>list is used as a data source</b>. Menu names may be different in your version.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> <b>List</b> = records (+ attachments); <b>Library</b> = files (+ metadata + versions)</div>
+<div class="tip">🧠 <b>Remember:</b> <b>List</b> = records (+ attachments). <b>Library</b> = files (+ metadata + versions)</div>
 
 <hr>
-<h1>🔌 Data Sources Add Karna</h1>
+<h1>🔌 Add Data Sources</h1>
 <p class="note">Video 11</p>
 
 <ul>
 <li>Left bar → <b>Data (🛢️) icon</b> → <b>Add data</b></li>
-<li><b>Connector</b> se data source choose karo; <b>Connection</b> = app aur data ke beech login wala link (wrapper / API jaisa)</li>
-<li><b>SharePoint</b> = video / course ka main data source</li>
+<li>Choose the data source with a <b>connector</b>. A <b>connection</b> is the signed-in link between the app and the data (like a wrapper / API)</li>
+<li><b>SharePoint</b> is the main data source in this course</li>
 </ul>
 
 <h2>🟩 SharePoint List / Library</h2>
 <ol>
 <li>Add data → <b>SharePoint</b></li>
-<li>Connection chuno (nahi hai to <b>Add connection</b> → login)</li>
-<li>Site <b>URL</b> paste karo ya Recent sites se chuno</li>
-<li>List / library ✅ (ek ya kai) → <b>Connect</b></li>
+<li>Choose a connection (if none, <b>Add connection</b> → sign in)</li>
+<li>Paste the site <b>URL</b> or pick from Recent sites</li>
+<li>Tick the list or library ✅ (one or more) → <b>Connect</b></li>
 </ol>
 
 <h2>📊 Excel (local file)</h2>
 <ul>
-<li>Data <b>Table format</b> mein hona zaroori (jaise <code>Table1</code>); plain cells nahi dikhenge</li>
-<li>Kai tables hain to ek ya zyada select karo</li>
-<li>Video ka <b>"Import from Excel"</b> = <b>static</b> data (add / update nahi); sirf demo ke liye</li>
-<li>⚠️ Extra: yeh limit imported copy ki hai. OneDrive / SharePoint ki Excel ko <b>Excel Online (Business)</b> connector se jodo to rows add / update ho sakti hain</li>
+<li>Data must be in <b>table format</b> (like <code>Table1</code>). Plain cells will not show</li>
+<li>If there are many tables, select one or more</li>
+<li><b>"Import from Excel"</b> in the video gives <b>static</b> data (no add or update); only for demos</li>
+<li>⚠️ Extra: This limit is for the imported copy. If you connect Excel in OneDrive / SharePoint with the <b>Excel Online (Business)</b> connector, you can add and update rows</li>
 </ul>
 
-<h2>🧰 Aur Sources + CRUD</h2>
+<h2>🧰 Other Sources + CRUD</h2>
 <ul>
-<li>SQL Server, Dataverse, third-party (Gmail, Google Drive) bhi</li>
-<li>Extra: SQL Server aur Dataverse ke liye aam taur par <b>premium license</b> chahiye</li>
-<li><b>CRUD</b> = Create, Read, Update, Delete. Video mein sirf <b>Read</b> hua; delete ke liye <code>Remove()</code> ka zikr, baaki aage</li>
+<li>Also SQL Server, Dataverse and third-party sources (Gmail, Google Drive)</li>
+<li>Extra: SQL Server and Dataverse usually need a <b>premium license</b></li>
+<li><b>CRUD</b> = Create, Read, Update, Delete. The video shows only <b>Read</b>; it mentions <code>Remove()</code> for delete. The rest comes later</li>
 </ul>
 
 <h2>💻 Code</h2>
 <p><b>Gallery → Items</b></p>
-<pre><code>'Employee information'     // SharePoint list (naam mein space → single quotes)
+<pre><code>'Employee information'     // SharePoint list (space in name → single quotes)
 
 Table1                     // Excel table</code></pre>
-<p><b>Extra: delete aur refresh</b></p>
-<pre><code>// Gallery ke andar 🗑️ icon → OnSelect  (asli record delete hota hai!)
+<p><b>Extra: delete and refresh</b></p>
+<pre><code>// 🗑️ icon inside the gallery → OnSelect  (deletes the real record!)
 Remove('Employee information', ThisItem)
 
 // Refresh button → OnSelect
 Refresh('Employee information')</code></pre>
-<p class="note">List ka naam bilkul apne data source jaisa likho. <code>Remove</code> pehle test data par try karo. Code run karke test nahi kiya.</p>
+<p class="note">Write the list name exactly as in your data source. Try <code>Remove</code> on test data first. Code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> Add data → Connector → Connection → Site / file → list ya table chuno → Gallery ke <code>Items</code> mein do</div>
+<div class="tip">🧠 <b>Remember:</b> Add data → Connector → Connection → Site / file → choose list or table → use it in the gallery's <code>Items</code></div>
 
 <hr>
-<h1>📗 Excel se App (3 Screens)</h1>
+<h1>📗 App from Excel (3 Screens)</h1>
 <p class="note">Video 12</p>
 
-<h2>1️⃣ Excel Taiyar Karo</h2>
+<h2>1️⃣ Prepare the Excel File</h2>
 <ul>
 <li>Columns: EmployeeNumber, FirstName, LastName, Gender, DOB, Country</li>
-<li>Data select → <b>Ctrl+T</b> → <b>My table has headers</b> → table naam: <code>EmployeeTable</code></li>
-<li>2 aur tables: <code>CountryTable</code> (column <code>Country</code>), <code>GenderTable</code> (column <code>Gender</code>)</li>
-<li>Excel mein dropdown: Data → <b>Data validation → List</b> (yeh sirf Excel par lagta hai, app par nahi)</li>
-<li>File <b>OneDrive</b> par upload karo</li>
+<li>Select the data → <b>Ctrl+T</b> → <b>My table has headers</b> → table name: <code>EmployeeTable</code></li>
+<li>2 more tables: <code>CountryTable</code> (column <code>Country</code>), <code>GenderTable</code> (column <code>Gender</code>)</li>
+<li>Dropdown in Excel: Data → <b>Data validation → List</b> (this works only in Excel, not in the app)</li>
+<li>Upload the file to <b>OneDrive</b></li>
 </ul>
 
-<h2>2️⃣ App Generate</h2>
+<h2>2️⃣ Generate the App</h2>
 <ul>
-<li>Power Apps home → Excel se app → <b>OneDrive for Business</b> connection → file → <code>EmployeeTable</code> → Connect</li>
-<li><b>Bina code CRUD:</b> ➕ create, ✏️ edit, record click = view, 🗑️ delete, ✔️ save. Changes Excel mein jate hain</li>
-<li>Gallery mein <b>search + sort</b> ready (video mein sort Country par)</li>
-<li>Fields ka order: form control ko drag karo ya <b>Edit fields</b> mein</li>
+<li>Power Apps home → app from Excel → <b>OneDrive for Business</b> connection → file → <code>EmployeeTable</code> → Connect</li>
+<li><b>CRUD without code:</b> ➕ create, ✏️ edit, click a record = view, 🗑️ delete, ✔️ save. Changes go to Excel</li>
+<li>The gallery has <b>search and sort</b> ready (the video sorts on Country)</li>
+<li>Change field order: drag the form control, or use <b>Edit fields</b></li>
 </ul>
 <div class="scroll">
 <table>
-<tr><th>Screen</th><th>Kaam</th></tr>
+<tr><th>Screen</th><th>Use</th></tr>
 <tr><td>Browse</td><td>Gallery list, search, sort</td></tr>
-<tr><td>Detail</td><td>Selected record dekhna</td></tr>
-<tr><td>Edit</td><td>Form se add / edit, <code>SubmitForm()</code> se save</td></tr>
+<tr><td>Detail</td><td>View the selected record</td></tr>
+<tr><td>Edit</td><td>Add or edit with a form; save with <code>SubmitForm()</code></td></tr>
 </table>
 </div>
 
-<h2>3️⃣ Form mein Dropdown</h2>
+<h2>3️⃣ Dropdown in the Form</h2>
 <ol>
-<li>Data → Add data → same Excel se <code>CountryTable</code>, <code>GenderTable</code> jodo</li>
+<li>Data → Add data → add <code>CountryTable</code> and <code>GenderTable</code> from the same Excel file</li>
 <li>Form → <b>Edit fields</b> → Gender → Control type: <b>Allowed values</b></li>
-<li>Data card <b>unlock</b> karo (Advanced tab)</li>
-<li>Card ka <code>AllowedValues</code> = table; dropdown mein dikhne wala column = <code>Gender</code></li>
-<li>Card ka <code>Update</code> = dropdown ki selected value (yahi backend mein save hoti hai)</li>
-<li>Country ke liye bhi same</li>
+<li><b>Unlock</b> the data card (Advanced tab)</li>
+<li>Card's <code>AllowedValues</code> = the table; column shown in the dropdown = <code>Gender</code></li>
+<li>Card's <code>Update</code> = the selected value of the dropdown (this is saved in the backend)</li>
+<li>Do the same for Country</li>
 </ol>
 
 <h2>💻 Code</h2>
-<p><b>Gallery label → Text</b> (naam jodna)</p>
+<p><b>Gallery label → Text</b> (join names)</p>
 <pre><code>ThisItem.FirstName &amp; " " &amp; ThisItem.LastName
 
 Concatenate("Employee Number: ", ThisItem.EmployeeNumber)</code></pre>
@@ -490,48 +490,48 @@ Concatenate("Employee Number: ", ThisItem.EmployeeNumber)</code></pre>
 <pre><code>SubmitForm(EditForm1)</code></pre>
 <p><b>Dropdown setup</b></p>
 <pre><code>GenderTable               // Data card → AllowedValues
-Parent.AllowedValues      // Dropdown → Items (waisa hi rahe)
+Parent.AllowedValues      // Dropdown → Items (keep as it is)
 
 DataCardValue15.Selected.Gender    // Data card → Update
 
-// Country: CountryTable aur .Selected.Country</code></pre>
-<p class="note"><code>EditForm1</code>, <code>DataCardValue15</code> ki jagah apne control ke naam. Column naam bina space ke maine maane hain. Code run karke test nahi kiya.</p>
+// Country: CountryTable and .Selected.Country</code></pre>
+<p class="note">Use your control names in place of <code>EditForm1</code> and <code>DataCardValue15</code>. I have assumed column names without spaces. Code not run or tested.</p>
 
 <h2>⚠️ Common Problems</h2>
 <ul>
-<li><b>"The requested resource is locked":</b> update ke time Excel file khuli mat rakho. Band karke kuch minute (video: 5–10) wait karo. Video mein fix hote hue nahi dikha</li>
-<li>Dropdown khali: <code>AllowedValues</code>, dikhne wala column aur <code>Update</code> teeno check karo</li>
-<li>Extra: app Excel table mein <code>__PowerAppsId__</code> column jodta hai; use delete mat karo</li>
-<li>Extra: naye Power Apps version mein app generate karne ka option aur layout alag dikh sakta hai</li>
+<li><b>"The requested resource is locked":</b> do not keep the Excel file open during updates. Close it and wait a few minutes (video: 5–10). The video does not show the error getting fixed</li>
+<li>Empty dropdown: check all three: <code>AllowedValues</code>, the display column and <code>Update</code></li>
+<li>Extra: the app adds a <code>__PowerAppsId__</code> column to the Excel table. Do not delete it</li>
+<li>Extra: in newer Power Apps versions, the option to generate the app and its layout may look different</li>
 </ul>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> Excel → <b>Table</b> → OneDrive → app generate. Dropdown ke liye: <code>AllowedValues</code> + display column + <code>Update</code></div>
+<div class="tip">🧠 <b>Remember:</b> Excel → <b>Table</b> → OneDrive → generate app. For a dropdown: <code>AllowedValues</code> + display column + <code>Update</code></div>
 
 <hr>
 <h1>👥 Employee Database App: Overview</h1>
-<p class="note">Video 13.1 (isme code nahi hai)</p>
+<p class="note">Video 13.1 (no code in this one)</p>
 
 <h2>🗺️ 4 Parts</h2>
 <ol>
-<li>Requirements + SharePoint list (yeh video)</li>
-<li>Landing screen: saare employees</li>
+<li>Requirements and SharePoint list (this video)</li>
+<li>Landing screen: all employees</li>
 <li>Details screen: CRUD (add, read, update, delete)</li>
 <li>Filter, Search, Sort</li>
 </ol>
 
-<h2>🎯 Requirement</h2>
+<h2>🎯 Requirements</h2>
 <ul>
-<li>Employee data ek jagah <b>centralized</b> aur organized</li>
-<li><b>Record keeping:</b> personal info, contact, job title, department, joining / exit date</li>
-<li><b>Employee khud:</b> apni info dekhe; contact, bank details update kare</li>
+<li>Keep employee data in one <b>central</b>, organized place</li>
+<li><b>Record keeping:</b> personal info, contact, job title, department, joining and exit date</li>
+<li><b>Employee self-service:</b> view own info; update contact and bank details</li>
 </ul>
 
 <h2>🧱 List Schema: <code>Employee Database</code></h2>
-<p><b>List schema</b> = list ke columns aur unke types. Site contents → New → List → Blank list.</p>
+<p><b>List schema</b> = the columns of a list and their types. Site contents → New → List → Blank list.</p>
 <div class="scroll">
 <table>
 <tr><th>Column</th><th>Type</th></tr>
-<tr><td>Title (Mr / Mrs)</td><td>Default single line text; type change nahi kiya, app mein dropdown banayenge</td></tr>
+<tr><td>Title (Mr / Mrs)</td><td>Default single line text; type not changed, a dropdown will be made in the app</td></tr>
 <tr><td>First Name, Middle Name, Last Name</td><td>Single line text</td></tr>
 <tr><td>Date of Birth</td><td>Date (time off)</td></tr>
 <tr><td>Age</td><td>Number</td></tr>
@@ -540,24 +540,24 @@ DataCardValue15.Selected.Gender    // Data card → Update
 <tr><td>Department</td><td>Choice, 5 options (default: none)</td></tr>
 <tr><td>Personal Email, Phone Number</td><td>Single line text</td></tr>
 <tr><td>Employee Number</td><td>Single line text</td></tr>
-<tr><td>Bank Name, Bank Account Number</td><td>Single line text (video: account number, Number bhi ho sakta hai)</td></tr>
-<tr><td>Date of Joining, Date of Exit</td><td>Date (active employee ka exit khali)</td></tr>
+<tr><td>Bank Name, Bank Account Number</td><td>Single line text (video: account number can also be Number)</td></tr>
+<tr><td>Date of Joining, Date of Exit</td><td>Date (exit date is empty for current employees)</td></tr>
 </table>
 </div>
-<p class="note">Choice ke poore options transcript mein nahi hain (example: Software Developer, Information Technology). Apni list paste karo; extra khali choices hata do.</p>
+<p class="note">The full list of choices is not in the transcript (examples: Software Developer, Information Technology). Paste your own list and remove extra empty choices.</p>
 
 <h2>✅ Test</h2>
-<p>SharePoint list ke <b>New</b> form se ek sample employee add karo, taaki agle video ki gallery mein data dikhe.</p>
+<p>Add one sample employee with the <b>New</b> form of the SharePoint list, so the gallery in the next video has data to show.</p>
 
 <h2>💡 Extra Tips</h2>
 <ul>
-<li>Account aur phone number <b>text</b> hi rakho: leading zero aur <code>+</code> safe rehte hain</li>
-<li>Column pehle <b>bina space</b> ke naam se banao (<code>FirstName</code>), baad mein rename: internal naam saaf rehta hai</li>
-<li>Age roz badalti hai; DOB se calculate karna store karne se behtar</li>
-<li>🔒 Bank details aur DOB sensitive hain: list <b>permissions</b> set karo. App mein field chhupana security nahi hai. Practice mein <b>dummy data</b> use karo</li>
+<li>Keep account and phone numbers as <b>text</b>: leading zeros and <code>+</code> stay safe</li>
+<li>First create a column name <b>without spaces</b> (<code>FirstName</code>), then rename it: the internal name stays clean</li>
+<li>Age changes over time, so calculating it from DOB is better than storing it</li>
+<li>🔒 Bank details and DOB are sensitive: set list <b>permissions</b>. Hiding a field in the app is not security. Use <b>dummy data</b> for practice</li>
 </ul>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> App se pehle requirement samjho → list schema banao → sahi column type chuno → sample data se test</div>
+<div class="tip">🧠 <b>Remember:</b> Understand the requirement → make the list schema → choose the right column types → test with sample data</div>
 
 <hr>
 <h1>🏠 Employee App: Landing Screen</h1>
@@ -565,22 +565,22 @@ DataCardValue15.Selected.Gender    // Data card → Update
 
 <h2>🛠️ Steps</h2>
 <ol>
-<li>make.powerapps.com → New <b>Canvas app</b> (Tablet) → naam: Employee Database Application</li>
-<li><code>Screen1</code> rename → <b>Landing Screen</b></li>
+<li>make.powerapps.com → New <b>Canvas app</b> (Tablet) → name: Employee Database Application</li>
+<li>Rename <code>Screen1</code> → <b>Landing Screen</b></li>
 <li>Data → Add data → <b>SharePoint</b> → site → <code>Employee Database</code> list → Connect</li>
-<li><b>Blank vertical gallery</b> → <code>Items</code> = list</li>
-<li>Gallery ke andar Labels: Title, First, Middle, Last Name, DOB, Age, Present aur Permanent Address</li>
-<li>SharePoint mein naya data add kiya → data source ⋯ → <b>Refresh</b></li>
+<li><b>Blank vertical gallery</b> → <code>Items</code> = the list</li>
+<li>Labels inside the gallery: Title, First, Middle, Last Name, DOB, Age, Present and Permanent Address</li>
+<li>After adding new data in SharePoint → data source ⋯ → <b>Refresh</b></li>
 </ol>
 
-<h2>🎨 UI (table jaisa look)</h2>
+<h2>🎨 UI (table-like look)</h2>
 <ul>
-<li>Template height kam karo, gallery ko border do</li>
-<li>Gallery ke labels ek saath select (<b>Ctrl+A</b>) → <code>Width</code> = 150; phir har ek ka <code>X</code> set karo</li>
-<li><b>Headers:</b> gallery ke <b>bahar</b> labels (andar rakhoge to har row mein repeat honge)</li>
-<li>Header labels: background color; sab labels par <code>BorderThickness</code> = 1 aur same <code>BorderColor</code></li>
-<li>Top header: <b>Rectangle</b> + title Label (white, center, bada font, semibold)</li>
-<li>Is video ka focus <b>function</b> hai; UI aage improve hoga</li>
+<li>Reduce the template height and add a border to the gallery</li>
+<li>Select all gallery labels (<b>Ctrl+A</b>) → <code>Width</code> = 150; then set <code>X</code> for each one</li>
+<li><b>Headers:</b> put labels <b>outside</b> the gallery (inside, they repeat in every row)</li>
+<li>Header labels: background color. All labels: <code>BorderThickness</code> = 1 and the same <code>BorderColor</code></li>
+<li>Top header: <b>Rectangle</b> + title Label (white, centered, big font, semibold)</li>
+<li>This video focuses on <b>function</b>; the UI will be improved later</li>
 </ul>
 
 <div class="scroll">
@@ -593,14 +593,14 @@ DataCardValue15.Selected.Gender    // Data card → Update
 <tr><td>Date of Birth</td><td>600</td></tr>
 <tr><td>Age</td><td>750</td></tr>
 <tr><td>Present Address</td><td>900</td></tr>
-<tr><td>Permanent Address</td><td>1050 (width thodi badi)</td></tr>
+<tr><td>Permanent Address</td><td>1050 (a bit wider)</td></tr>
 </table>
 </div>
 
 <h2>💻 Code</h2>
 <p><b>Gallery → Items</b></p>
 <pre><code>'Employee Database'</code></pre>
-<p><b>Row ke Labels → Text</b> (har line alag label)</p>
+<p><b>Row Labels → Text</b> (each line is a separate label)</p>
 <pre><code>ThisItem.Title
 ThisItem.'First Name'
 ThisItem.'Middle Name'
@@ -612,12 +612,12 @@ ThisItem.'Permanent Address'</code></pre>
 <p><b>Extra: date format, choice column, header alignment</b></p>
 <pre><code>Text(ThisItem.'Date of Birth', "dd-mmm-yyyy")
 
-ThisItem.'Job Title'.Value        // Choice column mein .Value
+ThisItem.'Job Title'.Value        // use .Value for a Choice column
 
-lblFirstName.Width                // header Label → Width (row label ka naam)</code></pre>
-<p class="note">Column ke naam bilkul apni list jaise hone chahiye; <code>ThisItem.</code> likh kar suggestions se chuno. Code run karke test nahi kiya.</p>
+lblFirstName.Width                // header Label → Width (name of the row label)</code></pre>
+<p class="note">Column names must match your list exactly. Type <code>ThisItem.</code> and pick from the suggestions. Code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> Data jodo → Blank vertical gallery → <code>Items</code> → row mein labels; <b>headers gallery ke bahar</b></div>
+<div class="tip">🧠 <b>Remember:</b> Add data → Blank vertical gallery → <code>Items</code> → labels in the row; <b>headers go outside the gallery</b></div>
 
 <hr>
 <h1>✏️ Employee App: CRUD</h1>
@@ -625,19 +625,19 @@ lblFirstName.Width                // header Label → Width (row label ka naam)<
 
 <h2>🖥️ Details Screen</h2>
 <ul>
-<li>Naya blank screen → <b>Employee Details Screen</b>; header (rectangle + title) copy-paste</li>
-<li>Screen ke naam clear rakho, taaki pehchaan aasaan ho</li>
-<li><b>Edit form</b> jodo; 3 important properties: <code>DataSource</code>, <code>Item</code>, <code>DefaultMode</code></li>
-<li><code>Item</code> ko <b>poora record</b> chahiye. <code>.Selected.'First Name'</code> doge to error (woh sirf text hai)</li>
-<li>Landing screen: row mein 👁️ ✏️ 🗑️ icons; upar ➕. Details screen: ⬅️ back + <b>Save &amp; Close</b> button</li>
+<li>New blank screen → <b>Employee Details Screen</b>; copy and paste the header (rectangle + title)</li>
+<li>Give screens clear names so they are easy to identify</li>
+<li>Add an <b>Edit form</b>. 3 important properties: <code>DataSource</code>, <code>Item</code>, <code>DefaultMode</code></li>
+<li><code>Item</code> needs the <b>full record</b>. <code>.Selected.'First Name'</code> gives an error (it is only text)</li>
+<li>Landing screen: 👁️ ✏️ 🗑️ icons in each row; ➕ at the top. Details screen: ⬅️ back + <b>Save &amp; Close</b> button</li>
 </ul>
 
 <div class="scroll">
 <table>
-<tr><th>Mode</th><th>Function</th><th>Kya hota hai</th></tr>
-<tr><td>New</td><td><code>NewForm()</code></td><td>Khali form</td></tr>
-<tr><td>View</td><td><code>ViewForm()</code></td><td>Sirf dekhna</td></tr>
-<tr><td>Edit</td><td><code>EditForm()</code></td><td>Selected record badalna</td></tr>
+<tr><th>Mode</th><th>Function</th><th>What happens</th></tr>
+<tr><td>New</td><td><code>NewForm()</code></td><td>Empty form</td></tr>
+<tr><td>View</td><td><code>ViewForm()</code></td><td>Only view</td></tr>
+<tr><td>Edit</td><td><code>EditForm()</code></td><td>Change the selected record</td></tr>
 </table>
 </div>
 
@@ -656,42 +656,42 @@ Navigate('Employee Details Screen'); ViewForm(Form1)
 // ✏️ Update
 Navigate('Employee Details Screen'); EditForm(Form1)
 
-// 🗑️ Delete (gallery ke andar, laal rang)
+// 🗑️ Delete (inside the gallery, red color)
 Remove('Employee Database', ThisItem)</code></pre>
 <p><b>⬅️ Back icon → OnSelect</b></p>
-<pre><code>Back()                       // pichhli screen
-// Navigate('Landing Screen')  // fix screen</code></pre>
+<pre><code>Back()                       // previous screen
+// Navigate('Landing Screen')  // fixed screen</code></pre>
 <p><b>Save &amp; Close button</b></p>
 <pre><code>SubmitForm(Form1)                    // OnSelect: New → create, Edit → update
 
-Form1.Mode &lt;&gt; FormMode.View          // Visible: View mode mein chhupao</code></pre>
-<p class="note"><code>If(Form1.Mode = FormMode.View, false, true)</code> bhi same hai, bas lamba.</p>
+Form1.Mode &lt;&gt; FormMode.View          // Visible: hide in View mode</code></pre>
+<p class="note"><code>If(Form1.Mode = FormMode.View, false, true)</code> does the same, but it is longer.</p>
 <p><b>Form1 → OnSuccess</b></p>
 <pre><code>Notify("Form submitted successfully", NotificationType.Success, 3000)   // 3000 ms = 3 sec</code></pre>
 
 <h2>🔽 Title Dropdown</h2>
 <ol>
 <li>Edit fields → Title → Control type: <b>Allowed values</b></li>
-<li>Data card <b>unlock</b> (Advanced)</li>
-<li>Card ke <code>AllowedValues</code> mein text list do</li>
+<li><b>Unlock</b> the data card (Advanced)</li>
+<li>Give a text list in the card's <code>AllowedValues</code></li>
 </ol>
-<pre><code>["Mr", "Mrs", "Ms"]     // options apne hisaab se
+<pre><code>["Mr", "Mrs", "Ms"]     // use your own options
 
-// Card → Update (control ka naam apna)
+// Card → Update (use your control name)
 DataCardValue1.Selected.Value</code></pre>
 
-<h2>💡 Extra (zaroori)</h2>
-<p><b>Save ke baad wapas jana:</b> video mein zaroorat batayi, par code nahi dikhaya. <code>Back()</code> ko <code>OnSuccess</code> mein rakho, taaki save fail ho to form par hi raho.</p>
+<h2>💡 Extra (important)</h2>
+<p><b>Going back after save:</b> the video says it is needed but does not show the code. Put <code>Back()</code> in <code>OnSuccess</code>, so you stay on the form if the save fails.</p>
 <pre><code>// Form1 → OnSuccess
 Notify("Form submitted successfully", NotificationType.Success, 3000); Back()
 
 // Form1 → OnFailure
 Notify(Form1.Error, NotificationType.Error)</code></pre>
-<p><b>Delete confirm:</b> <code>Remove</code> turant asli record hatata hai, isliye pehle poochho:</p>
+<p><b>Confirm before delete:</b> <code>Remove</code> deletes the real record at once, so ask first:</p>
 <pre><code>// 🗑️ → OnSelect
 UpdateContext({locDelete: ThisItem, locConfirm: true})
 
-// Popup ke controls (gallery ke bahar) → Visible
+// Popup controls (outside the gallery) → Visible
 locConfirm
 
 // "Yes" button → OnSelect
@@ -699,9 +699,9 @@ Remove('Employee Database', locDelete); UpdateContext({locConfirm: false})
 
 // "No" button → OnSelect
 UpdateContext({locConfirm: false})</code></pre>
-<p class="note">Screen, gallery aur form ke naam apne app jaise likho. Code run karke test nahi kiya.</p>
+<p class="note">Use your own screen, gallery and form names. Code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> Form = <code>DataSource</code> + <code>Item</code> + mode. Save = <code>SubmitForm</code>, success ke baad ka kaam <code>OnSuccess</code> mein, delete = <code>Remove</code></div>
+<div class="tip">🧠 <b>Remember:</b> Form = <code>DataSource</code> + <code>Item</code> + mode. Save = <code>SubmitForm</code>, after-success work goes in <code>OnSuccess</code>, delete = <code>Remove</code></div>
 
 <hr>
 <h1>🔍 Employee App: Filter, Search, Sort</h1>
@@ -709,20 +709,20 @@ UpdateContext({locConfirm: false})</code></pre>
 
 <h2>🛠️ Setup</h2>
 <ul>
-<li>Gallery ke upar filters ki jagah banao; icons ke upar <b>Action</b> header (scrollbar se overlap theek karo)</li>
-<li>Address columns ki jagah <b>Job Title</b>, <b>Department</b>: Choice column mein <code>.Value</code></li>
-<li>2 <b>Combo box</b> (gallery ke bahar) → <b>Allow multiple selection: Off</b></li>
-<li>Naam: <code>cmbDepartment</code>, <code>cmbJob</code>, <code>txtSearch</code>, <code>cmbSort</code> (prefix: <code>cmb</code>, <code>txt</code>)</li>
-<li>Control rename karo to formulas mein naam apne aap update hota hai</li>
+<li>Make space above the gallery for filters; add an <b>Action</b> header above the icons (fix the overlap with the scrollbar)</li>
+<li>Replace address columns with <b>Job Title</b> and <b>Department</b>: use <code>.Value</code> for Choice columns</li>
+<li>2 <b>Combo boxes</b> (outside the gallery) → <b>Allow multiple selection: Off</b></li>
+<li>Names: <code>cmbDepartment</code>, <code>cmbJob</code>, <code>txtSearch</code>, <code>cmbSort</code> (prefix: <code>cmb</code>, <code>txt</code>)</li>
+<li>When you rename a control, the name updates in formulas automatically</li>
 </ul>
 
 <div class="scroll">
 <table>
-<tr><th>Function</th><th>Kaam</th></tr>
-<tr><td><code>Choices()</code></td><td>Choice column ke saare options</td></tr>
-<tr><td><code>Filter()</code></td><td>Condition true wale records. <b>Comma = AND</b>, <code>||</code> = OR</td></tr>
-<tr><td><code>IsBlank()</code></td><td>Kuch select nahi → sab records dikhao</td></tr>
-<tr><td><code>Search()</code></td><td>Kai text columns mein text dhundna</td></tr>
+<tr><th>Function</th><th>Use</th></tr>
+<tr><td><code>Choices()</code></td><td>All options of a Choice column</td></tr>
+<tr><td><code>Filter()</code></td><td>Records where the condition is true. <b>Comma = AND</b>, <code>||</code> = OR</td></tr>
+<tr><td><code>IsBlank()</code></td><td>Nothing selected → show all records</td></tr>
+<tr><td><code>Search()</code></td><td>Find text in many text columns</td></tr>
 <tr><td><code>Sort()</code></td><td>Ascending / descending</td></tr>
 </table>
 </div>
@@ -732,7 +732,7 @@ UpdateContext({locConfirm: false})</code></pre>
 <pre><code>Choices('Employee Database'.Department)      // cmbDepartment
 Choices('Employee Database'.'Job Title')     // cmbJob
 ["Ascending", "Descending"]                  // cmbSort</code></pre>
-<p><b>Step 1: sirf Filter (Gallery → Items)</b></p>
+<p><b>Step 1: only Filter (Gallery → Items)</b></p>
 <pre><code>Filter('Employee Database',
     Department.Value = cmbDepartment.Selected.Value
         || IsBlank(cmbDepartment.Selected.Value),
@@ -756,13 +756,13 @@ Choices('Employee Database'.'Job Title')     // cmbJob
         SortOrder.Ascending,
         SortOrder.Descending)
 )</code></pre>
-<p class="note">Andar se bahar padho: pehle Filter, phir Search, phir Sort. <code>cmbSort</code> khali ho to Descending lagega. Purane Power Apps version mein <code>Search</code> ke column naam quotes (<code>"..."</code>) mein internal naam ke saath likhne padte hain. Video mein sort sirf <b>Age</b> par hai.</p>
+<p class="note">Read from inside to outside: first Filter, then Search, then Sort. If <code>cmbSort</code> is empty, it sorts Descending. In older Power Apps versions, write <code>Search</code> column names in quotes (<code>"..."</code>) using internal names. The video sorts only on <b>Age</b>.</p>
 
-<h2>⚠️ Zaroori: Delegation (Extra)</h2>
+<h2>⚠️ Important: Delegation (Extra)</h2>
 <ul>
-<li>Video mein hazaron employees ki baat hai, par SharePoint par <code>Search()</code> <b>delegable nahi</b></li>
-<li>Tab app sirf pehle <b>500</b> records (setting se max <b>2000</b>) par kaam karta hai → badi list mein results <b>adhoore</b> ho sakte hain, chahe screen par sirf kuch hi records dikhein</li>
-<li>Badi list ke liye <code>StartsWith()</code> use karo. Farq: yeh sirf <b>shuru ke letters</b> match karta hai</li>
+<li>The video talks about thousands of employees, but <code>Search()</code> is <b>not delegable</b> for SharePoint</li>
+<li>So the app works only on the first <b>500</b> records (setting: max <b>2000</b>) → with a big list, results can be <b>incomplete</b>, even if only a few records show on screen</li>
+<li>For big lists, use <code>StartsWith()</code>. Difference: it matches only the <b>starting letters</b></li>
 </ul>
 <pre><code>Sort(
     Filter('Employee Database',
@@ -778,28 +778,28 @@ Choices('Employee Database'.'Job Title')     // cmbJob
         SortOrder.Ascending,
         SortOrder.Descending)
 )</code></pre>
-<p class="note">Formula bar mein delegation warning aaye to use check karo aur 500 se zyada records ke saath test karo. Code run karke test nahi kiya.</p>
+<p class="note">If the formula bar shows a delegation warning, check it and test with more than 500 records. Code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> <code>Sort(Search(Filter(...)))</code>. Khali filter ke liye <code>|| IsBlank()</code>. Badi list → <b>delegation</b> check karo</div>
+<div class="tip">🧠 <b>Remember:</b> <code>Sort(Search(Filter(...)))</code>. For an empty filter use <code>|| IsBlank()</code>. For big lists, check <b>delegation</b></div>
 
 <hr>
 <h1>🚀 Save, Publish, Share</h1>
-<p class="note">Video 14 (isme code nahi hai). Basic section yahan khatam.</p>
+<p class="note">Video 14 (no code in this one). The Basic section ends here.</p>
 
 <h2>💾 Save vs Publish</h2>
 <div class="scroll">
 <table>
-<tr><th></th><th>Matlab</th></tr>
-<tr><td><b>Save</b> (upar right 💾)</td><td>Changes save; button grey = sab saved. Bina publish ke bhi band kar sakte ho</td></tr>
-<tr><td><b>Publish</b></td><td>Naya version <b>users</b> ko milta hai (browser / mobile). Tab tak unhe purana dikhta hai</td></tr>
+<tr><th></th><th>Meaning</th></tr>
+<tr><td><b>Save</b> (top right 💾)</td><td>Saves your changes; grey button = all saved. You can close without publishing</td></tr>
+<tr><td><b>Publish</b></td><td><b>Users</b> get the new version (browser / mobile). Until then they see the old one</td></tr>
 </table>
 </div>
 
-<h2>🤝 Share Karna</h2>
+<h2>🤝 How to Share</h2>
 <ol>
-<li>Studio mein <b>Share</b> icon, ya make.powerapps.com → Apps → app → Share</li>
-<li>User ka naam search karo</li>
-<li>Role chuno; chaho to <b>email invitation</b> ✅</li>
+<li><b>Share</b> icon in Studio, or make.powerapps.com → Apps → app → Share</li>
+<li>Search the user's name</li>
+<li>Choose a role; tick <b>email invitation</b> ✅ if you want</li>
 <li><b>Share</b></li>
 </ol>
 <div class="scroll">
@@ -813,76 +813,76 @@ Choices('Employee Database'.'Job Title')     // cmbJob
 
 <h2>🔑 App Share ≠ Data Access</h2>
 <ul>
-<li>User ko <b>data source</b> ki permission alag se chahiye</li>
-<li>Nahi di → app khulega par <b>data load karne ka error</b></li>
-<li>Pehli baar user se SharePoint connection allow / sign in karne ko poochta hai</li>
-<li>Video ka fix: SharePoint site permissions → user ko <b>Member</b> group mein add → app refresh</li>
-<li><b>Poori organization:</b> share mein <b>"Everyone"</b> search karo</li>
+<li>The user needs <b>data source</b> permission separately</li>
+<li>Without it, the app opens but shows a <b>data loading error</b></li>
+<li>The first time, the user is asked to allow / sign in to the SharePoint connection</li>
+<li>Fix in the video: SharePoint site permissions → add the user to the <b>Member</b> group → refresh the app</li>
+<li><b>Whole organization:</b> search for <b>"Everyone"</b> when sharing</li>
 </ul>
 
-<h2>🔒 Extra: Security (zaroori)</h2>
+<h2>🔒 Extra: Security (important)</h2>
 <ul>
-<li>Site <b>Member</b> ko aam taur par poori site mein edit access milta hai. User app ke bina <b>SharePoint list seedha khol</b> sakta hai</li>
-<li>Is list mein <b>bank details aur DOB</b> hain: "Everyone" ko app aur data dene se log doosron ka data dekh / badal sakte hain</li>
-<li>Sirf <b>zaroorat bhar</b> access do (list level); sensitive columns alag restricted list mein rakho</li>
-<li>App mein button / field / filter chhupana <b>security nahi</b> hai</li>
-<li>Kai users ke liye ek-ek ke bajay <b>security group</b> use karo; Co-owner sirf bharose wale developers ko</li>
-<li>Naye Power Apps version mein auto-save aur share screen alag dikh sakte hain</li>
+<li>A site <b>Member</b> usually gets edit access to the whole site. The user can <b>open the SharePoint list directly</b>, without the app</li>
+<li>This list has <b>bank details and DOB</b>: if you give "Everyone" the app and the data, people can see or change others' data</li>
+<li>Give only the access that is <b>needed</b> (list level); keep sensitive columns in a separate restricted list</li>
+<li>Hiding a button, field or filter in the app is <b>not security</b></li>
+<li>For many users, use a <b>security group</b> instead of adding one by one. Give Co-owner only to trusted developers</li>
+<li>In newer Power Apps versions, auto-save and the share screen may look different</li>
 </ul>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> Save → <b>Publish</b> → <b>Share app</b> → <b>data permission</b> do (sirf jitni zaroorat) → user account se test karo</div>
+<div class="tip">🧠 <b>Remember:</b> Save → <b>Publish</b> → <b>Share app</b> → give <b>data permission</b> (only what is needed) → test with a user account</div>
 
 <hr>
 <h1>🧩 Components</h1>
-<p class="note">Video 15 (Intermediate level shuru)</p>
+<p class="note">Video 15 (Intermediate level starts)</p>
 
 <ul>
-<li><b>Component</b> = <b>reusable building block</b>: kai controls milkar ek control (jaise header)</li>
-<li>Problem: header har screen par copy-paste → color / email jaisa change <b>har jagah</b> karna padta hai, alignment bhi bigadti hai</li>
-<li>Fayda: <b>ek jagah badlo → sab screens par update</b>; kam maintenance, ek jaisa look</li>
-<li>Edit sirf <b>Components</b> section mein; screen se andar ke controls nahi badalte</li>
-<li><b>Component library</b> = components dusri apps mein bhi use karna (detail aage)</li>
+<li>A <b>component</b> is a <b>reusable building block</b>: many controls together work as one control (like a header)</li>
+<li>Problem: if you copy a header to every screen, you must make each change (like color or email) <b>everywhere</b>, and alignment can break</li>
+<li>Benefit: <b>change in one place → all screens update</b>; less maintenance and the same look</li>
+<li>Edit only in the <b>Components</b> section; you cannot change the inner controls from a screen</li>
+<li><b>Component library</b> = use components in other apps too (details later)</li>
 </ul>
 
-<h2>🛠️ Header Banana</h2>
+<h2>🛠️ Build a Header</h2>
 <ol>
-<li>Components → <b>New component</b> → naam <code>cmpHeader</code> (<code>cmp</code> = component)</li>
-<li>Size set karo aur component ka <code>Fill</code> rang do (alag rectangle ki zaroorat nahi)</li>
-<li>Gol user photo, welcome label, email label, beech mein screen title</li>
-<li>Screen par: <b>Insert → Custom → cmpHeader</b></li>
+<li>Components → <b>New component</b> → name <code>cmpHeader</code> (<code>cmp</code> = component)</li>
+<li>Set the size and give the component a <code>Fill</code> color (no separate rectangle needed)</li>
+<li>Round user photo, welcome label, email label, and screen title in the middle</li>
+<li>On a screen: <b>Insert → Custom → cmpHeader</b></li>
 </ol>
 
 <h2>⚙️ Custom Properties</h2>
 <div class="scroll">
 <table>
-<tr><th>Type</th><th>Data kidhar</th><th>Value kahan set</th></tr>
-<tr><td><b>Input</b></td><td>App → component</td><td>Screen par, har instance mein alag</td></tr>
-<tr><td><b>Output</b></td><td>Component → app</td><td>Component ke andar formula</td></tr>
-<tr><td><b>Behavior</b></td><td colspan="2">Advanced level mein</td></tr>
+<tr><th>Type</th><th>Data direction</th><th>Where you set the value</th></tr>
+<tr><td><b>Input</b></td><td>App → component</td><td>On the screen, separately for each instance</td></tr>
+<tr><td><b>Output</b></td><td>Component → app</td><td>Formula inside the component</td></tr>
+<tr><td><b>Behavior</b></td><td colspan="2">Covered in the Advanced level</td></tr>
 </table>
 </div>
-<p>Banana: component select → <b>New custom property</b> → display name, name, description, type, data type (Text, Number, Boolean, Date and time, Color, Screen, Record, Table…).</p>
+<p>To create one: select the component → <b>New custom property</b> → display name, name, description, type, data type (Text, Number, Boolean, Date and time, Color, Screen, Record, Table…).</p>
 <div class="scroll">
 <table>
-<tr><th>Property</th><th>Type</th><th>Kaam</th></tr>
-<tr><td><code>ScreenName</code></td><td>Input, Text</td><td>Har screen ka alag title</td></tr>
-<tr><td><code>BackgroundColor</code></td><td>Input, Color</td><td>Har screen ka alag header rang</td></tr>
-<tr><td><code>NavigateToScreen</code></td><td>Input, Screen</td><td>Button kis screen par le jaye</td></tr>
-<tr><td><code>UserInputNumber</code></td><td>Output, Text / Number</td><td>Header ke text input ki value bahar dena</td></tr>
+<tr><th>Property</th><th>Type</th><th>Use</th></tr>
+<tr><td><code>ScreenName</code></td><td>Input, Text</td><td>Different title on each screen</td></tr>
+<tr><td><code>BackgroundColor</code></td><td>Input, Color</td><td>Different header color on each screen</td></tr>
+<tr><td><code>NavigateToScreen</code></td><td>Input, Screen</td><td>Which screen the button opens</td></tr>
+<tr><td><code>UserInputNumber</code></td><td>Output, Text / Number</td><td>Sends out the value of the header's text input</td></tr>
 </table>
 </div>
 
 <h2>💻 Code</h2>
-<p><b>Component ke andar</b></p>
+<p><b>Inside the component</b></p>
 <pre><code>// cmpHeader
 Width: App.Width
 Height: 80
 Fill: cmpHeader.BackgroundColor
 
-// User photo (gol)
+// User photo (round)
 Image: User().Image
 Width: 60    Height: 60    Y: 10
-// chaaron corner radius: 30
+// all four corner radius: 30
 
 // Labels → Text
 "Welcome " &amp; User().FullName
@@ -894,21 +894,21 @@ Navigate(cmpHeader.NavigateToScreen)
 
 // Output property UserInputNumber
 TextInput1.Text</code></pre>
-<p><b>Screen par (har instance ki input values)</b></p>
-<pre><code>// Screen1 ka header
+<p><b>On the screen (input values for each instance)</b></p>
+<pre><code>// Header on Screen1
 ScreenName: "Home Screen"
 BackgroundColor: Color.Red
 NavigateToScreen: Screen2
 
 // Screen2: "Second Screen", Color.Green, Screen3
 // Screen3: "Third Screen",  Color.Yellow, Screen1</code></pre>
-<p><b>Screen ke Label → Text</b> (number ka square)</p>
+<p><b>Label on the screen → Text</b> (square of the number)</p>
 <pre><code>cmpHeader_1.UserInputNumber * cmpHeader_1.UserInputNumber     // 20 → 400</code></pre>
-<p><b>Extra:</b> output ko <b>Number</b> type rakhna saaf tareeka hai. Tab output formula:</p>
+<p><b>Extra:</b> making the output a <b>Number</b> type is cleaner. Then use this output formula:</p>
 <pre><code>Value(TextInput1.Text)</code></pre>
-<p class="note">Yeh <code>Naam: formula</code> sirf samjhane ke liye hai: har formula apni property mein daalo, naam aur <code>//</code> comments ke bina. Component ke andar property ko <code>cmpHeader.Property</code> se, screen par <b>instance ke naam</b> (<code>cmpHeader_1</code>, <code>cmpHeader_2</code>) se padho. Naam apne app ke rakho. Naye version mein menu alag ho sakte hain. Code run karke test nahi kiya.</p>
+<p class="note">The <code>Name: formula</code> style is only for explanation: put each formula in its own property, without the name and the <code>//</code> comments. Inside the component, read a property as <code>cmpHeader.Property</code>. On a screen, use the <b>instance name</b> (<code>cmpHeader_1</code>, <code>cmpHeader_2</code>). Use your own names. Menus may be different in newer versions. Code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> <b>Input</b> = bahar se andar (screen par set), <b>Output</b> = andar se bahar (component mein set)</div>
+<div class="tip">🧠 <b>Remember:</b> <b>Input</b> = from outside to inside (set on the screen). <b>Output</b> = from inside to outside (set in the component)</div>
 
 <hr>
 <h1>📐 Dynamic Positioning, Named Formulas, Theme</h1>
@@ -916,41 +916,41 @@ NavigateToScreen: Screen2
 
 <h2>1️⃣ Dynamic Positioning</h2>
 <ul>
-<li>Fix <code>X</code> / <code>Y</code> number ke bajay formula: <b>screen ke hisaab se</b> ya <b>dusre control ke hisaab se</b></li>
-<li><code>Parent.Width</code> = parent ki width, <code>Self.Width</code> = is control ki width</li>
-<li>Main control hilao → juda hua control saath chalega</li>
-<li><b>Containers</b> positioning khud manage kar sakte hain (advanced level)</li>
+<li>Use a formula instead of a fixed <code>X</code> / <code>Y</code> number: <b>based on the screen</b> or <b>based on another control</b></li>
+<li><code>Parent.Width</code> = width of the parent, <code>Self.Width</code> = width of this control</li>
+<li>Move the main control → the linked control moves with it</li>
+<li><b>Containers</b> can manage positioning by themselves (advanced level)</li>
 </ul>
 <pre><code>// Horizontal center → X
 (Parent.Width - Self.Width) / 2
 
-// Right side, 20 units ka gap → X   (video mein "20%" bola, par yeh % nahi hai)
+// Right side with a 20 unit gap → X   (the video says "20%", but this is not a percent)
 Parent.Width - Self.Width - 20
 
-// Label2 ko Label1 ke bagal mein
+// Place Label2 next to Label1
 Label1.X + Label1.Width      // X
 Label1.Y                     // Y</code></pre>
 
 <h2>2️⃣ Named Formulas</h2>
 <ul>
-<li>App level par likhte hain: <b>App → <code>Formulas</code></b> property</li>
-<li><code>Set</code> / <code>UpdateContext</code> nahi: <code>Naam = expression;</code> (end mein <b>semicolon</b>)</li>
-<li>App mein kahin aur se <b>badal nahi sakte</b>; sirf Formulas mein edit</li>
-<li>Source badle to value formula ke hisaab se update hoti hai</li>
-<li>Fixed ya calculated values ke liye useful</li>
+<li>Written at app level: <b>App → <code>Formulas</code></b> property</li>
+<li>No <code>Set</code> / <code>UpdateContext</code>: write <code>Name = expression;</code> (<b>semicolon</b> at the end)</li>
+<li>You <b>cannot change</b> it from anywhere else in the app; edit only in Formulas</li>
+<li>When the source changes, the value updates as per the formula</li>
+<li>Useful for fixed or calculated values</li>
 </ul>
 <div class="scroll">
 <table>
 <tr><th></th><th>Variable</th><th>Named formula</th></tr>
-<tr><td>Kahan banta hai</td><td>OnSelect, OnVisible, kahin bhi</td><td>Sirf App → Formulas</td></tr>
-<tr><td>Dusri jagah se overwrite</td><td>Ho sakta hai (galti ka risk)</td><td>Nahi</td></tr>
+<tr><td>Where it is made</td><td>OnSelect, OnVisible, anywhere</td><td>Only App → Formulas</td></tr>
+<tr><td>Can be overwritten elsewhere</td><td>Yes (risk of mistakes)</td><td>No</td></tr>
 </table>
 </div>
-<p><b>Variable ka problem</b></p>
+<p><b>The problem with variables</b></p>
 <pre><code>// Button1 → OnSelect
 Set(varUser, User())
 
-// Button2 → OnSelect  (galti se wahi variable badal diya)
+// Button2 → OnSelect  (same variable changed by mistake)
 Set(varUser, {FullName: "Sachin"})
 
 // Label → Text
@@ -966,14 +966,14 @@ varEmployee.FullName
 
 <h2>3️⃣ Themes</h2>
 <ul>
-<li>Poori app mein <b>ek jaisa</b> look</li>
-<li><b>Classic:</b> built-in themes (jaise Coral)</li>
-<li>Settings → <b>Modern controls and themes</b> on → alag modern themes; <b>custom theme</b>: naam, font, brand color → palette + preview</li>
-<li>Video ka tareeka: apne <b>brand colors</b> ek jagah rakho. Purane <code>OnStart</code> + <code>Set</code> wale theme code ko <b>named formula</b> mein badlo (comma → <code>=</code>, end mein <code>;</code>)</li>
-<li><b>Template screen:</b> app shuru karne se pehle styled button, combo box wagairah banao, phir copy-paste</li>
-<li>Combo box <b>modern</b> aur <b>classic</b> dono hain: jo chuno, poori app mein wahi</li>
+<li>Gives the <b>same look</b> across the whole app</li>
+<li><b>Classic:</b> built-in themes (like Coral)</li>
+<li>Settings → turn on <b>Modern controls and themes</b> → different modern themes. <b>Custom theme</b>: name, font, brand color → palette and preview</li>
+<li>Video method: keep your <b>brand colors</b> in one place. Change old theme code that uses <code>OnStart</code> + <code>Set</code> into a <b>named formula</b> (comma → <code>=</code>, add <code>;</code> at the end)</li>
+<li><b>Template screen:</b> before building the app, make styled buttons, combo boxes and so on, then copy and paste them</li>
+<li>There are <b>modern</b> and <b>classic</b> combo boxes: pick one and use it across the whole app</li>
 </ul>
-<p><b>App → Formulas</b> (colors mere sample hain)</p>
+<p><b>App → Formulas</b> (the colors are my samples)</p>
 <pre><code>gblAppColors = {
     Primary1: ColorValue("#0F6CBD"),
     Primary2: ColorValue("#115EA3"),
@@ -982,54 +982,54 @@ varEmployee.FullName
 };</code></pre>
 <p><b>Button → Fill</b></p>
 <pre><code>gblAppColors.Primary1</code></pre>
-<p class="note">Control ke naam apne rakho. App → Formulas mein pehle se kuch ho to naya formula uske neeche jodo. Naye version mein settings / menu alag ho sakte hain. Code run karke test nahi kiya.</p>
+<p class="note">Use your own control names. If App → Formulas already has something, add the new formula below it. Settings and menus may be different in newer versions. Code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> Position = formula; badalne wali value = variable; app-level read-only value = <b>named formula</b>; colors ek jagah</div>
+<div class="tip">🧠 <b>Remember:</b> Position = formula. A value that changes = variable. A read-only app-level value = <b>named formula</b>. Keep colors in one place</div>
 
 <hr>
 <h1>🩹 Patch Function</h1>
 <p class="note">Video 17</p>
 
 <ul>
-<li><b><code>Patch()</code></b> = record <b>create</b> ya <b>update</b>; ek ya kai fields. SharePoint, Dataverse aur <b>collection</b> sab par</li>
-<li>Yaad rakho: <b>Kahan, Kaunsa record, Kya changes</b> → <code>Patch(DataSource, Record, {Column: value})</code></li>
-<li><code>Defaults(list)</code> → <b>naya</b> record. Existing record (<code>LookUp</code> / variable) → <b>update</b></li>
-<li>Saare columns dena zaroori nahi; sirf jo badalne / bharne hain</li>
-<li>Custom UI (jaise comment popup) mein <b>Edit form ke bahar</b> wale inputs save karne ke liye useful</li>
+<li><b><code>Patch()</code></b> = <b>create</b> or <b>update</b> a record; one or many fields. Works with SharePoint, Dataverse and <b>collections</b></li>
+<li>Remember: <b>Where, Which record, What changes</b> → <code>Patch(DataSource, Record, {Column: value})</code></li>
+<li><code>Defaults(list)</code> → <b>new</b> record. An existing record (<code>LookUp</code> / variable) → <b>update</b></li>
+<li>You do not need all columns; give only the ones you want to fill or change</li>
+<li>Useful to save inputs that are <b>outside an Edit form</b> in a custom UI (like a comment popup)</li>
 </ul>
 
 <h2>⚖️ SubmitForm vs Patch</h2>
 <div class="scroll">
 <table>
 <tr><th></th><th><code>SubmitForm</code></th><th><code>Patch</code></th></tr>
-<tr><td>Kis ke saath</td><td>Form control</td><td>Koi bhi control / custom UI</td></tr>
-<tr><td>Required fields, validation</td><td>Form kaafi kuch khud sambhalta hai</td><td>Aapko khud handle karna</td></tr>
-<tr><td>Kab</td><td>Standard form</td><td>Fields par control, multiple / related records, custom logic</td></tr>
+<tr><td>Works with</td><td>Form control</td><td>Any control / custom UI</td></tr>
+<tr><td>Required fields, validation</td><td>The form handles much of it</td><td>You must handle it</td></tr>
+<tr><td>When to use</td><td>Standard form</td><td>Control over fields, multiple or related records, custom logic</td></tr>
 </table>
 </div>
 
 <h2>💻 Create + Update</h2>
-<p><b>Naya record (Button → OnSelect)</b></p>
+<p><b>New record (Button → OnSelect)</b></p>
 <pre><code>Patch('Employee Database',
     Defaults('Employee Database'),
     {Title: TextInput1.Text}
 )</code></pre>
-<p><b>Update: record kaise chunein</b></p>
-<pre><code>// ID se (sabse safe)
+<p><b>Update: ways to pick the record</b></p>
+<pre><code>// By ID (safest)
 Patch('Employee Database', LookUp('Employee Database', ID = 3), {Title: TextInput1.Text})
 
-// Kisi aur column se
+// By another column
 LookUp('Employee Database', Title = "Old Name")
 
-// List ka pehla record
+// First record of the list
 First('Employee Database')</code></pre>
-<p class="note">⚠️ Extra: same <code>Title</code> kai records mein ho to <code>LookUp</code> sirf <b>pehla</b> deta hai. <code>First()</code> se update sirf demo ke liye; galat record badal sakta hai.</p>
-<p><b>Kai fields</b></p>
+<p class="note">⚠️ Extra: if many records have the same <code>Title</code>, <code>LookUp</code> returns only the <b>first</b> one. Update with <code>First()</code> only in demos; it can change the wrong record.</p>
+<p><b>Many fields</b></p>
 <pre><code>{Title: "Test", Address: "India", Age: 30}</code></pre>
 
-<h2>🖼️ Gallery + Custom Form (ek form, New aur Edit dono)</h2>
-<p>Inputs ke naam: <code>txtTitle</code>, <code>txtAddress</code>, <code>txtAge</code></p>
-<pre><code>// Gallery ka Edit button → OnSelect
+<h2>🖼️ Gallery + Custom Form (one form for New and Edit)</h2>
+<p>Input names: <code>txtTitle</code>, <code>txtAddress</code>, <code>txtAge</code></p>
+<pre><code>// Edit button in the gallery → OnSelect
 UpdateContext({varSelectedRecord: ThisItem, varFormMode: "Edit"});
 Reset(txtTitle); Reset(txtAddress); Reset(txtAge)
 
@@ -1056,18 +1056,18 @@ Patch('Employee Database',
         Age: Value(txtAge.Text)
     }
 )</code></pre>
-<p class="note"><code>Age</code> <b>Number</b> column hai, isliye text ko <code>Value()</code> se number banao, warna type error. Extra: screen ke <code>OnVisible</code> mein <code>UpdateContext({varFormMode: "New"})</code> rakho, taaki shuru mein mode khali na rahe. Modern text input mein <code>Default</code> ki jagah property ka naam alag ho sakta hai.</p>
+<p class="note"><code>Age</code> is a <b>Number</b> column, so change text to a number with <code>Value()</code>, or you get a type error. Extra: put <code>UpdateContext({varFormMode: "New"})</code> in the screen's <code>OnVisible</code>, so the mode is not empty at the start. A modern text input may use a different property name instead of <code>Default</code>.</p>
 
-<h2>↩️ Patch ki Return Value</h2>
-<p>Patch saved record wapas deta hai → naya <b>ID</b> mil jata hai.</p>
-<pre><code>// Save button ke Patch ko variable mein lo
-UpdateContext({varRecord: Patch( /* upar wale teeno arguments */ )});
+<h2>↩️ Return Value of Patch</h2>
+<p>Patch returns the saved record → you get the new <b>ID</b>.</p>
+<pre><code>// Store the Save button's Patch in a variable
+UpdateContext({varRecord: Patch( /* the three arguments shown above */ )});
 Notify("Record saved successfully with ID " &amp; varRecord.ID, NotificationType.Success)</code></pre>
 
 <h2>👨‍👧 Parent → Child (Lookup column)</h2>
 <ul>
-<li>Child list <code>Expense Details</code> mein <b>lookup column</b> <code>Employee Record</code> → Employee Database ka <code>ID</code></li>
-<li>Pehle parent banao, uska ID lo, phir child records (Travel, Hotel). <code>Expense Details</code> ko data source mein add karo</li>
+<li>The child list <code>Expense Details</code> has a <b>lookup column</b> <code>Employee Record</code> → <code>ID</code> of Employee Database</li>
+<li>First create the parent, take its ID, then create child records (Travel, Hotel). Add <code>Expense Details</code> as a data source</li>
 </ul>
 <pre><code>Patch('Expense Details', Defaults('Expense Details'),
     {
@@ -1081,28 +1081,28 @@ Patch('Expense Details', Defaults('Expense Details'),
         'Employee Record': {Id: varRecord.ID, Value: Text(varRecord.ID)}
     }
 )</code></pre>
-<p class="note">Baaki column types (choice, lookup, hyperlink) agle video mein.</p>
+<p class="note">Other column types (choice, lookup, hyperlink) are in the next video.</p>
 
-<h2>🗂️ Collection par Patch</h2>
-<pre><code>// Initialize
+<h2>🗂️ Patch on a Collection</h2>
+<pre><code>// Create
 ClearCollect(colMyData,
     {Name: "Rahul", Age: 20},
     {Name: "John", Age: 30}
 )
 
-// Naya record
+// New record
 Patch(colMyData, Defaults(colMyData),
     {Name: txtName.Text, Age: Value(txtColAge.Text)})
 
 // Update
 Patch(colMyData, LookUp(colMyData, Age = 30), {Name: "John Test"})</code></pre>
 
-<h2>💡 Extra: Safe Save (duplicate aur fake "success" se bachao)</h2>
+<h2>💡 Extra: Safe Save (avoid duplicates and false "success")</h2>
 <ul>
-<li>Upar wale simple code mein save ke baad mode <b>New</b> hi rehta hai → dobara click = <b>duplicate</b> record</li>
-<li>Update ke baad purana <code>varSelectedRecord</code> reh jata hai</li>
-<li>Success message sirf tab dikhao jab save sach mein hua ho (<code>IfError</code>)</li>
-<li>Child records sirf <b>naye</b> parent ke liye banao, har update par nahi</li>
+<li>In the simple code above, the mode stays <b>New</b> after save → clicking again makes a <b>duplicate</b> record</li>
+<li>After an update, the old <code>varSelectedRecord</code> stays</li>
+<li>Show the success message only when the save really worked (<code>IfError</code>)</li>
+<li>Create child records only for a <b>new</b> parent, not on every update</li>
 </ul>
 <pre><code>// Save button → OnSelect
 IfError(
@@ -1122,33 +1122,33 @@ IfError(
     Notify("Record saved successfully with ID " &amp; varRecord.ID, NotificationType.Success);
     UpdateContext({varSelectedRecord: varRecord, varFormMode: "Edit"})
 )</code></pre>
-<p class="note">Column, list aur control ke naam apni app jaise likho (video ki list mein <code>Address</code> column hai). Code run karke test nahi kiya.</p>
+<p class="note">Use your own column, list and control names (the list in the video has an <code>Address</code> column). Code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> <code>Patch(Kahan, Kaunsa, Kya)</code>. <code>Defaults</code> = naya, record = update, Patch ka result = saved record</div>
+<div class="tip">🧠 <b>Remember:</b> <code>Patch(Where, Which, What)</code>. <code>Defaults</code> = new, a record = update, the result of Patch = the saved record</div>
 
 <hr>
-<h1>🧱 Patch: Har SharePoint Column Type</h1>
+<h1>🧱 Patch: Every SharePoint Column Type</h1>
 <p class="note">Video 18</p>
 
-<p><b>Rule:</b> column jo <b>shape</b> maangta hai wahi do: simple value, <b>record</b> <code>{ }</code>, ya <b>table</b> (multi-select).</p>
+<p><b>Rule:</b> give each column the <b>shape</b> it expects: a simple value, a <b>record</b> <code>{ }</code>, or a <b>table</b> (multi-select).</p>
 
 <div class="scroll">
 <table>
-<tr><th>Column type</th><th>Kya pass karein</th></tr>
+<tr><th>Column type</th><th>What to pass</th></tr>
 <tr><td>Single / multiple line text</td><td>Text</td></tr>
-<tr><td>Number, Currency</td><td>Number (text input se ho to <code>Value()</code>)</td></tr>
+<tr><td>Number, Currency</td><td>Number (use <code>Value()</code> if it comes from a text input)</td></tr>
 <tr><td>Yes/No</td><td><code>true</code> / <code>false</code></td></tr>
 <tr><td>Date / Date and time</td><td><code>Date()</code> / <code>DateTime()</code></td></tr>
 <tr><td>Choice (single / multi)</td><td>Record <code>{Value: …}</code> / table</td></tr>
 <tr><td>Lookup (single / multi)</td><td>Record <code>{Id: …, Value: …}</code> / table</td></tr>
 <tr><td>Person (single / multi)</td><td>User record / table</td></tr>
 <tr><td>Hyperlink</td><td>URL text (<code>https://…</code>)</td></tr>
-<tr><td>Image (thumbnail)</td><td>Image control ka <code>.Image</code></td></tr>
+<tr><td>Image (thumbnail)</td><td><code>.Image</code> of an Image control</td></tr>
 </table>
 </div>
 
 <h2>💻 Simple, Date, Choice, Lookup</h2>
-<p class="note">Neeche ki lines <code>Patch</code> ke <code>{ }</code> ke andar jati hain.</p>
+<p class="note">The lines below go inside the <code>{ }</code> of <code>Patch</code>.</p>
 <pre><code>Title: txtTitle.Text,
 Address: txtAddress.Text,
 Age: Value(txtAge.Text),
@@ -1158,31 +1158,31 @@ Salary: 50000,
 
 'Date Of Birth': Date(1995, 8, 12),                     // year, month, day
 'Date Of Birth With Time': DateTime(1995, 8, 12, 12, 12, 0),
-// ya: DateTimeValue("1995-08-12 12:12")
+// or: DateTimeValue("1995-08-12 12:12")
 
 Gender: {Value: "Male"},                                // single choice
-Department: {Id: 1, Value: "HR"}                        // single lookup: parent item ka ID + Title</code></pre>
+Department: {Id: 1, Value: "HR"}                        // single lookup: parent item's ID + Title</code></pre>
 
 <h2>☑️ Multi-select</h2>
 <p><b>Combo box → Items</b></p>
 <pre><code>Choices('Employee Database'.Skills)
 Choices('Employee Database'.'Working Days')
-Choices('Employee Database'.'Team Members')     // DisplayName dikhao</code></pre>
-<p><b>Patch ke andar</b></p>
+Choices('Employee Database'.'Team Members')     // show DisplayName</code></pre>
+<p><b>Inside Patch</b></p>
 <pre><code>// Multi choice
 Skills: ForAll(cmbSkills.SelectedItems, {Value: ThisRecord.Value}),
 // hardcoded: Table({Value: "SharePoint"}, {Value: "Power Apps"})
-// ya Value column wali ek-column collection
+// or a one-column collection with a Value column
 
-// Multi lookup (Items = Choices) → Id, Value pehle se hain
+// Multi lookup (Items = Choices) → Id and Value are already there
 'Working Days': cmbWorkingDays.SelectedItems
 // hardcoded: Table({Id: 1, Value: "Monday"}, {Id: 2, Value: "Tuesday"})</code></pre>
-<p><b>Combo ka Items seedha list ho</b> (jaise <code>'Working Days List'</code>) to shape badalni padegi:</p>
+<p><b>If the combo's Items is a list directly</b> (like <code>'Working Days List'</code>), you must change the shape:</p>
 <pre><code>'Working Days': ForAll(cmbWorkingDays.SelectedItems,
     {Id: ThisRecord.ID, Value: ThisRecord.Title})</code></pre>
 
 <h2>👤 People Picker</h2>
-<p>Sirf email ya naam kaafi nahi; poora <b>user record</b> chahiye. Single-select ke liye combo ka <b>Allow multiple selection: Off</b>.</p>
+<p>Email or name alone is not enough; you need the full <b>user record</b>. For single-select, set the combo's <b>Allow multiple selection: Off</b>.</p>
 <pre><code>// Single: logged-in user
 Employee: {
     Claims: "i:0#.f|membership|" &amp; Lower(User().Email),
@@ -1191,7 +1191,7 @@ Employee: {
     Department: "", JobTitle: "", Picture: ""
 }
 
-// Single: combo se
+// Single: from a combo box
 Employee: {
     Claims: "i:0#.f|membership|" &amp; Lower(cmbEmployee.Selected.Email),
     DisplayName: cmbEmployee.Selected.DisplayName,
@@ -1207,22 +1207,22 @@ Employee: {
         Email: ThisRecord.Email,
         Department: "", JobTitle: "", Picture: ""
     })</code></pre>
-<p class="note">Extra: kuch purane examples mein <code>'@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser"</code> line bhi hoti hai. Claims wala format maanta hai ki login ID aur email same hain (guest users mein alag ho sakta hai).</p>
+<p class="note">Extra: some older examples also have the line <code>'@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser"</code>. The Claims format assumes the login ID and email are the same (this can differ for guest users).</p>
 
 <h2>🖼️ Image Column</h2>
 <ul>
-<li><b>Add picture</b> control lagao</li>
-<li>Uske andar / saath wale <b>Image control</b> mein picture dikhao (chaho to hidden)</li>
-<li>Patch mein Add picture ka <code>.Media</code> seedha nahi, <b>Image control ka <code>.Image</code></b> do (video mein yahi chala)</li>
+<li>Add an <b>Add picture</b> control</li>
+<li>Show the picture in an <b>Image control</b> inside or next to it (you can hide it)</li>
+<li>In Patch, do not pass Add picture's <code>.Media</code> directly. Pass the <b>Image control's <code>.Image</code></b> (this worked in the video)</li>
 </ul>
 <pre><code>// Image control → Image
 AddMediaButton1.Media
 
-// Patch ke andar
+// Inside Patch
 'Profile Pic': imgProfile.Image</code></pre>
-<p class="note">Image column ka behaviour version ke hisaab se alag ho sakta hai; apne app mein test karo.</p>
+<p class="note">Image columns may behave differently in different versions; test in your app.</p>
 
-<h2>🧩 Poora Example (kuch columns)</h2>
+<h2>🧩 Full Example (some columns)</h2>
 <pre><code>Patch('Employee Database',
     Defaults('Employee Database'),
     {
@@ -1238,27 +1238,27 @@ AddMediaButton1.Media
     }
 )</code></pre>
 
-<h2>🐞 Error Aaye To</h2>
+<h2>🐞 If You Get an Error</h2>
 <ul>
-<li>Jaise: "item could not be created. Check if input is valid"</li>
-<li><b>Monitor</b> (advanced tools) kholo → data clear → button dobara → request mein <b>null</b> / galat value dhundo</li>
-<li>Video mein wajah: demo ke liye combo ka data source badla tha, purane selection se Working Days <b>null</b> gaya → selection clear karke dobara chuna</li>
-<li>Formula ke hisse ka <b>return type</b> check karo: record ya table</li>
-<li>🔧 <b>Trick:</b> blank screen par Edit form + wahi column jodo → data card ki <code>Update</code> property dekho, Power Apps khud kya bhejta hai</li>
+<li>Example: "item could not be created. Check if input is valid"</li>
+<li>Open <b>Monitor</b> (advanced tools) → clear data → click the button again → look for <b>null</b> or wrong values in the request</li>
+<li>Cause in the video: the combo's data source was changed for the demo, so old selections sent <b>null</b> for Working Days → clearing and selecting again fixed it</li>
+<li>Check the <b>return type</b> of each part of the formula: record or table</li>
+<li>🔧 <b>Trick:</b> on a blank screen, add an Edit form with the same column → look at the data card's <code>Update</code> property to see what Power Apps sends</li>
 </ul>
-<p class="note">List, column aur control ke naam apni app jaise likho. Code run karke test nahi kiya.</p>
+<p class="note">Use your own list, column and control names. Code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> Choice = <code>{Value}</code>, Lookup = <code>{Id, Value}</code>, Person = Claims wala record, <b>multi = table</b></div>
+<div class="tip">🧠 <b>Remember:</b> Choice = <code>{Value}</code>, Lookup = <code>{Id, Value}</code>, Person = record with Claims, <b>multi = table</b></div>
 
 <hr>
 <h1>🔁 ForAll Function</h1>
 <p class="note">Video 19</p>
 
 <ul>
-<li><b><code>ForAll(Table, Formula)</code></b> = table / collection ke <b>har record</b> par formula ya action</li>
-<li>Use: kai records update, create, delete; collection banana; gallery ke selected items process karna</li>
-<li>ForAll <b>result ki table</b> bhi return karta hai</li>
-<li><code>ThisRecord</code> = abhi wala record. Ek column wali collection mein column <code>Value</code></li>
+<li><b><code>ForAll(Table, Formula)</code></b> = runs a formula or action on <b>every record</b> of a table or collection</li>
+<li>Use it to update, create or delete many records, to build a collection, or to process selected gallery items</li>
+<li>ForAll also <b>returns a table</b> of results</li>
+<li><code>ThisRecord</code> = the current record. In a one-column collection, the column is <code>Value</code></li>
 </ul>
 
 <h2>1️⃣ Squares</h2>
@@ -1266,24 +1266,24 @@ AddMediaButton1.Media
 
 ClearCollect(colSquares, ForAll(colNumbers, Value * Value))    // 1, 4, 9, 16, 25</code></pre>
 
-<h2>2️⃣ Selected Requests Approve (gallery + checkbox)</h2>
+<h2>2️⃣ Approve Selected Requests (gallery + checkbox)</h2>
 <pre><code>ForAll(
-    Filter(Gallery1.AllItems, Checkbox1.Value),     // sirf ticked rows
+    Filter(Gallery1.AllItems, Checkbox1.Value),     // only ticked rows
     Patch('Request List', ThisRecord,
         {Status: {Value: "Approved"}, 'Approved Date': Today()})
 );
 Notify("Selected requests approved", NotificationType.Success)</code></pre>
-<p class="note">Extra: <code>ThisRecord</code> par Patch mein error aaye to record ki jagah <code>LookUp('Request List', ID = ThisRecord.ID)</code> do. Is simple code mein Notify save ka result alag se check nahi karta.</p>
+<p class="note">Extra: if Patch gives an error with <code>ThisRecord</code>, use <code>LookUp('Request List', ID = ThisRecord.ID)</code> as the record. In this simple code, Notify does not check whether the save worked.</p>
 
-<h2>3️⃣ Saare Pending Update (bina gallery)</h2>
-<p>❌ Jis <b>live data source</b> par ForAll chal raha hai, usi ko andar <code>Patch</code> karne par video mein error aaya: <i>function same data source par operate nahi kar sakta</i>.</p>
-<p>✅ Pehle collection mein lo, phir uspar ForAll:</p>
+<h2>3️⃣ Update All Pending (without a gallery)</h2>
+<p>❌ In the video, using <code>Patch</code> inside ForAll on the same <b>live data source</b> that ForAll was looping over gave an error: <i>the function cannot work on the same data source</i>.</p>
+<p>✅ First put the records in a collection, then run ForAll on it:</p>
 <pre><code>ClearCollect(colPending, Filter('Request List', Status.Value = "Pending"));
 ForAll(colPending,
     Patch('Request List', ThisRecord, {Status: {Value: "Approved"}})
 )</code></pre>
 
-<h2>4️⃣ Collection → SharePoint (naye records)</h2>
+<h2>4️⃣ Collection → SharePoint (new records)</h2>
 <pre><code>ClearCollect(colNewRequests,
     {Title: "Request 11", Status: "Pending"},
     {Title: "Request 12", Status: "Pending"}
@@ -1297,17 +1297,17 @@ ForAll(colNewRequests,
 )</code></pre>
 
 <h2>5️⃣ Copy + Calculation</h2>
-<pre><code>// Sirf copy: ForAll ki zaroorat nahi
+<pre><code>// Only copy: ForAll is not needed
 ClearCollect(colSelected, Filter(Gallery1.AllItems, Checkbox1.Value))
 
-// Naya column: Total Price (video: Collect ForAll ke andar)
+// New column: Total Price (video: Collect inside ForAll)
 Clear(colOutput);
 ForAll(colSelected,
     Collect(colOutput,
         {Title: ThisRecord.Title, TotalPrice: ThisRecord.Quantity * ThisRecord.Price})
 )
 
-// Extra: same kaam saaf tareeke se
+// Extra: a cleaner way to do the same
 ClearCollect(colOutput,
     ForAll(colSelected,
         {Title: ThisRecord.Title, TotalPrice: ThisRecord.Quantity * ThisRecord.Price}))
@@ -1316,14 +1316,14 @@ ClearCollect(colOutput,
 ClearCollect(colBonus,
     ForAll(Employees, {Title: ThisRecord.Title, Bonus: ThisRecord.Salary * 0.1}))</code></pre>
 
-<h2>6️⃣ Selected Records Delete</h2>
+<h2>6️⃣ Delete Selected Records</h2>
 <pre><code>ForAll(
     Filter(Gallery1.AllItems, Checkbox1.Value),
     Remove('Request List', ThisRecord)
 )</code></pre>
-<p class="note">⚠️ Extra: yeh backend se <b>asli records delete</b> karta hai. Pehle confirmation lo aur test data par try karo.</p>
+<p class="note">⚠️ Extra: this <b>deletes real records</b> from the backend. Ask for confirmation first and try it on test data.</p>
 
-<h2>7️⃣ Named Columns wali Table</h2>
+<h2>7️⃣ Table with Named Columns</h2>
 <pre><code>ForAll(Sequence(3),
     {Number: ThisRecord.Value, DoubleNumber: ThisRecord.Value * 2}
 )
@@ -1331,56 +1331,56 @@ ClearCollect(colBonus,
 
 <h2>⚠️ Pitfalls</h2>
 <ul>
-<li>Records <b>strict order</b> mein process honge, yeh mat maano</li>
-<li><b>Nested ForAll</b> se bacho: performance girti hai</li>
-<li>ForAll purana data <b>clear nahi</b> karta → <code>Clear</code> / <code>ClearCollect</code></li>
-<li><b>Delegation:</b> 10,000 pending hon tab bhi <code>colPending</code> mein sirf <b>500</b> (setting se max <b>2000</b>) aayenge. Baaki ke liye button dobara chalana pad sakta hai; count check karo</li>
-<li>Create = <code>Defaults</code>; update = <b>sahi record</b> do</li>
-<li>Extra: <code>Gallery.AllItems</code> mein sirf <b>load ho chuke</b> rows hote hain</li>
-<li>Extra: ForAll ke andar <code>Set</code>, <code>UpdateContext</code>, <code>Clear</code>, <code>ClearCollect</code> nahi chalte (<code>Collect</code> chalta hai)</li>
+<li>Do not expect records to be processed in <b>strict order</b></li>
+<li>Avoid <b>nested ForAll</b>: it slows the app</li>
+<li>ForAll does <b>not clear</b> old data → use <code>Clear</code> / <code>ClearCollect</code></li>
+<li><b>Delegation:</b> even with 10,000 pending records, <code>colPending</code> gets only <b>500</b> (setting: max <b>2000</b>). You may need to click the button again for the rest; check the count</li>
+<li>Create = <code>Defaults</code>. Update = pass the <b>correct record</b></li>
+<li>Extra: <code>Gallery.AllItems</code> has only the rows that are <b>already loaded</b></li>
+<li>Extra: <code>Set</code>, <code>UpdateContext</code>, <code>Clear</code> and <code>ClearCollect</code> do not work inside ForAll (<code>Collect</code> works)</li>
 </ul>
-<p class="note">List, column, gallery aur checkbox ke naam apne app jaise likho. Naye (modern) checkbox mein property ka naam alag ho sakta hai. Code run karke test nahi kiya.</p>
+<p class="note">Use your own list, column, gallery and checkbox names. A new (modern) checkbox may use a different property name. Code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> <code>ForAll(Table, Formula)</code>. Usi live source ko Patch karna ho to <b>pehle collection</b> mein lo</div>
+<div class="tip">🧠 <b>Remember:</b> <code>ForAll(Table, Formula)</code>. To Patch the same live source, <b>first put it in a collection</b></div>
 
 <hr>
 <h1>📦 Containers</h1>
 <p class="note">Video 20</p>
 
 <ul>
-<li><b>Container</b> = kai controls ka group (<b>parent → child</b>); container ke andar container bhi</li>
-<li>Parent chhupao → saare child chhupte hain; parent hilao → sab saath chalte hain</li>
-<li>Fayda: ek jagah <code>Visible</code> / position, aasaan maintenance, responsive layout</li>
-<li>Naya control andar daalne se pehle <b>tree view mein container select</b> karo, warna bahar add hoga</li>
-<li>Existing controls: <code>Ctrl+X</code> → container select → <code>Ctrl+V</code></li>
-<li>Har jagah zaroori nahi; jahan faayda ho wahan lagao</li>
+<li>A <b>container</b> groups many controls (<b>parent → child</b>). You can put a container inside a container</li>
+<li>Hide the parent → all children hide. Move the parent → all move together</li>
+<li>Benefits: set <code>Visible</code> or position in one place, easy maintenance, responsive layout</li>
+<li>Before adding a new control inside, <b>select the container in the tree view</b>, or it is added outside</li>
+<li>Existing controls: <code>Ctrl+X</code> → select the container → <code>Ctrl+V</code></li>
+<li>You do not need them everywhere; use them where they help</li>
 </ul>
 
 <h2>🧱 Types</h2>
 <div class="scroll">
 <table>
 <tr><th>Type</th><th>Behaviour</th></tr>
-<tr><td><b>Container</b> (normal)</td><td>Child ki position / size aap set karte ho (zyada control)</td></tr>
-<tr><td><b>Vertical</b></td><td>Child upar se neeche <b>apne aap</b>; X / Y set nahi karte</td></tr>
-<tr><td><b>Horizontal</b></td><td>Child side by side apne aap</td></tr>
-<tr><td><b>Grid</b></td><td>Video ke time <b>preview</b>; cover nahi hua</td></tr>
+<tr><td><b>Container</b> (normal)</td><td>You set the position and size of children (more control)</td></tr>
+<tr><td><b>Vertical</b></td><td>Children stack top to bottom <b>automatically</b>; no X / Y to set</td></tr>
+<tr><td><b>Horizontal</b></td><td>Children sit side by side automatically</td></tr>
+<tr><td><b>Grid</b></td><td>It was in <b>preview</b> at the time of the video; not covered</td></tr>
 </table>
 </div>
 
 <h2>⚙️ Important Properties</h2>
 <ul>
 <li><b>Justify (vertical):</b> Start, Center, End, Space between</li>
-<li><b>Align (horizontal):</b> Start, Center, End, <b>Stretch</b> (poori width)</li>
-<li><b>Flexible height / width:</b> bachi hui jagah le leta hai; fix size chahiye to Off</li>
-<li><b>Minimum width:</b> video: aam taur par 0; tab badhao jab content ko pakki jagah chahiye</li>
-<li><b>Gap:</b> child ke beech space · <b>Padding:</b> andar ka space (video: default 8)</li>
+<li><b>Align (horizontal):</b> Start, Center, End, <b>Stretch</b> (full width)</li>
+<li><b>Flexible height / width:</b> takes the remaining space; turn it Off for a fixed size</li>
+<li><b>Minimum width:</b> video: usually 0; increase it when content needs a fixed amount of space</li>
+<li><b>Gap:</b> space between children · <b>Padding:</b> space inside (video: default 8)</li>
 <li>Border, Drop shadow, background, Border radius (rounded corners)</li>
 </ul>
 
 <h2>💻 Examples</h2>
-<p><b>"Other" chunne par hi extra fields: sirf parent container → Visible</b></p>
+<p><b>Show extra fields only for "Other": set only the parent container → Visible</b></p>
 <pre><code>Dropdown1.Selected.Value = "Other"</code></pre>
-<p><b>Normal container: do controls aadhi-aadhi width</b></p>
+<p><b>Normal container: two controls with half width each</b></p>
 <pre><code>// Left control
 X: 0
 Width: Parent.Width / 2
@@ -1388,7 +1388,7 @@ Width: Parent.Width / 2
 // Right control
 X: Parent.Width / 2
 Width: Parent.Width / 2</code></pre>
-<p class="note"><code>Naam: formula</code> sirf samjhane ke liye hai; sirf formula us property mein daalo.</p>
+<p class="note">The <code>Name: formula</code> style is only for explanation; put only the formula in that property.</p>
 
 <h2>📝 Form Layout (Employee Registration)</h2>
 <pre><code>Vertical container          (Justify: Start, Gap: 10, Padding: 20)
@@ -1399,82 +1399,82 @@ Width: Parent.Width / 2</code></pre>
  ├─ Horizontal container    (Email)
  ├─ Horizontal container    (Department)
  └─ Submit button</code></pre>
-<p>Ek row banao → horizontal container ka border / shadow <b>None</b> → copy → vertical container select → paste. Order tree view mein drag karke theek karo.</p>
+<p>Make one row → set the horizontal container's border and shadow to <b>None</b> → copy it → select the vertical container → paste. Fix the order by dragging in the tree view.</p>
 
-<h2>🧩 Header Component (container ke saath)</h2>
+<h2>🧩 Header Component (with a container)</h2>
 <ul>
 <li>Component: Width <code>App.Width</code>, Height <code>80</code></li>
-<li>Andar horizontal container: Width <code>Parent.Width</code>, Gap <code>20</code></li>
-<li>Back button · title label (Flexible width On) · user image 50×50, gol (radius), <code>User().Image</code></li>
+<li>Horizontal container inside: Width <code>Parent.Width</code>, Gap <code>20</code></li>
+<li>Back button · title label (Flexible width On) · user image 50×50, round (radius), <code>User().Image</code></li>
 </ul>
 
 <h2>🗔 Page Layout (Sidebar)</h2>
-<p>New screen templates (Sidebar, Split screen, Header and footer) bhi containers use karte hain. Manual:</p>
+<p>New screen templates (Sidebar, Split screen, Header and footer) also use containers. To build it yourself:</p>
 <pre><code>Vertical container   X: 0, Y: 0, Width: Parent.Width, Height: Parent.Height
  ├─ Horizontal: Header     (Flexible height: Off, Height: 80)
  └─ Horizontal: Body
       ├─ Vertical: Navigation  (Flexible width: Off, Width: 150)
       └─ Vertical: Content     (Flexible width: On)</code></pre>
-<p class="note">Video mein bahar wale container ki height <code>Parent.Width</code> boli gayi; poori screen bharne ke liye <code>Parent.Height</code> sahi hai.</p>
-<p class="note">Extra: sach mein responsive app ke liye Settings → Display mein <b>Scale to fit Off</b> karna padta hai (detail aage). Property ke naam aapke version mein thode alag ho sakte hain. Code run karke test nahi kiya.</p>
+<p class="note">The video says <code>Parent.Width</code> for the height of the outer container; to fill the whole screen, <code>Parent.Height</code> is correct.</p>
+<p class="note">Extra: for a truly responsive app, you also need to turn <b>Scale to fit Off</b> in Settings → Display (details later). Property names may be a little different in your version. Code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> Related controls → container. Form = <b>vertical</b> ke andar <b>horizontal</b> rows; spacing ke liye <code>Gap</code> + <code>Padding</code></div>
+<div class="tip">🧠 <b>Remember:</b> Related controls → container. Form = <b>horizontal</b> rows inside a <b>vertical</b> container; use <code>Gap</code> + <code>Padding</code> for spacing</div>
 
 <hr>
 <h1>⚡ Power Automate Basics</h1>
-<p class="note">Power Apps ke saath integration</p>
+<p class="note">With Power Apps integration</p>
 
 <ul>
-<li><b>Power Automate</b> = repetitive tasks / business process <b>automate</b>, low-code / no-code: "kuch hua → yeh kaam karo"</li>
-<li>Example: expense request → manager ko email → approval → status update</li>
-<li>SharePoint, Outlook, Teams, Excel, Power Apps wagairah se connect</li>
-<li><code>make.powerautomate.com</code> → <b>My flows</b> → New flow (templates bhi hain)</li>
+<li><b>Power Automate</b> <b>automates</b> repeated tasks and business processes with low code or no code: "when something happens → do this"</li>
+<li>Example: expense request → email to manager → approval → status update</li>
+<li>Connects with SharePoint, Outlook, Teams, Excel, Power Apps and more</li>
+<li><code>make.powerautomate.com</code> → <b>My flows</b> → New flow (templates are also there)</li>
 </ul>
 
 <h2>🔀 3 Main Flow Types</h2>
 <div class="scroll">
 <table>
-<tr><th>Type</th><th>Kab chalta hai</th><th>Example</th></tr>
-<tr><td><b>Automated</b></td><td>Koi <b>event</b> ho</td><td>Naya item → email; email aaye → attachment SharePoint mein save</td></tr>
-<tr><td><b>Instant</b></td><td>User <b>manually</b> chalaye (button)</td><td>Power Apps ka Submit button</td></tr>
-<tr><td><b>Scheduled</b></td><td>Tay <b>time</b> par</td><td>Har Monday 9 AM pending requests ki report</td></tr>
+<tr><th>Type</th><th>When it runs</th><th>Example</th></tr>
+<tr><td><b>Automated</b></td><td>When an <b>event</b> happens</td><td>New item → email; new email → save attachment in SharePoint</td></tr>
+<tr><td><b>Instant</b></td><td>When a user runs it <b>manually</b> (button)</td><td>Submit button in Power Apps</td></tr>
+<tr><td><b>Scheduled</b></td><td>At a set <b>time</b></td><td>Report of pending requests every Monday at 9 AM</td></tr>
 </table>
 </div>
 
 <h2>🧠 Concepts</h2>
 <div class="scroll">
 <table>
-<tr><th>Term</th><th>Matlab</th></tr>
-<tr><td><b>Trigger</b></td><td>Flow <b>kab</b> shuru ho</td></tr>
-<tr><td><b>Action</b></td><td>Flow <b>kya</b> kare (ek ya kai)</td></tr>
-<tr><td><b>Connector</b></td><td><b>Capability</b>: service aur uske actions (SharePoint, Outlook)</td></tr>
-<tr><td><b>Connection</b></td><td><b>Access</b>: kis account se authenticate</td></tr>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>Trigger</b></td><td><b>When</b> the flow starts</td></tr>
+<tr><td><b>Action</b></td><td><b>What</b> the flow does (one or many)</td></tr>
+<tr><td><b>Connector</b></td><td><b>Capability</b>: a service and its actions (SharePoint, Outlook)</td></tr>
+<tr><td><b>Connection</b></td><td><b>Access</b>: which account is used to sign in</td></tr>
 </table>
 </div>
 <ul>
-<li>Manual flow: My flows (ya <b>Shared with me</b>) → ▶ Run</li>
-<li>"Connection not set up" error → flow <b>Edit</b> karke connection check karo, dobara run</li>
-<li><b>Run history</b> (video: 28 din) mein har step ka input / output dikhta hai</li>
-<li><b>Compose</b> = value rakhne / dekhne wala step (variables bhi hote hain)</li>
+<li>Manual flow: My flows (or <b>Shared with me</b>) → ▶ Run</li>
+<li>"Connection not set up" error → <b>Edit</b> the flow, check the connection, run again</li>
+<li><b>Run history</b> (video: 28 days) shows the input and output of each step</li>
+<li><b>Compose</b> = a step to hold and see a value (there are variables too)</li>
 </ul>
 
-<h2>1️⃣ Instant Flow: Power Apps se Addition</h2>
+<h2>1️⃣ Instant Flow: Addition from Power Apps</h2>
 <ol>
-<li>Instant cloud flow, naam <code>MakeAddition</code> → trigger <b>When Power Apps calls a flow</b></li>
+<li>Instant cloud flow, name <code>MakeAddition</code> → trigger <b>When Power Apps calls a flow</b></li>
 <li>Inputs: <code>Number1</code>, <code>Number2</code> (Number type)</li>
-<li><b>Compose</b> → expression <code>add()</code>, andar dono inputs <b>dynamic content</b> se</li>
-<li><b>Respond to Power Apps</b> → output <code>output</code> = Compose ka output → Save</li>
-<li>Power Apps: <b>Power Automate</b> pane (left bar / ⋯) → <b>Add flow</b> (na dikhe to refresh)</li>
+<li><b>Compose</b> → <code>add()</code> expression, with both inputs from <b>dynamic content</b></li>
+<li><b>Respond to Power Apps</b> → output <code>output</code> = output of Compose → Save</li>
+<li>Power Apps: <b>Power Automate</b> pane (left bar / ⋯) → <b>Add flow</b> (refresh if you don't see it)</li>
 </ol>
-<p><b>Compose expression ka structure</b></p>
+<p><b>Structure of the Compose expression</b></p>
 <pre><code>add( [Number1 dynamic content], [Number2 dynamic content] )</code></pre>
 <p><b>Button → OnSelect</b></p>
 <pre><code>Set(varOutput, MakeAddition.Run(3, 8))</code></pre>
 <p><b>Label → Text</b></p>
 <pre><code>varOutput.output      // 11</code></pre>
-<p class="note">Brackets wale naam type mat karo, dynamic content se chuno. Flow ka naam aur output property <b>suggestions</b> se lo; app mein thoda alag dikh sakta hai.</p>
+<p class="note">Do not type the names in square brackets; pick them from dynamic content. Take the flow name and output property from the <b>suggestions</b>; they may look a little different in your app.</p>
 
-<h2>2️⃣ Automated Flow: Naya Employee → Manager ko Email</h2>
+<h2>2️⃣ Automated Flow: New Employee → Email to Manager</h2>
 <ol>
 <li>Trigger: SharePoint <b>When an item is created</b> → Site Address, List (<code>Employee Details</code>)</li>
 <li>Action: <b>Send an email (V2)</b> → To: manager</li>
@@ -1482,82 +1482,82 @@ Width: Parent.Width / 2</code></pre>
 <li>Body: message + <b>Link to item</b></li>
 <li>Save</li>
 </ol>
-<p><b>App ke Save button → OnSelect</b></p>
+<p><b>Save button in the app → OnSelect</b></p>
 <pre><code>SubmitForm(Form1)</code></pre>
 <ul>
-<li>Automated flow app mein <b>add nahi karte</b>; list mein item bante hi <b>apne aap</b> chalta hai</li>
-<li>Trigger turant nahi hota (video: ~30 sec se 1 min). Extra: kabhi kai minute bhi lag sakte hain</li>
+<li>You <b>do not add</b> an automated flow to the app; it runs <b>automatically</b> when an item is created in the list</li>
+<li>It does not trigger instantly (video: about 30 sec to 1 min). Extra: sometimes it can take several minutes</li>
 </ul>
 
 <h2>🔒 Extra Tips</h2>
 <ul>
-<li>Pehle email <b>apne aap ko</b> bhej kar test karo</li>
-<li>Email mein bank details / DOB jaisa sensitive data mat daalo</li>
-<li>"Link to item" kholne ke liye receiver ko list ki permission chahiye</li>
-<li>Connection kiska hai dhyan rakho: actions usi account se hote hain; team ke zaroori flows ke liye ek vyakti par depend mat raho</li>
+<li>First test by sending the email <b>to yourself</b></li>
+<li>Do not put sensitive data like bank details or DOB in emails</li>
+<li>To open "Link to item", the receiver needs permission on the list</li>
+<li>Note whose connection it is: actions run from that account. For important team flows, do not depend on one person</li>
 </ul>
-<p class="note">Approvals, reminders jaise advanced use cases aage. Naye version mein trigger / action ke naam thode alag ho sakte hain. Flow aur code run karke test nahi kiya.</p>
+<p class="note">Advanced uses like approvals and reminders come later. Trigger and action names may be a little different in newer versions. Flows and code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> <b>Trigger</b> = kab, <b>Action</b> = kya. Power Apps button se flow = <b>Instant</b>; data badalne par = <b>Automated</b>; time par = <b>Scheduled</b></div>
+<div class="tip">🧠 <b>Remember:</b> <b>Trigger</b> = when, <b>Action</b> = what. Flow from a Power Apps button = <b>Instant</b>; on data change = <b>Automated</b>; at a set time = <b>Scheduled</b></div>
 
 <hr>
 <h1>🚚 Delegation</h1>
 <p class="note">Video 22 (Advanced module)</p>
 
-<p><b>Delegation</b> = Power Apps kaam (filter, sort) <b>data source se karwata hai</b>; sirf matching data app mein aata hai.</p>
+<p><b>Delegation</b> means Power Apps asks the <b>data source to do the work</b> (filter, sort). Only the matching data comes to the app.</p>
 
-<h2>📦 Warehouse Example (50,000 boxes, "Finance" wale chahiye)</h2>
+<h2>📦 Warehouse Example (50,000 boxes, you need the "Finance" ones)</h2>
 <div class="scroll">
 <table>
-<tr><th></th><th>Kya hota hai</th></tr>
-<tr><td>✅ <b>Delegation</b></td><td>Worker saare 50,000 mein dhundta hai → saare sahi boxes</td></tr>
-<tr><td>❌ <b>Bina delegation</b></td><td>Sirf pehle 2,000 laata hai, aap unme dhundo → baaki <b>miss</b></td></tr>
+<tr><th></th><th>What happens</th></tr>
+<tr><td>✅ <b>With delegation</b></td><td>The worker searches all 50,000 → you get all the right boxes</td></tr>
+<tr><td>❌ <b>Without delegation</b></td><td>The worker brings only the first 2,000 and you search them → you <b>miss</b> the rest</td></tr>
 </table>
 </div>
 
-<h2>⚙️ Non-delegable formula par kya hota hai</h2>
+<h2>⚙️ What Happens with a Non-delegable Formula</h2>
 <ul>
-<li>Data source sirf pehle <b>500</b> records bhejta hai (default); formula app mein unhi par chalta hai</li>
-<li><b>Error nahi aata</b>, bas result <b>adhoora</b> ho sakta hai. Matching record 500 ke baad ho to nahi milega</li>
-<li>Formula par <b>underline / warning triangle</b> = <b>delegation warning</b>. Samjhe bina ignore mat karo</li>
-<li>Settings → <b>Data row limit</b>: 1 se <b>2000</b>. Yeh sirf workaround hai; tabhi chalega jab data itne se kam rahe</li>
-<li>Delegation <b>data source par depend</b> karta hai: ek mein delegable function dusre mein shayad nahi. Microsoft Learn ka <b>Delegation overview</b> dekho</li>
+<li>The data source sends only the first <b>500</b> records (default); the formula runs on them inside the app</li>
+<li>There is <b>no error</b>, but the result can be <b>incomplete</b>. A matching record after the first 500 is not found</li>
+<li>An <b>underline / warning triangle</b> on the formula = <b>delegation warning</b>. Do not ignore it without understanding it</li>
+<li>Settings → <b>Data row limit</b>: 1 to <b>2000</b>. This is only a workaround; it works only if your data stays below that number</li>
+<li>Delegation <b>depends on the data source</b>: a function that is delegable in one may not be in another. See the <b>Delegation overview</b> on Microsoft Learn</li>
 </ul>
-<p class="note">⚠️ Video mein ek jagah SharePoint ke "pehle 5,000 records" bhejne ki baat aati hai. App ko is case mein data row limit jitne (500, max 2000) hi records milte hain. 5,000 SharePoint ka alag <b>list view threshold</b> hai (Extra).</p>
+<p class="note">⚠️ At one point the video says SharePoint sends the "first 5,000 records". In this case, the app gets only as many records as the data row limit (500, max 2000). 5,000 is a separate SharePoint <b>list view threshold</b> (Extra).</p>
 
 <h2>💻 Code</h2>
-<p><b>Counting (10,000+ rows wali list)</b></p>
-<pre><code>CountRows('Employee Database')      // 500 dikha: non-delegable (SharePoint)
+<p><b>Counting (list with 10,000+ rows)</b></p>
+<pre><code>CountRows('Employee Database')      // showed 500: non-delegable (SharePoint)
 
-CountRows(Gallery2.AllItems)        // 100, scroll par 200, 300…
-                                    // yeh sirf LOADED rows hain, total nahi</code></pre>
-<p class="note">SharePoint ke poore count ke liye alag tareeka chahiye, jaise Power Automate + SharePoint REST API. Dataverse mein counting ke rules alag hain (Extra).</p>
-<p><b>✅ Delegable: gallery scroll karne par 100-100 karke saare matching records</b></p>
+CountRows(Gallery2.AllItems)        // 100, then 200, 300… on scroll
+                                    // these are only LOADED rows, not the total</code></pre>
+<p class="note">To count the full SharePoint list, you need another way, like Power Automate + SharePoint REST API. Dataverse has different counting rules (Extra).</p>
+<p><b>✅ Delegable: all matching records load 100 at a time as you scroll the gallery</b></p>
 <pre><code>Filter('Employee Database', StartsWith(Title, "Lima"))
 
-Filter('Employee Database', Department.Value = "Finance")   // Department choice column ho to</code></pre>
+Filter('Employee Database', Department.Value = "Finance")   // if Department is a choice column</code></pre>
 <p><b>❌ Non-delegable (SharePoint)</b></p>
-<pre><code>Filter('Employee Database', Len(Title) > 50)     // Len, Left wagairah</code></pre>
+<pre><code>Filter('Employee Database', Len(Title) > 50)     // Len, Left and similar</code></pre>
 
 <h2>🛡️ Best Practices</h2>
 <ul>
-<li>Zyada se zyada condition <b>delegable</b> operators se banao</li>
-<li>Non-delegable kaam sirf <b>pehle se filter hue chhote result</b> par karo</li>
-<li>SharePoint columns ko <b>index</b> karo (badi list; detail aage)</li>
-<li>Bada data local load karne se app <b>slow / crash</b> ho sakti hai</li>
+<li>Build as many conditions as possible with <b>delegable</b> operators</li>
+<li>Do non-delegable work only on a <b>small result that is already filtered</b></li>
+<li><b>Index</b> SharePoint columns (for big lists; details later)</li>
+<li>Loading a lot of data locally can make the app <b>slow or crash</b></li>
 </ul>
-<pre><code>// Pehle delegable, phir local filter
+<pre><code>// First delegable, then local filter
 ClearCollect(colFinance,
     Filter('Employee Database', Department.Value = "Finance"));
 
 Filter(colFinance, Len(Title) > 50)</code></pre>
-<p class="note">⚠️ Yeh tabhi <b>sahi</b> hai jab Finance ke records data row limit se kam hon. <code>colFinance</code> bhi 500 / 2000 par ruk jata hai.</p>
+<p class="note">⚠️ This is <b>correct</b> only if the Finance records are fewer than the data row limit. <code>colFinance</code> also stops at 500 / 2000.</p>
 
 <h2>🎤 Interview Answer (Extra)</h2>
-<p>"Delegation matlab query ka processing data source par hota hai. Non-delegable formula mein Power Apps sirf data row limit (500 default, max 2000) jitne records par kaam karta hai, isliye results adhoore ho sakte hain. Main delegable functions use karta hoon, warning check karta hoon aur limit se bade data par test karta hoon."</p>
-<p class="note">Yeh answer apne experience ke hisaab se bolo. Delegable functions ki list badalti rehti hai aur column type par bhi depend karti hai. Code run karke test nahi kiya.</p>
+<p>"Delegation means the query is processed by the data source. With a non-delegable formula, Power Apps works only on records up to the data row limit (500 by default, 2000 max), so results can be incomplete. I use delegable functions, check the warnings, and test with more data than the limit."</p>
+<p class="note">Change this answer to match your own experience. The list of delegable functions keeps changing and also depends on the column type. Code not run or tested.</p>
 
-<div class="tip">🧠 <b>Yaad rakho:</b> Delegation = <b>kaam data source karega</b>. Warning ka matlab: <b>data miss ho sakta hai</b>; limit 2000 karna asli fix nahi</div>
+<div class="tip">🧠 <b>Remember:</b> Delegation = <b>the data source does the work</b>. A warning means <b>data can be missed</b>. Raising the limit to 2000 is not the real fix</div>
 </div>
 </body>
 </html>
