@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Notes</title>
+<style>
+  body { margin:0; background:#f4f6f8; color:#1f2933; font:16px/1.6 "Segoe UI", Arial, sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:24px 18px 48px; background:#fff; }
+  h1 { font-size:1.5rem; color:#1d4ed8; margin:8px 0; }
+  h2 { font-size:1.1rem; margin:20px 0 6px; }
+  hr { border:0; border-top:2px solid #d9e2ec; margin:32px 0; }
+  ul, ol { padding-left:22px; margin:6px 0; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; margin:6px 0; }
+  th, td { border:1px solid #cbd2d9; padding:5px 10px; text-align:left; vertical-align:top; }
+  th { background:#dbeafe; }
+  pre { background:#1f2933; color:#f0f4f8; padding:12px; border-radius:6px; overflow-x:auto; font:14px/1.5 Consolas, monospace; }
+  .note { color:#627d98; font-size:.9rem; margin:4px 0; }
+  .tip { background:#fff8e1; border-left:4px solid #f0b429; padding:10px 14px; margin-top:16px; border-radius:4px; }
+  tr.in td { background:#e3f7e3; }
+  tr.bad td { background:#fdecea; }
+  tr.out td { color:#829ab1; }
+  .bar { height:14px; background:#2563eb; border-radius:3px; }
+  .result { background:#e3f7e3; border:1px solid #9bd49b; border-radius:6px; padding:10px 14px; margin:8px 0; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:10px 0; }
+  .box { border:2px solid #93c5fd; border-radius:8px; padding:8px 12px; background:#f0f7ff; text-align:center; }
+  .box small { display:block; color:#627d98; }
+  .box.final { border-color:#6cc26c; background:#e3f7e3; }
+  .arrow { font-size:1.4rem; color:#627d98; }
+  .dot { display:inline-block; width:28px; height:28px; line-height:28px; border-radius:50%; text-align:center; color:#fff; font-weight:600; margin-right:4px; }
+  .rn { background:#2563eb; } .rk { background:#c2650a; } .dr { background:#2b8a3e; }
+  .bar, .box, .dot, th, tr td, .result { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>💰 Find the Nth Highest Salary</h1>
+<p class="note">SQL Server interview question</p>
+
+<h2>📊 Sample data: Employees</h2>
+<div class="scroll">
+<table>
+  <tr><th>ID</th><th>FirstName</th><th>LastName</th><th>Gender</th><th>Salary</th><th style="width:25%">Chart</th></tr>
+  <tr><td>1</td><td>Ben</td><td>Hoskins</td><td>Male</td><td>70,000</td><td><div class="bar" style="width:88%"></div></td></tr>
+  <tr><td>2</td><td>Mark</td><td>Hastings</td><td>Male</td><td>60,000</td><td><div class="bar" style="width:75%"></div></td></tr>
+  <tr><td>3</td><td>Steve</td><td>Pound</td><td>Male</td><td>45,000</td><td><div class="bar" style="width:56%"></div></td></tr>
+  <tr><td>4</td><td>Ben</td><td>Hoskins</td><td>Male</td><td>70,000</td><td><div class="bar" style="width:88%"></div></td></tr>
+  <tr><td>5</td><td>Philip</td><td>Hastings</td><td>Male</td><td>45,000</td><td><div class="bar" style="width:56%"></div></td></tr>
+  <tr><td>6</td><td>Mary</td><td>Lambeth</td><td>Female</td><td>30,000</td><td><div class="bar" style="width:38%"></div></td></tr>
+  <tr><td>7</td><td>Valarie</td><td>Vikings</td><td>Female</td><td>35,000</td><td><div class="bar" style="width:44%"></div></td></tr>
+  <tr><td>8</td><td>John</td><td>Stanmore</td><td>Male</td><td>80,000</td><td><div class="bar" style="width:100%"></div></td></tr>
+</table>
+</div>
+
+<h2>💻 Create the table</h2>
+<pre><code>CREATE TABLE Employees (
+    ID        int PRIMARY KEY IDENTITY,
+    FirstName nvarchar(50),
+    LastName  nvarchar(50),
+    Gender    nvarchar(50),
+    Salary    int
+);
+
+INSERT INTO Employees VALUES
+('Ben',     'Hoskins',  'Male',   70000),
+('Mark',    'Hastings', 'Male',   60000),
+('Steve',   'Pound',    'Male',   45000),
+('Ben',     'Hoskins',  'Male',   70000),
+('Philip',  'Hastings', 'Male',   45000),
+('Mary',    'Lambeth',  'Female', 30000),
+('Valarie', 'Vikings',  'Female', 35000),
+('John',    'Stanmore', 'Male',   80000);</code></pre>
+
+<h2>1️⃣ Highest and 2nd highest</h2>
+<pre><code>-- Highest = 80000
+SELECT MAX(Salary) FROM Employees;
+
+-- 2nd highest = 70000
+SELECT MAX(Salary) FROM Employees
+WHERE Salary &lt; (SELECT MAX(Salary) FROM Employees);</code></pre>
+
+<h2>2️⃣ Nth highest: subquery</h2>
+<pre><code>SELECT TOP 1 Salary
+FROM (
+    SELECT DISTINCT TOP 3 Salary      -- 3 = N
+    FROM Employees
+    ORDER BY Salary DESC
+) AS Result
+ORDER BY Salary;                      -- ascending</code></pre>
+<p><b>How it works for N = 3:</b></p>
+<div class="flow">
+  <div class="box">80000<br>70000<br>60000<small>Inner: top 3 different</small></div>
+  <div class="arrow">➜</div>
+  <div class="box">60000<br>70000<br>80000<small>Sort ascending</small></div>
+  <div class="arrow">➜</div>
+  <div class="box final"><b>60000</b><small>TOP 1</small></div>
+</div>
+
+<h2>3️⃣ Nth highest: CTE + DENSE_RANK</h2>
+<p><b>CTE</b> (Common Table Expression) = a temporary named result that you use in the query right after it.</p>
+<pre><code>WITH Result AS (
+    SELECT Salary,
+           DENSE_RANK() OVER (ORDER BY Salary DESC) AS DenseRank
+    FROM Employees
+)
+SELECT TOP 1 Salary          -- TOP 1: same salary can appear many times
+FROM Result
+WHERE DenseRank = 3;         -- 3 = N</code></pre>
+<div class="result">🟩 <b>3rd highest salary = 60,000</b></div>
+
+<h2>⚠️ Why not ROW_NUMBER?</h2>
+<p>Many websites use <code>ROW_NUMBER</code>. It gives a <b>different number to every row</b>, even when salaries are the same.</p>
+<div class="scroll">
+<table>
+  <tr><th>Salary</th><th><code>DENSE_RANK</code> ✅</th><th><code>ROW_NUMBER</code> ❌</th><th><code>RANK</code> (extra)</th></tr>
+  <tr><td>80,000</td><td>1</td><td>1</td><td>1</td></tr>
+  <tr><td>70,000</td><td>2</td><td>2</td><td>2</td></tr>
+  <tr class="bad"><td>70,000</td><td>2</td><td><b>3 ← wrong "3rd"</b></td><td>2</td></tr>
+  <tr class="in"><td>60,000</td><td><b>3</b></td><td>4</td><td>4 (no rank 3)</td></tr>
+  <tr><td>45,000</td><td>4</td><td>5</td><td>5</td></tr>
+  <tr><td>45,000</td><td>4</td><td>6</td><td>5</td></tr>
+  <tr><td>35,000</td><td>5</td><td>7</td><td>7</td></tr>
+  <tr><td>30,000</td><td>6</td><td>8</td><td>8</td></tr>
+</table>
+</div>
+<pre><code>-- Gives 70000 instead of 60000 on this data
+WITH Result AS (
+    SELECT Salary,
+           ROW_NUMBER() OVER (ORDER BY Salary DESC) AS RowNum
+    FROM Employees
+)
+SELECT Salary FROM Result WHERE RowNum = 3;</code></pre>
+
+<h2>➕ Extra: trap in the subquery method</h2>
+<p>There are only <b>6 different salaries</b>. If you ask for the <b>10th</b>:</p>
+<div class="scroll">
+<table>
+  <tr><th>Method</th><th>Result for N = 10</th></tr>
+  <tr class="bad"><td>Subquery</td><td><b>30,000</b> (the lowest salary, which is wrong)</td></tr>
+  <tr class="in"><td><code>DENSE_RANK</code></td><td><b>No rows</b> (correct)</td></tr>
+</table>
+</div>
+
+<h2>➕ Extra: useful versions</h2>
+<pre><code>-- A. Use a variable for N
+DECLARE @N int = 3;
+
+SELECT DISTINCT Salary
+FROM Employees
+ORDER BY Salary DESC
+OFFSET @N - 1 ROWS FETCH NEXT 1 ROWS ONLY;   -- SQL Server 2012+
+
+-- B. 2nd highest salary for each gender
+WITH Result AS (
+    SELECT Gender, Salary,
+           DENSE_RANK() OVER (PARTITION BY Gender ORDER BY Salary DESC) AS DenseRank
+    FROM Employees
+)
+SELECT DISTINCT Gender, Salary
+FROM Result
+WHERE DenseRank = 2;</code></pre>
+<div class="scroll">
+<table>
+  <tr><th>Gender</th><th>2nd highest (result of B)</th></tr>
+  <tr><td>Female</td><td>30,000</td></tr>
+  <tr><td>Male</td><td>70,000</td></tr>
+</table>
+</div>
+<p class="note">Code not run or tested. Results are worked out by hand.</p>
+
+<div class="tip">🧠 <b>Remember:</b> Nth highest salary → use <b><code>DENSE_RANK</code></b>. Same salary = same rank, with <b>no gaps</b></div>
+
+<hr>
+<h1>🌳 Get the Organization Hierarchy</h1>
+<p class="note">SQL Server interview question: given an employee ID, show the manager, the manager's manager and so on up to the top</p>
+<p><b>Concepts used:</b> self join, CTE, <b>recursive CTE</b> (a CTE that uses itself)</p>
+
+<h2>📊 Sample data: Employees</h2>
+<div class="scroll">
+<table>
+  <tr><th>EmployeeID</th><th>EmployeeName</th><th>ManagerID</th></tr>
+  <tr><td>1</td><td>John</td><td>5</td></tr>
+  <tr><td>2</td><td>Mark</td><td>8</td></tr>
+  <tr class="in"><td>3</td><td>Steve</td><td>8</td></tr>
+  <tr class="in"><td>4</td><td>Tom</td><td>3</td></tr>
+  <tr><td>5</td><td>Lara</td><td>8</td></tr>
+  <tr><td>6</td><td>Simon</td><td>2</td></tr>
+  <tr class="in"><td>7</td><td>David</td><td>4</td></tr>
+  <tr class="in"><td>8</td><td>Ben</td><td>NULL (top boss)</td></tr>
+  <tr><td>9</td><td>Stacy</td><td>2</td></tr>
+  <tr><td>10</td><td>Sam</td><td>5</td></tr>
+</table>
+</div>
+
+<h2>🖼️ Organization chart (green = David's chain)</h2>
+<div class="scroll">
+<svg viewBox="0 0 700 310" style="width:100%;min-width:560px;height:auto" role="img" aria-label="Ben manages Mark, Steve and Lara. Mark manages Stacy and Simon. Steve manages Tom, who manages David. Lara manages John and Sam.">
+  <g stroke="#829ab1" stroke-width="2" fill="none">
+    <path d="M350 50 V65 H125 V90 M350 65 H575 V90"/>
+    <path d="M125 130 V145 H70 V170 M125 145 H180 V170"/>
+    <path d="M575 130 V145 H520 V170 M575 145 H630 V170"/>
+  </g>
+  <path d="M350 50 V90 M350 130 V170 M350 210 V250" stroke="#2f9e44" stroke-width="4" fill="none"/>
+  <g fill="#f0f7ff" stroke="#93c5fd" stroke-width="2">
+    <rect x="75" y="90" width="100" height="40" rx="8"/>
+    <rect x="525" y="90" width="100" height="40" rx="8"/>
+    <rect x="20" y="170" width="100" height="40" rx="8"/>
+    <rect x="130" y="170" width="100" height="40" rx="8"/>
+    <rect x="470" y="170" width="100" height="40" rx="8"/>
+    <rect x="580" y="170" width="100" height="40" rx="8"/>
+  </g>
+  <g fill="#e3f7e3" stroke="#2f9e44" stroke-width="2">
+    <rect x="300" y="10" width="100" height="40" rx="8"/>
+    <rect x="300" y="90" width="100" height="40" rx="8"/>
+    <rect x="300" y="170" width="100" height="40" rx="8"/>
+    <rect x="300" y="250" width="100" height="40" rx="8"/>
+  </g>
+  <g font-family="Segoe UI, Arial" font-size="15" text-anchor="middle" fill="#1f2933">
+    <text x="350" y="35">Ben (8)</text>
+    <text x="125" y="115">Mark (2)</text>
+    <text x="350" y="115">Steve (3)</text>
+    <text x="575" y="115">Lara (5)</text>
+    <text x="70" y="195">Stacy (9)</text>
+    <text x="180" y="195">Simon (6)</text>
+    <text x="350" y="195">Tom (4)</text>
+    <text x="520" y="195">John (1)</text>
+    <text x="630" y="195">Sam (10)</text>
+    <text x="350" y="275">David (7)</text>
+  </g>
+</svg>
+</div>
+
+<h2>💻 Create the table</h2>
+<pre><code>CREATE TABLE Employees (
+    EmployeeID   int PRIMARY KEY IDENTITY,
+    EmployeeName nvarchar(50),
+    ManagerID    int FOREIGN KEY REFERENCES Employees(EmployeeID)
+);
+
+INSERT INTO Employees (EmployeeName) VALUES
+('John'), ('Mark'), ('Steve'), ('Tom'), ('Lara'),
+('Simon'), ('David'), ('Ben'), ('Stacy'), ('Sam');
+
+UPDATE Employees SET ManagerID = 8 WHERE EmployeeName IN ('Mark','Steve','Lara');
+UPDATE Employees SET ManagerID = 2 WHERE EmployeeName IN ('Stacy','Simon');
+UPDATE Employees SET ManagerID = 3 WHERE EmployeeName = 'Tom';
+UPDATE Employees SET ManagerID = 5 WHERE EmployeeName IN ('John','Sam');
+UPDATE Employees SET ManagerID = 4 WHERE EmployeeName = 'David';</code></pre>
+<p class="note">If you made the Part 1 <code>Employees</code> table above, use a different database: this table has the same name.</p>
+
+<h2>✅ Query</h2>
+<pre><code>DECLARE @ID int;
+SET @ID = 7;          -- David
+
+WITH EmployeeCTE AS
+(
+    -- 1. Anchor: the starting employee
+    SELECT EmployeeID, EmployeeName, ManagerID
+    FROM Employees
+    WHERE EmployeeID = @ID
+
+    UNION ALL
+
+    -- 2. Recursive part: find the manager of the previous row
+    SELECT E.EmployeeID, E.EmployeeName, E.ManagerID
+    FROM Employees E
+    JOIN EmployeeCTE C
+        ON E.EmployeeID = C.ManagerID
+)
+-- 3. Self join: get the manager's name
+SELECT E1.EmployeeName,
+       ISNULL(E2.EmployeeName, 'No Boss') AS ManagerName
+FROM EmployeeCTE E1
+LEFT JOIN EmployeeCTE E2
+    ON E1.ManagerID = E2.EmployeeID;</code></pre>
+
+<h2>🔁 How the recursion runs (@ID = 7)</h2>
+<div class="flow">
+  <div class="box"><b>David</b><small>Anchor<br>ManagerID 4</small></div>
+  <div class="arrow">➜</div>
+  <div class="box"><b>Tom</b><small>Step 1<br>ManagerID 3</small></div>
+  <div class="arrow">➜</div>
+  <div class="box"><b>Steve</b><small>Step 2<br>ManagerID 8</small></div>
+  <div class="arrow">➜</div>
+  <div class="box final"><b>Ben</b><small>Step 3<br>ManagerID NULL</small></div>
+</div>
+<p>At the next step <code>NULL</code> matches no row, so the recursion <b>stops</b>.</p>
+
+<h2>Result</h2>
+<div class="scroll">
+<table>
+  <tr><th>EmployeeName</th><th>ManagerName</th></tr>
+  <tr><td>David</td><td>Tom</td></tr>
+  <tr><td>Tom</td><td>Steve</td></tr>
+  <tr><td>Steve</td><td>Ben</td></tr>
+  <tr class="in"><td>Ben</td><td>No Boss</td></tr>
+</table>
+</div>
+<ul>
+  <li><b><code>LEFT JOIN</code></b> keeps Ben. With an inner join, Ben is missing because his <code>ManagerID</code> is <code>NULL</code></li>
+  <li><b><code>ISNULL</code></b> (or <code>COALESCE</code>) shows "No Boss" in place of <code>NULL</code></li>
+  <li><code>@ID = 5</code>: Lara → Ben. &nbsp; <code>@ID = 6</code>: Simon → Mark → Ben</li>
+</ul>
+
+<h2>➕ Extra: show the level and keep the order</h2>
+<p>Without <code>ORDER BY</code>, SQL does not promise the row order. This version also joins directly to <code>Employees</code> for the manager name.</p>
+<pre><code>DECLARE @ID int = 7;
+
+WITH EmployeeCTE AS
+(
+    SELECT EmployeeID, EmployeeName, ManagerID, 1 AS Lvl
+    FROM Employees
+    WHERE EmployeeID = @ID
+
+    UNION ALL
+
+    SELECT E.EmployeeID, E.EmployeeName, E.ManagerID, C.Lvl + 1
+    FROM Employees E
+    JOIN EmployeeCTE C ON E.EmployeeID = C.ManagerID
+)
+SELECT C.Lvl, C.EmployeeName,
+       ISNULL(M.EmployeeName, 'No Boss') AS ManagerName
+FROM EmployeeCTE C
+LEFT JOIN Employees M ON C.ManagerID = M.EmployeeID
+ORDER BY C.Lvl;</code></pre>
+<ul>
+  <li><b>To go down</b> (everyone under a person), change the recursive join to <code>ON E.ManagerID = C.EmployeeID</code>. For Mark (2): Mark, Stacy, Simon</li>
+  <li>SQL Server allows <b>100 recursion levels</b> by default. A loop in the data (A manages B, B manages A) causes an error at this limit. <code>OPTION (MAXRECURSION n)</code> changes the limit</li>
+</ul>
+<p class="note">Code not run or tested. Results come from the sample data.</p>
+
+<div class="tip">🧠 <b>Remember:</b> Recursive CTE = <b>Anchor</b> + <code>UNION ALL</code> + <b>part that joins back to the CTE</b>. It stops when no new rows are found</div>
+
+<hr>
+<h1>🔍 How Does a Recursive CTE Work?</h1>
+<p class="note">Uses the same <code>Employees</code> table and query as the hierarchy lesson above, with David (ID 7)</p>
+
+<h2>🧩 Two parts</h2>
+<pre><code>WITH EmployeeCTE AS
+(
+    -- ANCHOR member: runs once
+    SELECT EmployeeID, EmployeeName, ManagerID
+    FROM Employees
+    WHERE EmployeeID = 7
+
+    UNION ALL
+
+    -- RECURSIVE member: runs again and again
+    SELECT E.EmployeeID, E.EmployeeName, E.ManagerID
+    FROM Employees E
+    JOIN EmployeeCTE C ON E.EmployeeID = C.ManagerID
+)
+SELECT * FROM EmployeeCTE;</code></pre>
+
+<h2>📋 Execution steps</h2>
+<ol>
+  <li>Run the <b>anchor</b> → result <b>R0</b></li>
+  <li>Run the recursive member with <b>R0</b> as input → <b>R1</b></li>
+  <li>Run it with <b>R1</b> as input → <b>R2</b></li>
+  <li>Repeat until it returns <b>no rows</b></li>
+  <li><code>UNION ALL</code> of all the results = final output</li>
+</ol>
+<p><b>Key point:</b> each run uses only the <b>previous step's rows</b> as input, not all the rows found so far.</p>
+<p class="note">Correction: the video says recursion ends when the output "becomes NULL". It means the recursive member returns <b>no rows</b>. A <code>NULL</code> value inside a returned row does not stop it.</p>
+
+<h2>🖼️ Step by step</h2>
+<div class="flow">
+  <div class="box"><b>R0</b><br>David<small>ManagerID 4</small></div>
+  <div class="arrow">➜</div>
+  <div class="box"><b>R1</b><br>Tom<small>ManagerID 3</small></div>
+  <div class="arrow">➜</div>
+  <div class="box"><b>R2</b><br>Steve<small>ManagerID 8</small></div>
+  <div class="arrow">➜</div>
+  <div class="box"><b>R3</b><br>Ben<small>ManagerID NULL</small></div>
+  <div class="arrow">➜</div>
+  <div class="box" style="border-color:#f5b5ae;background:#fdecea"><b>R4</b><br>empty<small>STOP ⛔</small></div>
+</div>
+<div class="scroll">
+<table>
+  <tr><th>Step</th><th>Input</th><th>Looks for EmployeeID</th><th>Output: ID, Name, ManagerID</th></tr>
+  <tr><td>R0 (anchor)</td><td>@ID = 7</td><td>7</td><td>7, David, 4</td></tr>
+  <tr><td>R1</td><td>R0</td><td>4</td><td>4, Tom, 3</td></tr>
+  <tr><td>R2</td><td>R1</td><td>3</td><td>3, Steve, 8</td></tr>
+  <tr><td>R3</td><td>R2</td><td>8</td><td>8, Ben, NULL</td></tr>
+  <tr class="bad"><td>R4</td><td>R3</td><td>NULL (matches nothing)</td><td>No rows → stop</td></tr>
+</table>
+</div>
+
+<h2>✅ Final output of the CTE: R0 + R1 + R2 + R3</h2>
+<div class="scroll">
+<table>
+  <tr><th>EmployeeID</th><th>EmployeeName</th><th>ManagerID</th></tr>
+  <tr class="in"><td>7</td><td>David</td><td>4</td></tr>
+  <tr class="in"><td>4</td><td>Tom</td><td>3</td></tr>
+  <tr class="in"><td>3</td><td>Steve</td><td>8</td></tr>
+  <tr class="in"><td>8</td><td>Ben</td><td>NULL</td></tr>
+</table>
+</div>
+<p>The manager <b>names</b> come later, from the <b>self join</b> in the outer query of the previous lesson. It is not part of the recursion.</p>
+
+<h2>➕ Extra: one step can return many rows</h2>
+<p>Go <b>down</b> from Lara (ID 5) by joining <code>ON E.ManagerID = C.EmployeeID</code>:</p>
+<div class="flow">
+  <div class="box"><b>R0</b><br>Lara</div>
+  <div class="arrow">➜</div>
+  <div class="box"><b>R1</b><br>John, Sam<small>2 rows</small></div>
+  <div class="arrow">➜</div>
+  <div class="box" style="border-color:#f5b5ae;background:#fdecea"><b>R2</b><br>empty<small>STOP ⛔</small></div>
+</div>
+
+<h2>➕ Extra: easiest example for practice</h2>
+<pre><code>WITH Numbers AS
+(
+    SELECT 1 AS N                              -- anchor
+    UNION ALL
+    SELECT N + 1 FROM Numbers WHERE N &lt; 5     -- recursive + stop condition
+)
+SELECT N FROM Numbers;                         -- 1, 2, 3, 4, 5</code></pre>
+
+<h2>➕ Extra: SQL Server rules</h2>
+<ul>
+  <li>Both parts need the <b>same number of columns</b>, with matching data types</li>
+  <li>The recursive member cannot use <code>DISTINCT</code>, <code>TOP</code>, <code>GROUP BY</code> or an <b>outer join</b></li>
+  <li>The steps above are the <b>logical</b> way to understand it. SQL Server may process the rows differently inside</li>
+</ul>
+<p class="note">Code not run or tested. Results are worked out by hand.</p>
+
+<div class="tip">🧠 <b>Interview answer:</b> The anchor runs once. The recursive member then uses the previous output as its input until it returns no rows. <code>UNION ALL</code> combines all the results</div>
+
+<hr>
+<h1>🧹 Delete Duplicate Rows (Keep One)</h1>
+<p class="note">Common SQL Server interview question</p>
+
+<h2>💻 Create the table</h2>
+<pre><code>CREATE TABLE Employees (
+    ID        int,
+    FirstName nvarchar(50),
+    LastName  nvarchar(50),
+    Gender    nvarchar(50),
+    Salary    int
+);
+
+INSERT INTO Employees VALUES
+(1, 'Mark', 'Hastings', 'Male',   60000),
+(1, 'Mark', 'Hastings', 'Male',   60000),
+(1, 'Mark', 'Hastings', 'Male',   60000),
+(2, 'Mary', 'Lambeth',  'Female', 30000),
+(2, 'Mary', 'Lambeth',  'Female', 30000),
+(3, 'Ben',  'Hoskins',  'Male',   70000),
+(3, 'Ben',  'Hoskins',  'Male',   70000),
+(3, 'Ben',  'Hoskins',  'Male',   70000);</code></pre>
+<p class="note">This is another <code>Employees</code> table. Use a separate practice database.</p>
+
+<h2>✅ Query</h2>
+<pre><code>WITH EmployeesCTE AS
+(
+    SELECT *,
+           ROW_NUMBER() OVER (PARTITION BY ID ORDER BY ID) AS RowNumber
+    FROM Employees
+)
+DELETE FROM EmployeesCTE
+WHERE RowNumber &gt; 1;</code></pre>
+<ul>
+  <li><b><code>PARTITION BY ID</code></b>: makes one group for each ID</li>
+  <li><b><code>ROW_NUMBER()</code></b>: numbers the rows 1, 2, 3… and <b>starts again at 1</b> in each group</li>
+  <li><b><code>RowNumber &gt; 1</code></b>: deletes the extra copies and keeps one row per group</li>
+  <li>Deleting from this CTE deletes the rows from the <b>real table</b></li>
+</ul>
+
+<h2>📊 Before (green = keep, red = delete)</h2>
+<div class="scroll">
+<table>
+  <tr><th>ID</th><th>FirstName</th><th>Salary</th><th>RowNumber</th><th>Action</th></tr>
+  <tr class="in"><td>1</td><td>Mark</td><td>60,000</td><td><b>1</b></td><td>✅ Keep</td></tr>
+  <tr class="bad"><td>1</td><td>Mark</td><td>60,000</td><td>2</td><td>🗑️ Delete</td></tr>
+  <tr class="bad"><td>1</td><td>Mark</td><td>60,000</td><td>3</td><td>🗑️ Delete</td></tr>
+  <tr class="in"><td>2</td><td>Mary</td><td>30,000</td><td><b>1</b></td><td>✅ Keep</td></tr>
+  <tr class="bad"><td>2</td><td>Mary</td><td>30,000</td><td>2</td><td>🗑️ Delete</td></tr>
+  <tr class="in"><td>3</td><td>Ben</td><td>70,000</td><td><b>1</b></td><td>✅ Keep</td></tr>
+  <tr class="bad"><td>3</td><td>Ben</td><td>70,000</td><td>2</td><td>🗑️ Delete</td></tr>
+  <tr class="bad"><td>3</td><td>Ben</td><td>70,000</td><td>3</td><td>🗑️ Delete</td></tr>
+</table>
+</div>
+
+<div class="flow">
+  <div class="box"><b>8 rows</b><small>Before</small></div>
+  <div class="arrow">➜</div>
+  <div class="box" style="border-color:#f5b5ae;background:#fdecea"><b>5 deleted</b><small>RowNumber &gt; 1</small></div>
+  <div class="arrow">➜</div>
+  <div class="box final"><b>3 rows</b><small>After</small></div>
+</div>
+
+<h2>📊 After</h2>
+<div class="scroll">
+<table>
+  <tr><th>ID</th><th>FirstName</th><th>LastName</th><th>Gender</th><th>Salary</th></tr>
+  <tr><td>1</td><td>Mark</td><td>Hastings</td><td>Male</td><td>60,000</td></tr>
+  <tr><td>2</td><td>Mary</td><td>Lambeth</td><td>Female</td><td>30,000</td></tr>
+  <tr><td>3</td><td>Ben</td><td>Hoskins</td><td>Male</td><td>70,000</td></tr>
+</table>
+</div>
+
+<h2>⚠️ Extra: be careful on real data</h2>
+<ul>
+  <li><code>PARTITION BY ID</code> treats <b>every row with the same ID</b> as a duplicate, even if the names or salaries differ. If a duplicate means <b>all columns match</b>, put all the columns in <code>PARTITION BY</code></li>
+  <li>With <code>ORDER BY ID</code> inside an ID group, SQL does not promise <b>which row</b> is kept. To keep the latest row, order by a column such as a created date, <code>DESC</code></li>
+  <li><b>Check first</b>, then delete inside a transaction</li>
+</ul>
+<pre><code>-- 1. Find duplicates
+SELECT ID, FirstName, LastName, Gender, Salary, COUNT(*) AS Copies
+FROM Employees
+GROUP BY ID, FirstName, LastName, Gender, Salary
+HAVING COUNT(*) &gt; 1;
+
+-- 2. Delete full duplicates safely
+BEGIN TRAN;
+
+WITH EmployeesCTE AS
+(
+    SELECT *,
+           ROW_NUMBER() OVER (
+               PARTITION BY ID, FirstName, LastName, Gender, Salary
+               ORDER BY ID) AS RowNumber
+    FROM Employees
+)
+DELETE FROM EmployeesCTE WHERE RowNumber &gt; 1;
+
+SELECT * FROM Employees;   -- check the result
+
+-- Then run only ONE of these:
+-- COMMIT;     -- keep the change
+-- ROLLBACK;   -- undo the change</code></pre>
+<p class="note">Do not leave the transaction open, because it can block other users. This delete method is for SQL Server; other databases may need different code. Code not run or tested.</p>
+
+<div class="tip">🧠 <b>Remember:</b> <code>ROW_NUMBER</code> + <code>PARTITION BY</code> (what makes a duplicate) → delete <code>RowNumber &gt; 1</code>. Here <code>ROW_NUMBER</code> is the right choice, because every copy needs a <b>different</b> number</div>
+
+<hr>
+<h1>📅 Employees Hired in the Last N Months</h1>
+<p class="note">SQL Server interview question. Main function: <code>DATEDIFF</code></p>
+
+<h2>💻 Query (video)</h2>
+<pre><code>-- Replace N with the number of months
+SELECT *
+FROM Employees
+WHERE DATEDIFF(MONTH, HireDate, GETDATE()) BETWEEN 1 AND N;</code></pre>
+<p><code>DATEDIFF ( unit, start_date, end_date )</code>. The unit can be <code>DAY</code>, <code>MONTH</code>, <code>YEAR</code> and others. <code>GETDATE()</code> gives the current date and time.</p>
+
+<h2>⚠️ Important: how DATEDIFF counts</h2>
+<p>It counts how many <b>month (or year) boundaries are crossed</b>. It does <b>not</b> count completed months.</p>
+<div class="flow">
+  <div class="box">30 Apr → 1 May<br><b>1 month</b><small>only 1 day apart</small></div>
+  <div class="box">1 May → 31 May<br><b>0 months</b><small>30 days apart</small></div>
+  <div class="box">31 Dec 2013 → 1 Jan 2014<br><b>1 year</b><small>only 1 day apart</small></div>
+</div>
+
+<h2>📊 Practice data (made-up, extra)</h2>
+<pre><code>CREATE TABLE EmployeesHire (Name nvarchar(50), HireDate date);
+
+INSERT INTO EmployeesHire VALUES
+('Neha',  '2014-05-30'), ('Ann',   '2014-05-20'), ('Raj',   '2014-04-05'),
+('Sara',  '2014-03-15'), ('Meena', '2014-02-28'), ('Tom',   '2014-02-15'),
+('Lee',   '2014-01-31'), ('Priya', '2013-12-20');</code></pre>
+
+<h2>🖼️ Last 3 months: two meanings</h2>
+<p>Take <b>today = 30 May 2014</b> (the "today" in the video).</p>
+<div class="scroll">
+<table>
+  <tr><th>Name</th><th>HireDate</th><th>Month DATEDIFF</th><th>Video: 1 to 3</th><th>Rolling: from 28 Feb to today</th></tr>
+  <tr><td>Neha</td><td>30 May 2014</td><td>0</td><td>❌</td><td>✅</td></tr>
+  <tr><td>Ann</td><td>20 May 2014</td><td>0</td><td>❌</td><td>✅</td></tr>
+  <tr class="in"><td>Raj</td><td>05 Apr 2014</td><td>1</td><td>✅</td><td>✅</td></tr>
+  <tr class="in"><td>Sara</td><td>15 Mar 2014</td><td>2</td><td>✅</td><td>✅</td></tr>
+  <tr class="in"><td>Meena</td><td>28 Feb 2014</td><td>3</td><td>✅</td><td>✅</td></tr>
+  <tr><td>Tom</td><td>15 Feb 2014</td><td>3</td><td>✅</td><td>❌</td></tr>
+  <tr class="out"><td>Lee</td><td>31 Jan 2014</td><td>4</td><td>❌</td><td>❌</td></tr>
+  <tr class="out"><td>Priya</td><td>20 Dec 2013</td><td>5</td><td>❌</td><td>❌</td></tr>
+</table>
+</div>
+<ul>
+  <li><b>Video query:</b> the <b>previous 3 calendar months</b> (Feb, Mar, Apr). The current month is left out</li>
+  <li><b>Rolling:</b> from 3 months ago up to today</li>
+</ul>
+
+<h2>Days and years (video)</h2>
+<div class="scroll">
+<table>
+  <tr><th>Condition</th><th>What it really returns</th></tr>
+  <tr><td><code>DATEDIFF(DAY, ...) BETWEEN 1 AND 30</code></td><td>The 30 days <b>before today</b>. Today's hires are left out. Use <code>0 AND 30</code> to include them (31 calendar dates)</td></tr>
+  <tr><td><code>DATEDIFF(YEAR, ...) BETWEEN 1 AND 1</code></td><td>The <b>previous calendar year</b> (2013), not the last 12 months</td></tr>
+  <tr><td><code>DATEDIFF(YEAR, ...) BETWEEN 0 AND 1</code></td><td>This year and last year (2013 and 2014)</td></tr>
+</table>
+</div>
+<p>In the sample, the "1 to 1" year query returns <b>only Priya</b>, although all 8 people joined within the last 12 months.</p>
+
+<h2>✅ Better queries (extra)</h2>
+<p>These compare <code>HireDate</code> directly. This lets SQL Server use an <b>index</b> on it more efficiently, if there is one.</p>
+<pre><code>DECLARE @N int = 3;
+DECLARE @Today date = '2014-05-30';   -- real use: CAST(GETDATE() AS date)
+
+-- A. Rolling last N months, including today
+SELECT *
+FROM EmployeesHire
+WHERE HireDate &gt;= DATEADD(MONTH, -@N, @Today)
+  AND HireDate &lt;  DATEADD(DAY, 1, @Today);
+
+-- B. Previous N full calendar months (current month left out)
+DECLARE @MonthStart date = DATEFROMPARTS(YEAR(@Today), MONTH(@Today), 1);
+
+SELECT *
+FROM EmployeesHire
+WHERE HireDate &gt;= DATEADD(MONTH, -@N, @MonthStart)
+  AND HireDate &lt;  @MonthStart;</code></pre>
+<div class="scroll">
+<table>
+  <tr><th>Query (N = 3)</th><th>Names</th></tr>
+  <tr><td>A. Rolling</td><td>Neha, Ann, Raj, Sara, Meena</td></tr>
+  <tr><td>B. Previous calendar months</td><td>Raj, Sara, Meena, Tom</td></tr>
+</table>
+</div>
+<p class="note"><code>DATEFROMPARTS</code> needs SQL Server 2012 or later. Code not run or tested. Results are worked out by hand.</p>
+
+<div class="tip">🧠 <b>Interview tip:</b> First ask: "<b>Rolling period</b> or <b>previous calendar months</b>?" Remember that <code>DATEDIFF</code> counts boundaries</div>
+
+<hr>
+<h1>🔀 MERGE Statement</h1>
+<p class="note">SQL interview topic</p>
+<p><code>MERGE</code> can <b>UPDATE, INSERT and DELETE</b> rows in <b>one statement</b>. It changes the <b>target</b> table by comparing it with a <b>source</b> table.</p>
+
+<h2>💻 Create the tables</h2>
+<pre><code>CREATE TABLE Source_New (
+    Emp_ID     varchar(512),
+    First_Name varchar(512),
+    Last_Name  varchar(512),
+    Salary     int
+);
+
+CREATE TABLE Target_New (
+    Emp_ID     varchar(512),
+    First_Name varchar(512),
+    Last_Name  varchar(512),
+    Salary     int
+);
+
+INSERT INTO Source_New VALUES
+('1', 'Rahul',  'Kumar', 25000),
+('4', 'Ramesh', 'Gupta', 12000);
+
+INSERT INTO Target_New VALUES
+('1', 'Rahul', 'Kumar', 30000),
+('3', 'Divya', 'Goyal', 25000);</code></pre>
+
+<h2>📊 Before</h2>
+<p><b>Source_New</b> (new data)</p>
+<div class="scroll">
+<table>
+  <tr><th>Emp_ID</th><th>Name</th><th>Salary</th></tr>
+  <tr><td>1</td><td>Rahul Kumar</td><td>25,000</td></tr>
+  <tr><td>4</td><td>Ramesh Gupta</td><td>12,000</td></tr>
+</table>
+</div>
+<p><b>Target_New</b> (table to change)</p>
+<div class="scroll">
+<table>
+  <tr><th>Emp_ID</th><th>Name</th><th>Salary</th></tr>
+  <tr><td>1</td><td>Rahul Kumar</td><td>30,000</td></tr>
+  <tr><td>3</td><td>Divya Goyal</td><td>25,000</td></tr>
+</table>
+</div>
+
+<h2>✅ Full query</h2>
+<pre><code>MERGE Target_New AS t
+USING Source_New AS s
+    ON t.Emp_ID = s.Emp_ID
+
+WHEN MATCHED THEN                       -- ID is in both
+    UPDATE SET t.First_Name = s.First_Name,
+               t.Last_Name  = s.Last_Name,
+               t.Salary     = s.Salary
+
+WHEN NOT MATCHED BY TARGET THEN         -- ID only in source
+    INSERT (Emp_ID, First_Name, Last_Name, Salary)
+    VALUES (s.Emp_ID, s.First_Name, s.Last_Name, s.Salary)
+
+WHEN NOT MATCHED BY SOURCE THEN         -- ID only in target
+    DELETE;                             -- the ; is required</code></pre>
+
+<h2>🖼️ What happens</h2>
+<div class="flow">
+  <div class="box"><b>ID 1</b><br>in both<small>➜ ✏️ UPDATE</small></div>
+  <div class="box final"><b>ID 4</b><br>only in source<small>➜ ➕ INSERT</small></div>
+  <div class="box" style="border-color:#f5b5ae;background:#fdecea"><b>ID 3</b><br>only in target<small>➜ 🗑️ DELETE</small></div>
+</div>
+
+<h2>📊 After: Target_New</h2>
+<div class="scroll">
+<table>
+  <tr><th>Emp_ID</th><th>Name</th><th>Salary</th><th>What happened</th></tr>
+  <tr class="in"><td>1</td><td>Rahul Kumar</td><td><b>25,000</b></td><td>✏️ Updated</td></tr>
+  <tr class="in"><td>4</td><td>Ramesh Gupta</td><td>12,000</td><td>➕ Inserted</td></tr>
+  <tr class="bad"><td><s>3</s></td><td><s>Divya Goyal</s></td><td><s>25,000</s></td><td>🗑️ Deleted</td></tr>
+</table>
+</div>
+
+<h2>⚠️ Extra: important points</h2>
+<ul>
+  <li><b>Delete is risky.</b> If the source has only new or changed rows, <code>NOT MATCHED BY SOURCE</code> deletes all other target rows. An <b>empty source</b> deletes every target row. Use delete only when the source is the <b>complete</b> list</li>
+  <li>The video's query updates <b>every matched row</b>, even if nothing changed. Add a condition to update only changed rows (below)</li>
+  <li>If two source rows match the same target row, the update gives an <b>error</b>. Keep one source row per ID</li>
+  <li>The video calls <code>Emp_ID</code> a primary key, but its script does <b>not create</b> one</li>
+  <li>If many users may run an insert-or-update at the same time, learn about the <code>HOLDLOCK</code> hint and test carefully</li>
+</ul>
+
+<h2>➕ Extra: update only changed rows and see the actions</h2>
+<p>Run this on the <b>original</b> data. <code>EXCEPT</code> also handles <code>NULL</code> values correctly.</p>
+<pre><code>BEGIN TRAN;
+
+MERGE Target_New AS t
+USING Source_New AS s
+    ON t.Emp_ID = s.Emp_ID
+
+WHEN MATCHED AND EXISTS (
+        SELECT s.First_Name, s.Last_Name, s.Salary
+        EXCEPT
+        SELECT t.First_Name, t.Last_Name, t.Salary
+    ) THEN
+    UPDATE SET t.First_Name = s.First_Name,
+               t.Last_Name  = s.Last_Name,
+               t.Salary     = s.Salary
+
+WHEN NOT MATCHED BY TARGET THEN
+    INSERT (Emp_ID, First_Name, Last_Name, Salary)
+    VALUES (s.Emp_ID, s.First_Name, s.Last_Name, s.Salary)
+
+WHEN NOT MATCHED BY SOURCE THEN
+    DELETE
+
+OUTPUT $action AS ActionDone,
+       inserted.Emp_ID AS NewID,
+       deleted.Emp_ID  AS OldID;
+
+-- Check the result, then run only ONE:
+-- COMMIT;
+-- ROLLBACK;</code></pre>
+<p class="note">Do not leave the transaction open. The queries above are SQL Server syntax. Code not run or tested. Results are worked out by hand.</p>
+
+<div class="tip">🧠 <b>Remember:</b> <b>Matched</b> → update. <b>Not matched by target</b> → insert. <b>Not matched by source</b> → delete. End with <code>;</code></div>
+
+<hr>
+<h1>🏅 ROW_NUMBER, RANK, DENSE_RANK with PARTITION BY</h1>
+<p>All three give a <b>number to each row</b>. The difference is what happens with a <b>tie</b> (same value).</p>
+
+<h2>🖼️ Picture 1: the difference (salaries sorted high to low)</h2>
+<div class="scroll">
+<table>
+  <tr><th>Function</th><th>90k, 80k, 80k, 70k</th><th>On a tie</th></tr>
+  <tr><td><code>ROW_NUMBER</code></td><td><span class="dot rn">1</span><span class="dot rn">2</span><span class="dot rn">3</span><span class="dot rn">4</span></td><td>Different numbers</td></tr>
+  <tr><td><code>RANK</code></td><td><span class="dot rk">1</span><span class="dot rk">2</span><span class="dot rk">2</span><span class="dot rk">4</span></td><td>Same number, then a <b>gap</b> (no 3)</td></tr>
+  <tr><td><code>DENSE_RANK</code></td><td><span class="dot dr">1</span><span class="dot dr">2</span><span class="dot dr">2</span><span class="dot dr">3</span></td><td>Same number, <b>no gap</b></td></tr>
+</table>
+</div>
+
+<h2>🖼️ Picture 2: what PARTITION BY does</h2>
+<div class="flow">
+  <div class="box">All 8 rows<small>IT + HR mixed</small></div>
+  <div class="arrow">➜</div>
+  <div class="box"><b>PARTITION BY Department</b><small>make groups</small></div>
+  <div class="arrow">➜</div>
+  <div class="box"><b>ORDER BY Salary DESC</b><small>sort inside each group</small></div>
+  <div class="arrow">➜</div>
+  <div class="box final">Number the rows<small>start again at 1 in each group</small></div>
+</div>
+
+<h2>🖼️ Picture 3: two partitions</h2>
+<p><span class="dot rn">&nbsp;</span> ROW_NUMBER &nbsp; <span class="dot rk">&nbsp;</span> RANK &nbsp; <span class="dot dr">&nbsp;</span> DENSE_RANK &nbsp; (yellow rows are ties)</p>
+<div class="scroll">
+<svg viewBox="0 0 700 270" style="width:100%;min-width:600px;height:auto" role="img" aria-label="IT partition: ROW_NUMBER 1 2 3 4, RANK 1 2 2 4, DENSE_RANK 1 2 2 3. HR partition: ROW_NUMBER 1 2 3 4, RANK 1 1 3 4, DENSE_RANK 1 1 2 3.">
+  <rect x="5" y="5" width="338" height="258" rx="10" fill="#f0f7ff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="357" y="5" width="338" height="258" rx="10" fill="#faf5ff" stroke="#c4a5e8" stroke-width="2"/>
+  <g fill="#fff1b8">
+    <rect x="12" y="116" width="324" height="84" rx="6"/>
+    <rect x="364" y="72" width="324" height="84" rx="6"/>
+  </g>
+  <g font-family="Segoe UI, Arial" fill="#1f2933" font-size="15">
+    <text x="174" y="32" text-anchor="middle" font-weight="bold">IT partition</text>
+    <text x="526" y="32" text-anchor="middle" font-weight="bold">HR partition</text>
+    <g font-size="12" fill="#52606d">
+      <text x="20" y="60">Name</text><text x="90" y="60">Salary</text>
+      <text x="200" y="60" text-anchor="middle">ROW_N</text><text x="253" y="60" text-anchor="middle">RANK</text><text x="308" y="60" text-anchor="middle">DENSE</text>
+      <text x="372" y="60">Name</text><text x="442" y="60">Salary</text>
+      <text x="552" y="60" text-anchor="middle">ROW_N</text><text x="605" y="60" text-anchor="middle">RANK</text><text x="660" y="60" text-anchor="middle">DENSE</text>
+    </g>
+    <text x="20" y="99">Amit</text><text x="90" y="99">90,000</text>
+    <text x="20" y="143">Neha</text><text x="90" y="143">80,000</text>
+    <text x="20" y="187">Ravi</text><text x="90" y="187">80,000</text>
+    <text x="20" y="231">Sam</text><text x="90" y="231">70,000</text>
+    <text x="372" y="99">Priya</text><text x="442" y="99">60,000</text>
+    <text x="372" y="143">John</text><text x="442" y="143">60,000</text>
+    <text x="372" y="187">Meena</text><text x="442" y="187">50,000</text>
+    <text x="372" y="231">Karan</text><text x="442" y="231">40,000</text>
+  </g>
+  <g fill="#2563eb">
+    <circle cx="200" cy="94" r="15"/><circle cx="200" cy="138" r="15"/><circle cx="200" cy="182" r="15"/><circle cx="200" cy="226" r="15"/>
+    <circle cx="552" cy="94" r="15"/><circle cx="552" cy="138" r="15"/><circle cx="552" cy="182" r="15"/><circle cx="552" cy="226" r="15"/>
+  </g>
+  <g fill="#c2650a">
+    <circle cx="253" cy="94" r="15"/><circle cx="253" cy="138" r="15"/><circle cx="253" cy="182" r="15"/><circle cx="253" cy="226" r="15"/>
+    <circle cx="605" cy="94" r="15"/><circle cx="605" cy="138" r="15"/><circle cx="605" cy="182" r="15"/><circle cx="605" cy="226" r="15"/>
+  </g>
+  <g fill="#2b8a3e">
+    <circle cx="308" cy="94" r="15"/><circle cx="308" cy="138" r="15"/><circle cx="308" cy="182" r="15"/><circle cx="308" cy="226" r="15"/>
+    <circle cx="660" cy="94" r="15"/><circle cx="660" cy="138" r="15"/><circle cx="660" cy="182" r="15"/><circle cx="660" cy="226" r="15"/>
+  </g>
+  <g font-family="Segoe UI, Arial" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">
+    <text x="200" y="99">1</text><text x="253" y="99">1</text><text x="308" y="99">1</text>
+    <text x="200" y="143">2</text><text x="253" y="143">2</text><text x="308" y="143">2</text>
+    <text x="200" y="187">3</text><text x="253" y="187">2</text><text x="308" y="187">2</text>
+    <text x="200" y="231">4</text><text x="253" y="231">4</text><text x="308" y="231">3</text>
+    <text x="552" y="99">1</text><text x="605" y="99">1</text><text x="660" y="99">1</text>
+    <text x="552" y="143">2</text><text x="605" y="143">1</text><text x="660" y="143">1</text>
+    <text x="552" y="187">3</text><text x="605" y="187">3</text><text x="660" y="187">2</text>
+    <text x="552" y="231">4</text><text x="605" y="231">4</text><text x="660" y="231">3</text>
+  </g>
+</svg>
+</div>
+
+<h2>💻 Try it</h2>
+<pre><code>CREATE TABLE DeptSalary (
+    Name       varchar(50),
+    Department varchar(20),
+    Salary     int
+);
+
+INSERT INTO DeptSalary VALUES
+('Amit',  'IT', 90000), ('Neha',  'IT', 80000),
+('Ravi',  'IT', 80000), ('Sam',   'IT', 70000),
+('Priya', 'HR', 60000), ('John',  'HR', 60000),
+('Meena', 'HR', 50000), ('Karan', 'HR', 40000);
+
+SELECT Name, Department, Salary,
+    ROW_NUMBER() OVER (PARTITION BY Department ORDER BY Salary DESC) AS RowNum,
+    RANK()       OVER (PARTITION BY Department ORDER BY Salary DESC) AS Rnk,
+    DENSE_RANK() OVER (PARTITION BY Department ORDER BY Salary DESC) AS DenseRnk
+FROM DeptSalary
+ORDER BY Department DESC, Salary DESC;</code></pre>
+<p class="note">With <code>ROW_NUMBER</code>, SQL does not promise whether Neha or Ravi gets 2 (the same for Priya and John with 1 and 2). For a fixed order, use <code>ORDER BY Salary DESC, Name</code> in its <code>OVER</code>, if names are unique. Do not add <code>Name</code> for <code>RANK</code> or <code>DENSE_RANK</code> here, because it breaks the ties.</p>
+
+<h2>🖼️ Picture 4: without PARTITION BY (one big group)</h2>
+<pre><code>SELECT Name, Department, Salary,
+    ROW_NUMBER() OVER (ORDER BY Salary DESC) AS RowNum,
+    RANK()       OVER (ORDER BY Salary DESC) AS Rnk,
+    DENSE_RANK() OVER (ORDER BY Salary DESC) AS DenseRnk
+FROM DeptSalary
+ORDER BY Salary DESC;</code></pre>
+<div class="scroll">
+<table>
+  <tr><th>Name</th><th>Dept</th><th>Salary</th><th>ROW_NUMBER</th><th>RANK</th><th>DENSE_RANK</th></tr>
+  <tr><td>Amit</td><td>IT</td><td>90,000</td><td><span class="dot rn">1</span></td><td><span class="dot rk">1</span></td><td><span class="dot dr">1</span></td></tr>
+  <tr><td>Neha</td><td>IT</td><td>80,000</td><td><span class="dot rn">2</span></td><td><span class="dot rk">2</span></td><td><span class="dot dr">2</span></td></tr>
+  <tr><td>Ravi</td><td>IT</td><td>80,000</td><td><span class="dot rn">3</span></td><td><span class="dot rk">2</span></td><td><span class="dot dr">2</span></td></tr>
+  <tr><td>Sam</td><td>IT</td><td>70,000</td><td><span class="dot rn">4</span></td><td><span class="dot rk">4</span></td><td><span class="dot dr">3</span></td></tr>
+  <tr><td>Priya</td><td>HR</td><td>60,000</td><td><span class="dot rn">5</span></td><td><span class="dot rk">5</span></td><td><span class="dot dr">4</span></td></tr>
+  <tr><td>John</td><td>HR</td><td>60,000</td><td><span class="dot rn">6</span></td><td><span class="dot rk">5</span></td><td><span class="dot dr">4</span></td></tr>
+  <tr><td>Meena</td><td>HR</td><td>50,000</td><td><span class="dot rn">7</span></td><td><span class="dot rk">7</span></td><td><span class="dot dr">5</span></td></tr>
+  <tr><td>Karan</td><td>HR</td><td>40,000</td><td><span class="dot rn">8</span></td><td><span class="dot rk">8</span></td><td><span class="dot dr">6</span></td></tr>
+</table>
+</div>
+
+<h2>🎯 Interview: top 2 in each department</h2>
+<p>You cannot put these functions directly in <code>WHERE</code>. Use a CTE first.</p>
+<pre><code>WITH Ranked AS (
+    SELECT Name, Department, Salary,
+           DENSE_RANK() OVER (PARTITION BY Department ORDER BY Salary DESC) AS Rnk
+    FROM DeptSalary
+)
+SELECT * FROM Ranked
+WHERE Rnk &lt;= 2;</code></pre>
+<div class="scroll">
+<table>
+  <tr><th>Function with <code>&lt;= 2</code></th><th>IT</th><th>HR</th><th>Meaning</th></tr>
+  <tr><td><code>ROW_NUMBER</code></td><td>Amit + Neha <b>or</b> Ravi</td><td>Priya, John</td><td>2 <b>rows</b> per group</td></tr>
+  <tr><td><code>RANK</code></td><td>Amit, Neha, Ravi</td><td>Priya, John</td><td>Rank positions 1 and 2</td></tr>
+  <tr><td><code>DENSE_RANK</code></td><td>Amit, Neha, Ravi</td><td>Priya, John, Meena</td><td>Top 2 <b>different salaries</b></td></tr>
+</table>
+</div>
+
+<h2>Which one to use?</h2>
+<div class="scroll">
+<table>
+  <tr><th>Task</th><th>Use</th></tr>
+  <tr><td>Delete duplicates, get exactly one row per group</td><td><code>ROW_NUMBER</code></td></tr>
+  <tr><td>Competition style ranking (1, 2, 2, 4)</td><td><code>RANK</code></td></tr>
+  <tr><td>Nth highest salary</td><td><code>DENSE_RANK</code></td></tr>
+</table>
+</div>
+<p class="note">Code not run or tested. Results are worked out by hand.</p>
+
+<div class="tip">🧠 <b>Remember:</b> <code>PARTITION BY</code> = <b>restart numbering</b> for each group. <code>ORDER BY</code> = <b>who gets 1 first</b>. RANK <b>skips</b>, DENSE_RANK <b>does not</b></div>
+
+</div>
+</body>
+</html>
