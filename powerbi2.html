@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI Notes</title>
+<style>
+  body { margin:0; background:#f4f6f8; color:#1f2933; font:16px/1.6 "Segoe UI", Arial, sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:24px 18px 48px; background:#fff; }
+  h1 { font-size:1.5rem; color:#8a5a00; margin:8px 0; }
+  h2 { font-size:1.1rem; margin:20px 0 6px; }
+  hr { border:0; border-top:2px solid #d9e2ec; margin:32px 0; }
+  ul, ol { padding-left:22px; margin:6px 0; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { border:1px solid #cbd2d9; padding:6px 10px; text-align:left; vertical-align:top; }
+  th { background:#fff3c4; }
+  pre { background:#1f2933; color:#f0f4f8; padding:12px; border-radius:6px; overflow-x:auto; font:14px/1.5 Consolas, monospace; }
+  .note { color:#627d98; font-size:.9rem; margin:4px 0; }
+  tr.in td { background:#e3f7e3; }
+  tr.out td { color:#829ab1; }
+  .bar { height:14px; background:#2f80ed; border-radius:3px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  tr.out .bar { background:#bcccdc; }
+  .result { background:#e3f7e3; border:1px solid #9bd49b; border-radius:6px; padding:10px 14px; margin:8px 0; }
+  .tip { background:#fff8e1; border-left:4px solid #f0b429; padding:10px 14px; margin-top:16px; border-radius:4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>📅 Last N Days Sales (DAX)</h1>
+<p class="note">Interview scenario</p>
+
+<h2>💻 Code</h2>
+<pre><code>Last 7 Days Sales =
+CALCULATE (
+    [Total Revenue],
+    DATESINPERIOD (
+        'Calendar'[Date],           -- date COLUMN, not the table
+        MAX ( 'Calendar'[Date] ),   -- end date
+        -7,                         -- go back 7
+        DAY                         -- interval
+    )
+)</code></pre>
+<p class="note"><code>[Total Revenue]</code> is an existing measure. Use your own table and column names.</p>
+
+<h2>How it works</h2>
+<div class="scroll">
+<table>
+  <tr><th>Part</th><th>Job</th></tr>
+  <tr><td><code>CALCULATE</code></td><td>Calculates the measure with a changed filter</td></tr>
+  <tr><td><code>DATESINPERIOD</code></td><td>Returns the dates in a period, counted from a given date</td></tr>
+  <tr><td><code>MAX</code></td><td>Latest date in the current filter</td></tr>
+  <tr><td><code>-7, DAY</code></td><td>7 days back, <b>including</b> the end date. For N days, use <code>-N</code></td></tr>
+</table>
+</div>
+<ul>
+  <li>Add the measure to a <b>Card</b> visual to see the value</li>
+  <li><b>Common error:</b> the first argument must be a <b>date column</b></li>
+</ul>
+
+<h2>📊 See it with data (made-up sample)</h2>
+<p>The last date is <b>30 Jun</b>, so the 7 days are <b>24 Jun to 30 Jun</b>.</p>
+<div class="scroll">
+<table>
+  <tr><th>Date</th><th>Revenue</th><th>Counted?</th></tr>
+  <tr class="out"><td>22 Jun</td><td>100</td><td>❌ No</td></tr>
+  <tr class="out"><td>23 Jun</td><td>200</td><td>❌ No</td></tr>
+  <tr class="in"><td>24 Jun</td><td>300</td><td>✅ Day 1</td></tr>
+  <tr class="in"><td>25 Jun</td><td>250</td><td>✅ Day 2</td></tr>
+  <tr class="in"><td>26 Jun</td><td>400</td><td>✅ Day 3</td></tr>
+  <tr class="in"><td>27 Jun</td><td>150</td><td>✅ Day 4</td></tr>
+  <tr class="in"><td>28 Jun</td><td>500</td><td>✅ Day 5</td></tr>
+  <tr class="in"><td>29 Jun</td><td>350</td><td>✅ Day 6</td></tr>
+  <tr class="in"><td>30 Jun</td><td>450</td><td>✅ Day 7</td></tr>
+</table>
+</div>
+<div class="result">🟩 <b>Last 7 Days Sales = 2,400</b> (Total Revenue of all rows = 2,700)</div>
+
+<h2>MAX or TODAY?</h2>
+<ul>
+  <li><b>TODAY():</b> use it when the data is up to date. The period includes today</li>
+  <li><b>MAX():</b> use it when the data ends before today</li>
+</ul>
+<p class="note">Correction: <code>MAX('Calendar'[Date])</code> gives the last date in the <b>Calendar table</b> (after filters), not always the last <b>sales</b> date. If the calendar goes past your sales data, the result can be wrong or blank.</p>
+<p class="note">The video also says "43 million" for 428.66K. 428.66K is about <b>0.43 million</b>.</p>
+
+<h2>➕ Extra (not in the video)</h2>
+<p><b>1. End on the last sales date.</b> Replace <code>Sales[OrderDate]</code> with the date column in your sales table.</p>
+<pre><code>Last 7 Sales Days Window =
+VAR LastSaleDate =
+    CALCULATE ( MAX ( Sales[OrderDate] ), ALL ( Sales ) )
+RETURN
+    CALCULATE (
+        [Total Revenue],
+        DATESINPERIOD ( 'Calendar'[Date], LastSaleDate, -7, DAY )
+    )</code></pre>
+<p class="note">This uses the last sales date of <b>all data</b>, so a year or month slicer does not move the period.</p>
+
+<p><b>2. Let the user choose N.</b> Create a numeric range parameter named <code>N Days</code> (Modeling &gt; New parameter). Start it at 1.</p>
+<pre><code>Last N Days Sales =
+CALCULATE (
+    [Total Revenue],
+    DATESINPERIOD (
+        'Calendar'[Date],
+        MAX ( 'Calendar'[Date] ),
+        - [N Days Value],
+        DAY
+    )
+)</code></pre>
+
+<p><b>3. Same result with DATESBETWEEN</b></p>
+<pre><code>Last 7 Days Sales v2 =
+VAR EndDate = MAX ( 'Calendar'[Date] )
+RETURN
+    CALCULATE (
+        [Total Revenue],
+        DATESBETWEEN ( 'Calendar'[Date], EndDate - 6, EndDate )  -- 6 + end date = 7 days
+    )</code></pre>
+<p class="note">Code not run or tested. Use a Calendar table with continuous dates, related to the sales table and <b>marked as a date table</b>.</p>
+
+<div class="tip">🧠 <b>Remember:</b> Last N days = <code>CALCULATE</code> + <code>DATESINPERIOD(date column, end date, -N, DAY)</code></div>
+
+<hr>
+<h1>🏆 Top N Products (DAX)</h1>
+<p class="note">Interview scenario: total profit of the top 5</p>
+
+<h2>📊 See it with data (made-up sample)</h2>
+<p><b>Step 1: product data</b></p>
+<div class="scroll">
+<table>
+  <tr><th>Product</th><th>Color</th><th>Profit</th><th>Top 5 product?</th></tr>
+  <tr class="in"><td>Mountain Bike</td><td>Red</td><td>800</td><td>✅ 1</td></tr>
+  <tr class="in"><td>Touring Bike</td><td>Silver</td><td>700</td><td>✅ 2</td></tr>
+  <tr class="in"><td>Road Bike</td><td>Black</td><td>600</td><td>✅ 3</td></tr>
+  <tr class="in"><td>Socks</td><td>White</td><td>500</td><td>✅ 4</td></tr>
+  <tr class="in"><td>Vest</td><td>Yellow</td><td>450</td><td>✅ 5</td></tr>
+  <tr class="out"><td>Jersey</td><td>Blue</td><td>400</td><td>❌</td></tr>
+  <tr class="out"><td>Helmet</td><td>Black</td><td>300</td><td>❌</td></tr>
+  <tr class="out"><td>Gloves</td><td>Blue</td><td>200</td><td>❌</td></tr>
+  <tr class="out"><td>Cap</td><td>Grey</td><td>200</td><td>❌</td></tr>
+</table>
+</div>
+
+<p><b>Step 2: total by color, then rank</b> (Black = 600 + 300, Blue = 400 + 200)</p>
+<div class="scroll">
+<table>
+  <tr><th>Rank</th><th>Color</th><th>Profit</th><th style="width:45%">Chart</th></tr>
+  <tr class="in"><td>1</td><td>Black</td><td>900</td><td><div class="bar" style="width:100%"></div></td></tr>
+  <tr class="in"><td>2</td><td>Red</td><td>800</td><td><div class="bar" style="width:89%"></div></td></tr>
+  <tr class="in"><td>3</td><td>Silver</td><td>700</td><td><div class="bar" style="width:78%"></div></td></tr>
+  <tr class="in"><td>4</td><td>Blue</td><td>600</td><td><div class="bar" style="width:67%"></div></td></tr>
+  <tr class="in"><td>5</td><td>White</td><td>500</td><td><div class="bar" style="width:56%"></div></td></tr>
+  <tr class="out"><td>6</td><td>Yellow</td><td>450</td><td><div class="bar" style="width:50%"></div></td></tr>
+  <tr class="out"><td>7</td><td>Grey</td><td>200</td><td><div class="bar" style="width:22%"></div></td></tr>
+</table>
+</div>
+
+<p><b>Step 3: compare the results</b> (all products = 4,150)</p>
+<div class="scroll">
+<table>
+  <tr><th>Measure</th><th>What it adds</th><th>Result</th></tr>
+  <tr><td>✅ Top 5 <b>colors</b></td><td>900 + 800 + 700 + 600 + 500</td><td><b>3,500</b></td></tr>
+  <tr><td>✅ Top 5 <b>products</b></td><td>800 + 700 + 600 + 500 + 450</td><td><b>3,050</b></td></tr>
+  <tr><td>⚠️ Video's formula</td><td>6 colors pass (Yellow too)</td><td><b>3,950</b></td></tr>
+</table>
+</div>
+<p class="note">Why Yellow passes: the video's formula compares Yellow's 450 with <b>single product</b> profits. Only 800, 700, 600 and 500 are higher, so Yellow gets rank 5. These results are worked out by hand, not run in Power BI.</p>
+
+<h2>💻 Code (as shown in the video)</h2>
+<pre><code>Top 5 Products =
+CALCULATE (
+    [Total Profit],
+    FILTER (
+        VALUES ( AW_Products[ProductColor] ),
+        RANKX ( AW_Products, [Total Profit], , DESC, DENSE ) &lt;= 5
+    )
+)</code></pre>
+<p class="note">⚠️ <b>Correction:</b> do not use this version. It filters <b>colors</b>, but <code>RANKX</code> goes through the <b>product table</b>. So each color total is compared with single product profits, and more than 5 colors can pass. A matching number does not prove the formula is correct. The name says "Products", but it works on colors.</p>
+
+<h2>✅ Fixed: Top 5 colors (Extra)</h2>
+<pre><code>Top 5 Colors Profit =
+CALCULATE (
+    [Total Profit],
+    FILTER (
+        VALUES ( AW_Products[ProductColor] ),
+        RANKX ( ALL ( AW_Products[ProductColor] ), [Total Profit], , DESC, DENSE ) &lt;= 5
+    )
+)</code></pre>
+
+<div class="scroll">
+<table>
+  <tr><th>Part</th><th>Job</th></tr>
+  <tr><td><code>VALUES</code></td><td>List of unique colors in the current filter</td></tr>
+  <tr><td><code>ALL(column)</code></td><td>All colors, so each one is ranked against the others</td></tr>
+  <tr><td><code>RANKX</code></td><td>Gives each color a rank by profit. <code>DESC</code> = highest is 1</td></tr>
+  <tr><td><code>FILTER</code></td><td>Keeps ranks 1 to 5</td></tr>
+  <tr><td><code>CALCULATE</code></td><td>Adds the profit of those colors</td></tr>
+</table>
+</div>
+
+<h2>✅ Top 5 products with TOPN (Extra)</h2>
+<pre><code>Top 5 Products Profit =
+CALCULATE (
+    [Total Profit],
+    TOPN ( 5, ALL ( AW_Products[ProductName] ), [Total Profit], DESC )
+)</code></pre>
+<ul>
+  <li><b>Bottom 5:</b> change <code>DESC</code> to <code>ASC</code></li>
+  <li><b>Ties:</b> both <code>RANKX</code> and <code>TOPN</code> methods can return more than 5</li>
+  <li><b>Slicers:</b> <code>ALL</code> ignores a filter on that column. Use <code>ALLSELECTED</code> to rank only the selected items</li>
+</ul>
+
+<h2>Easy way: Filter pane (no ranking formula)</h2>
+<ol>
+  <li>Add <code>Total Profit</code> to a Card</li>
+  <li>Add <code>ProductColor</code> to the visual's filters (use the product name for top products)</li>
+  <li>Filter type: <b>Top N</b>, show <b>Top 5</b></li>
+  <li>By value: <code>Total Profit</code>, then <b>Apply filter</b></li>
+</ol>
+<p class="note">The video gets <b>3.76M</b> with both methods. Code not run or tested. <code>ProductName</code> is an assumed column name.</p>
+
+<div class="tip">🧠 <b>Remember:</b> In an interview, give <b>both</b> ways: DAX (rank the <b>same column</b> that you filter) and the <b>Top N filter</b></div>
+
+<hr>
+<h1>⚖️ CALCULATE vs CALCULATETABLE</h1>
+<p class="note">Interview scenario: get the profit of Red products in two ways</p>
+
+<h2>Difference</h2>
+<div class="scroll">
+<table>
+  <tr><th></th><th><code>CALCULATE</code></th><th><code>CALCULATETABLE</code></th></tr>
+  <tr><td>Returns</td><td>A <b>single value</b></td><td>A <b>table</b></td></tr>
+  <tr><td>First argument</td><td>An expression, such as a measure</td><td>A table</td></tr>
+  <tr><td>Show in a Card?</td><td>✅ Yes</td><td>❌ Not directly. Use <code>SUMX</code> or similar to get one value</td></tr>
+</table>
+</div>
+
+<h2>💻 Code</h2>
+<pre><code>-- Way 1: CALCULATE
+Total Profit from Red Color Product =
+CALCULATE (
+    [Total Profit],
+    AW_Products[ProductColor] = "Red"
+)
+
+-- Way 2: CALCULATETABLE + SUMX
+Profit Using CT =
+SUMX (
+    CALCULATETABLE (
+        AW_Products,
+        AW_Products[ProductColor] = "Red"
+    ),
+    [Total Profit]
+)</code></pre>
+
+<h2>📊 See it with data (made-up sample)</h2>
+<div class="scroll">
+<table>
+  <tr><th>Product</th><th>Color</th><th>Profit</th></tr>
+  <tr class="in"><td>Mountain Bike</td><td>Red</td><td>800</td></tr>
+  <tr class="out"><td>Road Bike</td><td>Black</td><td>600</td></tr>
+  <tr class="in"><td>Jersey</td><td>Red</td><td>200</td></tr>
+  <tr class="out"><td>Helmet</td><td>Black</td><td>300</td></tr>
+  <tr class="in"><td>Cap</td><td>Red</td><td>150</td></tr>
+  <tr class="out"><td>Socks</td><td>White</td><td>100</td></tr>
+</table>
+</div>
+<p><b>CALCULATE:</b> apply the Red filter → calculate Total Profit once for all red products.</p>
+<p><b>CALCULATETABLE + SUMX:</b></p>
+<ol>
+  <li><code>CALCULATETABLE</code> returns only the 3 red rows</li>
+  <li><code>SUMX</code> gets each product's profit and adds them: 800 + 200 + 150</li>
+</ol>
+<div class="result">🟩 <b>Both = 1,150</b> (all products = 2,150)</div>
+
+<h2>Which is better?</h2>
+<ul>
+  <li><b>Use <code>CALCULATE</code></b> for this task. It is shorter and easier to read</li>
+</ul>
+<p class="note">⚠️ <b>Correction:</b> the video says the <code>CALCULATETABLE</code> version might run faster, but it shows no timing in the transcript. Do not say this in an interview. <code>SUMX</code> works row by row here, so do not expect it to be faster. Check with <b>Performance Analyzer</b>.</p>
+
+<h2>➕ Extra points</h2>
+<ul>
+  <li>The two ways match for a measure you can <b>add up</b>, like total profit. They can differ for an average, a ratio or a distinct count</li>
+  <li><code>[Total Profit]</code> works inside <code>SUMX</code> because a measure turns the current row into a filter (<b>context transition</b>)</li>
+  <li>The Red filter <b>replaces</b> an existing color filter. In a table by color, every color row can show 1,150. Use <code>KEEPFILTERS</code> to keep the existing filter</li>
+</ul>
+<pre><code>Red Profit Keep Filters =
+CALCULATE (
+    [Total Profit],
+    KEEPFILTERS ( AW_Products[ProductColor] = "Red" )
+)</code></pre>
+<p class="note">Code not run or tested. Sample results are worked out by hand.</p>
+
+<div class="tip">🧠 <b>Remember:</b> <code>CALCULATE</code> gives a <b>value</b>, <code>CALCULATETABLE</code> gives a <b>table</b>. Both change the filter</div>
+
+<hr>
+<h1>🔗 Sales with an Inactive Relationship</h1>
+<p class="note">Interview scenario: calculate revenue using the stock date</p>
+
+<h2>The setup</h2>
+<p>Between two tables, only <b>one relationship can be active</b> at a time.</p>
+<div class="scroll">
+<table>
+  <tr><th>From</th><th>To</th><th>Status</th><th>Line in Model view</th></tr>
+  <tr class="in"><td><code>AW_Calendar[Date]</code></td><td><code>AW_Sales[OrderDate]</code></td><td>✅ Active (used by default)</td><td>──── solid</td></tr>
+  <tr><td><code>AW_Calendar[Date]</code></td><td><code>AW_Sales[StockDate]</code></td><td>💤 Inactive</td><td>- - - - dotted</td></tr>
+</table>
+</div>
+<p><code>AW_Calendar</code> is the "one" side (dimension). <code>AW_Sales</code> is the "many" side (fact).</p>
+
+<h2>💻 Code</h2>
+<pre><code>Total Revenue with Inactive Status =
+CALCULATE (
+    [Total Revenue],
+    USERELATIONSHIP ( AW_Calendar[Date], AW_Sales[StockDate] )
+)</code></pre>
+<ul>
+  <li><code>USERELATIONSHIP</code> turns on the inactive relationship <b>only for this calculation</b></li>
+  <li>It takes the <b>two columns</b> that are joined</li>
+  <li>The relationship must <b>already exist</b> in the model. It does not create one</li>
+  <li>Use it as a filter inside functions such as <code>CALCULATE</code></li>
+</ul>
+
+<h2>📊 See it with data (made-up sample)</h2>
+<div class="scroll">
+<table>
+  <tr><th>Sale</th><th>StockDate</th><th>OrderDate</th><th>Revenue</th></tr>
+  <tr><td>S1</td><td>10 Jan</td><td>05 Feb</td><td>500</td></tr>
+  <tr><td>S2</td><td>15 Jan</td><td>20 Jan</td><td>300</td></tr>
+  <tr><td>S3</td><td>08 Feb</td><td>12 Feb</td><td>400</td></tr>
+  <tr><td>S4</td><td>20 Feb</td><td>03 Mar</td><td>600</td></tr>
+  <tr><td>S5</td><td>02 Mar</td><td>15 Mar</td><td>200</td></tr>
+</table>
+</div>
+<p><b>Same sales, grouped by month from the Calendar table:</b></p>
+<div class="scroll">
+<table>
+  <tr><th>Month</th><th>By OrderDate (active)</th><th style="width:20%">Chart</th><th>By StockDate (inactive)</th><th style="width:20%">Chart</th></tr>
+  <tr><td>Jan</td><td>300</td><td><div class="bar" style="width:30%"></div></td><td>800</td><td><div class="bar" style="width:80%;background:#27ae60"></div></td></tr>
+  <tr><td>Feb</td><td>900</td><td><div class="bar" style="width:90%"></div></td><td>1,000</td><td><div class="bar" style="width:100%;background:#27ae60"></div></td></tr>
+  <tr><td>Mar</td><td>800</td><td><div class="bar" style="width:80%"></div></td><td>200</td><td><div class="bar" style="width:20%;background:#27ae60"></div></td></tr>
+  <tr><th>Total</th><th>2,000</th><th></th><th>2,000</th><th></th></tr>
+</table>
+</div>
+<div class="result">💡 <b>Interview point (extra):</b> a Card with <b>no date filter</b> shows the <b>same total</b> for both measures. The difference appears when you filter or group by date from the Calendar table.</div>
+
+<h2>➕ Extra</h2>
+<ul>
+  <li>So, to check your measure, put both measures in a table by <b>month</b>. A Card alone does not prove that it works</li>
+  <li><code>USERELATIONSHIP</code> has limits with <b>row-level security</b>, so test it if your model uses RLS</li>
+</ul>
+<p class="note">Code not run or tested. Sample results are worked out by hand.</p>
+
+<div class="tip">🧠 <b>Remember:</b> Inactive relationship → <code>CALCULATE</code> + <code>USERELATIONSHIP(column1, column2)</code></div>
+
+<hr>
+<h1>🚀 How to Optimize a Power BI Model</h1>
+<p class="note">Interview question</p>
+
+<h2>Checklist</h2>
+<div class="scroll">
+<table>
+  <tr><th>#</th><th>Do this</th><th>How or why</th></tr>
+  <tr><td>1</td><td><b>Remove unused columns</b></td><td>Smaller model. Check with your team and users first</td></tr>
+  <tr><td>2</td><td><b>Keep only needed rows</b></td><td>Filter at the source (for example, 5 years instead of 10). <b>Incremental refresh</b> refreshes only newer data</td></tr>
+  <tr><td>3</td><td><b>Aggregate data</b> when detail is not needed</td><td>Fewer rows</td></tr>
+  <tr><td>4</td><td><b>Use correct data types</b></td><td>Use Date, not Date/Time, if time is not needed. Make number IDs Whole Number</td></tr>
+  <tr><td>5</td><td><b>Avoid calculated columns</b> where possible</td><td>Create them in this order: <b>Source → Power Query → DAX</b></td></tr>
+  <tr><td>6</td><td><b>Turn off Auto date/time</b></td><td>Removes hidden date tables. Use your own date table</td></tr>
+  <tr><td>7</td><td><b>Reduce cardinality</b></td><td>Fewer unique values compress better</td></tr>
+  <tr><td>8</td><td><b>Use variables</b> (<code>VAR</code>) in DAX</td><td>Easier to read; can avoid repeated calculation</td></tr>
+  <tr><td>9</td><td><b>Avoid two-way filtering</b></td><td>Prefer one-to-many, dimension → fact. Use two-way only when needed, such as some security (RLS) cases</td></tr>
+  <tr><td>10</td><td><b>Keep query folding</b></td><td>Power Query sends the work to the data source</td></tr>
+</table>
+</div>
+
+<h2>📊 See it with data (made-up examples)</h2>
+<p><b>Aggregate:</b> if you only need daily totals, 4 rows become 2.</p>
+<div class="scroll">
+<table>
+  <tr><th>Before: Date</th><th>Amount</th></tr>
+  <tr><td>1 Jan</td><td>100</td></tr>
+  <tr><td>1 Jan</td><td>200</td></tr>
+  <tr><td>2 Jan</td><td>150</td></tr>
+  <tr><td>2 Jan</td><td>50</td></tr>
+</table>
+</div>
+<div class="scroll">
+<table>
+  <tr><th>After: Date</th><th>Total</th></tr>
+  <tr class="in"><td>1 Jan</td><td>300</td></tr>
+  <tr class="in"><td>2 Jan</td><td>200</td></tr>
+</table>
+</div>
+
+<p><b>Cardinality</b> = number of <b>unique values in a column</b>. One year of data, recorded to the second:</p>
+<div class="scroll">
+<table>
+  <tr><th>Column design</th><th>Maximum unique values (365 days)</th></tr>
+  <tr class="out"><td>One DateTime column</td><td>31,536,000</td></tr>
+  <tr class="in"><td>Date column + Time column</td><td>365 + 86,400</td></tr>
+</table>
+</div>
+<p class="note">Real counts cannot be more than the number of rows. If you do not need the time, remove it.</p>
+
+<h2>💻 Code (Extra)</h2>
+<pre><code>-- Variables
+Profit % =
+VAR Revenue = [Total Revenue]
+VAR Profit = [Total Profit]
+RETURN
+    DIVIDE ( Profit, Revenue )
+
+-- Two-way filtering for one measure only
+Products Sold =
+CALCULATE (
+    DISTINCTCOUNT ( AW_Products[ProductName] ),
+    CROSSFILTER ( AW_Sales[ProductKey], AW_Products[ProductKey], BOTH )
+)</code></pre>
+<p class="note">Code not run or tested. <code>ProductName</code> and <code>ProductKey</code> are assumed column names.</p>
+
+<h2>⚠️ Corrections to the video</h2>
+<ul>
+  <li><b>Tooltips:</b> the video says report page tooltips improve performance compared with standard tooltips. <b>Do not say this.</b> A report page tooltip shows another page with its own visuals, so it usually needs <b>more</b> work. Keep it simple</li>
+  <li><b>"90% less compression"</b> for DAX calculated columns: do not quote this number. They may compress less well, but there is no fixed percentage</li>
+  <li><b>Cardinality</b> is about unique values in a column, not unique rows</li>
+  <li><b>Number IDs:</b> keep them as <b>text</b> if leading zeros matter (such as 00125). The size saving also depends on cardinality</li>
+</ul>
+
+<h2>➕ Extra tips</h2>
+<ul>
+  <li>Use a <b>star schema</b>: fact table in the middle, dimension tables around it</li>
+  <li><b>Auto date/time:</b> File &gt; Options and settings &gt; Options &gt; Data Load. Check visuals that use the automatic date hierarchy</li>
+  <li>Find slow visuals with <b>Performance Analyzer</b></li>
+</ul>
+
+<div class="tip">🧠 <b>Remember (say it in this order):</b> Fewer <b>columns</b> → fewer <b>rows</b> → correct <b>types</b> → low <b>cardinality</b> → <b>star schema</b> → <b>query folding</b></div>
+
+<hr>
+<h1>✖️ Add Every Year to Every Row (Cross Join)</h1>
+<p class="note">Interview scenario: give each country both 2021 and 2022</p>
+
+<h2>📊 Input and output (sample data)</h2>
+<p><b>Table 1: Sheet1</b> (4 rows; only the Country column is shown)</p>
+<div class="scroll">
+<table>
+  <tr><th>Country</th></tr>
+  <tr><td>India</td></tr>
+  <tr><td>Bangladesh</td></tr>
+  <tr><td>England</td></tr>
+  <tr><td>Colombia</td></tr>
+</table>
+</div>
+<p><b>Table 2: Calendar Year</b> (2 rows)</p>
+<div class="scroll">
+<table>
+  <tr><th>Year</th></tr>
+  <tr><td>2021</td></tr>
+  <tr><td>2022</td></tr>
+</table>
+</div>
+<p><b>Output: 4 × 2 = 8 rows</b></p>
+<div class="scroll">
+<table>
+  <tr><th>Country</th><th>Year</th></tr>
+  <tr class="in"><td>India</td><td>2021</td></tr>
+  <tr class="in"><td>India</td><td>2022</td></tr>
+  <tr><td>Bangladesh</td><td>2021</td></tr>
+  <tr><td>Bangladesh</td><td>2022</td></tr>
+  <tr class="in"><td>England</td><td>2021</td></tr>
+  <tr class="in"><td>England</td><td>2022</td></tr>
+  <tr><td>Colombia</td><td>2021</td></tr>
+  <tr><td>Colombia</td><td>2022</td></tr>
+</table>
+</div>
+
+<h2>Way 1: Helper column + Merge (video)</h2>
+<ol>
+  <li>In Power Query, select <b>Sheet1</b>: <b>Add Column → Custom Column</b>, value <code>1</code></li>
+  <li>Do the same in <b>Calendar Year</b></li>
+  <li>Select Sheet1: <b>Home → Merge Queries</b>. Choose Calendar Year and match the two <code>Custom</code> columns</li>
+  <li>Join type: <b>Left Outer</b> or <b>Inner</b> (same result here)</li>
+  <li><b>Expand</b> the new column and select only <code>Year</code></li>
+  <li><b>Remove</b> the <code>Custom</code> column</li>
+</ol>
+<p><b>Why it works:</b> every row has <code>1</code>, so each country matches <b>both</b> year rows.</p>
+
+<h2>Way 2: No helper column (Extra, easy)</h2>
+<ol>
+  <li>In Sheet1: <b>Add Column → Custom Column</b></li>
+  <li>Formula: the name of the other query (below)</li>
+  <li><b>Expand</b> the new column and select <code>Year</code></li>
+</ol>
+<pre><code>= #"Calendar Year"</code></pre>
+
+<h2>💻 Code (Extra)</h2>
+<p><b>Power Query (M):</b> Way 2 as a new blank query</p>
+<pre><code>let
+    AddedYears = Table.AddColumn(Sheet1, "Years", each #"Calendar Year"),
+    Result = Table.ExpandTableColumn(AddedYears, "Years", {"Year"})
+in
+    Result</code></pre>
+<p><b>DAX:</b> as a new calculated table (Modeling → New table)</p>
+<pre><code>Country Year = CROSSJOIN ( Sheet1, 'Calendar Year' )</code></pre>
+<p class="note">Code not run or tested. <code>Year</code> is the assumed column name. <code>CROSSJOIN</code> needs different column names in the two tables.</p>
+
+<h2>⚠️ Be careful</h2>
+<p>A cross join multiplies rows: 10,000 rows × 100 rows = <b>1,000,000 rows</b>. Use it only when you need every combination.</p>
+
+<div class="tip">🧠 <b>Remember:</b> "Add every value to every row" = <b>cross join</b>. Output rows = rows in table 1 × rows in table 2</div>
+
+<hr>
+<h1>🔄 Rolling 12 Months Average Sales</h1>
+<p class="note">Interview scenario: average sales of each product in the last 12 months</p>
+
+<h2>💻 Code (as shown in the video)</h2>
+<pre><code>Running 12 months average =
+CALCULATE (
+    AVERAGE ( 'Sale Sample 2'[Sales Value] ),
+    DATESINPERIOD (
+        Calender_table[Date],           -- date column
+        MAX ( Calender_table[Date] ),   -- end date
+        -12,                            -- go back 12
+        MONTH
+    )
+)</code></pre>
+
+<h2>📊 See it with data (made-up sample)</h2>
+<p>Suppose the last date in the calendar filter is <b>31 Jul 2022</b>. The period is <b>1 Aug 2021 to 31 Jul 2022</b>.</p>
+<div class="scroll">
+<table>
+  <tr><th>Product</th><th>Order date</th><th>Sales</th><th>In the period?</th></tr>
+  <tr class="out"><td>B</td><td>10 Jun 2020</td><td>500</td><td>❌</td></tr>
+  <tr class="in"><td>B</td><td>10 Sep 2021</td><td>200</td><td>✅</td></tr>
+  <tr class="in"><td>B</td><td>10 Jun 2022</td><td>600</td><td>✅</td></tr>
+  <tr class="out"><td>F</td><td>20 May 2020</td><td>100</td><td>❌</td></tr>
+  <tr class="out"><td>F</td><td>15 Mar 2021</td><td>300</td><td>❌</td></tr>
+</table>
+</div>
+<div class="result">🟩 <b>B = (200 + 600) ÷ 2 = 400</b> &nbsp;|&nbsp; <b>F = blank</b> (no sales in the period)</div>
+
+<h2>⚠️ Corrections to the video</h2>
+<ul>
+  <li><b>End date:</b> <code>MAX(Calender_table[Date])</code> is <b>not</b> each product's last sale date. With the usual one-way relationship (calendar → sales), a product row does not filter the calendar. So all products use the <b>same</b> end date from the calendar filter</li>
+  <li><b>Type of average:</b> <code>AVERAGE</code> gives the average <b>per sales row</b>, not per month</li>
+</ul>
+<p class="note">In an interview, first ask: "Average per sale or per month? And should the period end on the report date or on each product's last sale?"</p>
+
+<h2>✅ Monthly average (Extra)</h2>
+<pre><code>Rolling 12M Monthly Average =
+VAR Total12M =
+    CALCULATE (
+        SUM ( 'Sale Sample 2'[Sales Value] ),
+        DATESINPERIOD ( Calender_table[Date], MAX ( Calender_table[Date] ), -12, MONTH )
+    )
+RETURN
+    DIVIDE ( Total12M, 12 )   -- months with no sales are counted too</code></pre>
+
+<h2>✅ Each product's own last sale date (Extra)</h2>
+<pre><code>Rolling 12M Avg (Own Last Sale) =
+VAR LastSale = MAX ( 'Sale Sample 2'[Order Date] )
+RETURN
+    CALCULATE (
+        AVERAGE ( 'Sale Sample 2'[Sales Value] ),
+        DATESINPERIOD ( Calender_table[Date], LastSale, -12, MONTH )
+    )</code></pre>
+
+<div class="scroll">
+<table>
+  <tr><th>Measure (sample)</th><th>B</th><th>F</th></tr>
+  <tr><td>Video: per sale, calendar end date</td><td>400</td><td>Blank</td></tr>
+  <tr><td>Monthly average (800 ÷ 12 for B)</td><td>66.67</td><td>Blank</td></tr>
+  <tr><td>Per sale, own last sale date</td><td>400</td><td>200</td></tr>
+</table>
+</div>
+<p class="note">Code not run or tested. Sample results are worked out by hand. For the monthly average, check that you have a full 12 months of data.</p>
+
+<div class="tip">🧠 <b>Remember:</b> <code>CALCULATE</code> + <code>DATESINPERIOD(..., -12, MONTH)</code>. Always say <b>which average</b> and <b>which end date</b></div>
+
+<hr>
+<h1>🥇 RANKX: Why Is Every Rank 1?</h1>
+<p class="note">Interview scenario: fix a measure that ranks regions by sales</p>
+
+<h2>❌ Broken code</h2>
+<pre><code>Ranking =
+RANKX ( Sales, SUM ( Sales[Sales Value] ), , DESC, DENSE )</code></pre>
+
+<h2>Two problems</h2>
+<div class="scroll">
+<table>
+  <tr><th>Problem</th><th>Why</th><th>Fix</th></tr>
+  <tr><td>1. Wrong <b>table</b> (first argument)</td><td>The visual shows <b>regions</b>, and the Region filter limits the list</td><td><code>ALL(Sales[Region])</code> = a list of all regions</td></tr>
+  <tr><td>2. Wrong <b>expression</b> (second argument)</td><td>Plain <code>SUM</code> does not use <code>RANKX</code>'s current row as a filter. Each item gets the same total, so all tie</td><td>Use the measure <code>[Total Sales]</code></td></tr>
+</table>
+</div>
+<p>You need <b>both</b> fixes.</p>
+
+<h2>✅ Correct code</h2>
+<pre><code>Total Sales = SUM ( Sales[Sales Value] )
+
+Ranking =
+RANKX ( ALL ( Sales[Region] ), [Total Sales], , DESC, DENSE )</code></pre>
+<p><b>Why a measure works (extra):</b> a measure has a hidden <code>CALCULATE</code>. It turns the current row into a filter (<b>context transition</b>). So this also works:</p>
+<pre><code>Ranking =
+RANKX ( ALL ( Sales[Region] ), CALCULATE ( SUM ( Sales[Sales Value] ) ), , DESC, DENSE )</code></pre>
+
+<h2>📊 Result (data shown in the video)</h2>
+<div class="scroll">
+<table>
+  <tr><th>Region</th><th>Total Sales</th><th style="width:35%">Chart</th><th>❌ Before</th><th>✅ After</th></tr>
+  <tr><td>North America</td><td>1,440</td><td><div class="bar" style="width:100%"></div></td><td>1</td><td>1</td></tr>
+  <tr><td>Europe</td><td>1,000</td><td><div class="bar" style="width:69%"></div></td><td>1</td><td>2</td></tr>
+  <tr><td>Asia</td><td>450</td><td><div class="bar" style="width:31%"></div></td><td>1</td><td>3</td></tr>
+  <tr><td>Africa</td><td>425</td><td><div class="bar" style="width:30%"></div></td><td>1</td><td>4</td></tr>
+</table>
+</div>
+
+<h2>Follow-up: rank only the selected regions</h2>
+<p>Use <code>ALLSELECTED</code> to rank inside the slicer selection.</p>
+<pre><code>Ranking Selected =
+RANKX ( ALLSELECTED ( Sales[Region] ), [Total Sales], , DESC, DENSE )</code></pre>
+<p>Slicer selection: <b>Africa + Asia</b></p>
+<div class="scroll">
+<table>
+  <tr><th>Region</th><th>With <code>ALL</code></th><th>With <code>ALLSELECTED</code></th></tr>
+  <tr class="in"><td>Asia</td><td>3</td><td><b>1</b></td></tr>
+  <tr class="in"><td>Africa</td><td>4</td><td><b>2</b></td></tr>
+</table>
+</div>
+<p class="note"><code>ALL</code> is not wrong. Use it for the rank among <b>all</b> regions, and <code>ALLSELECTED</code> for the rank among <b>selected</b> regions.</p>
+
+<h2>➕ Extra</h2>
+<p>Hide the rank in the Total row. Also, rank the column you show: for a table by country, use <code>Sales[Country]</code>.</p>
+<pre><code>Ranking (No Total) =
+IF (
+    ISINSCOPE ( Sales[Region] ),
+    RANKX ( ALL ( Sales[Region] ), [Total Sales], , DESC, DENSE )
+)</code></pre>
+<p class="note">Code not run or tested.</p>
+
+<div class="tip">🧠 <b>Remember:</b> <code>RANKX</code> = <code>ALL(column you show)</code> + <b>a measure</b>. For slicer-based ranking, use <code>ALLSELECTED</code></div>
+
+<hr>
+<h1>📆 Sort Months from April to March</h1>
+<p class="note">Interview scenario: the chart must follow a fiscal (financial) year</p>
+
+<h2>📊 What changes</h2>
+<div class="scroll">
+<table>
+  <tr><th>Month</th><th>Month Number</th><th>New Month Number</th></tr>
+  <tr class="in"><td>April</td><td>4</td><td><b>1</b></td></tr>
+  <tr><td>May</td><td>5</td><td>2</td></tr>
+  <tr><td>June</td><td>6</td><td>3</td></tr>
+  <tr><td>July</td><td>7</td><td>4</td></tr>
+  <tr><td>August</td><td>8</td><td>5</td></tr>
+  <tr><td>September</td><td>9</td><td>6</td></tr>
+  <tr><td>October</td><td>10</td><td>7</td></tr>
+  <tr><td>November</td><td>11</td><td>8</td></tr>
+  <tr><td>December</td><td>12</td><td>9</td></tr>
+  <tr><td>January</td><td>1</td><td>10</td></tr>
+  <tr><td>February</td><td>2</td><td>11</td></tr>
+  <tr class="in"><td>March</td><td>3</td><td><b>12</b></td></tr>
+</table>
+</div>
+<p><b>X-axis before:</b> Jan, Feb, Mar … Dec<br>
+<b>X-axis after:</b> Apr, May, Jun … Jan, Feb, Mar</p>
+
+<h2>Way 1: SWITCH (gives an error at first)</h2>
+<pre><code>-- written from the video's description
+New Month Number =
+SWITCH (
+    Calendar_table[Month Name],
+    "April", 1,  "May", 2,  "June", 3,  "July", 4,
+    "August", 5,  "September", 6,  "October", 7,  "November", 8,
+    "December", 9,  "January", 10,  "February", 11,  "March", 12
+)</code></pre>
+<p>Sorting <code>Month Name</code> by this column gives a <b>circular dependency</b> error:</p>
+<div class="result" style="background:#fdecea;border-color:#f5b5ae">🔁 <code>New Month Number</code> needs <code>Month Name</code> → and sorting makes <code>Month Name</code> need <code>New Month Number</code></div>
+<p><b>Fix:</b> make a copy of the month name column and sort the <b>copy</b>. This adds two columns.</p>
+
+<h2>✅ Way 2: IF on Month Number (better)</h2>
+<pre><code>New Month Number =
+IF (
+    Calendar_table[Month Number] &gt; 3,
+    Calendar_table[Month Number] - 3,    -- Apr to Dec become 1 to 9
+    Calendar_table[Month Number] + 9     -- Jan to Mar become 10 to 12
+)</code></pre>
+<p><b>No circular error:</b> the new column uses <code>Month Number</code>, not <code>Month Name</code>.</p>
+
+<h2>Sort steps</h2>
+<ol>
+  <li>Select the <code>Month Name</code> column</li>
+  <li><b>Column tools → Sort by column → New Month Number</b></li>
+  <li>Put <code>Month Name</code> on the chart's X-axis</li>
+  <li><b>Extra:</b> if the order is still wrong, set the chart's <b>Sort axis</b> to <code>Month Name</code>, <b>ascending</b></li>
+</ol>
+
+<h2>➕ Extra: one number to change</h2>
+<p>The video calls Way 2 dynamic, but <code>3</code> and <code>9</code> are still fixed. With the code below, change only <code>StartMonth</code> (4 = April, 7 = July). It still does not change from a slicer.</p>
+<pre><code>New Month Number =
+VAR StartMonth = 4
+RETURN
+    MOD ( Calendar_table[Month Number] - StartMonth, 12 ) + 1</code></pre>
+<ul>
+  <li>You can also create this column in <b>Power Query</b> or at the source</li>
+  <li>If the chart shows several years, add the <b>fiscal year</b> too, so the same months are not added together</li>
+</ul>
+<p class="note">Code not run or tested. Column names may be different in your model.</p>
+
+<div class="tip">🧠 <b>Remember:</b> Make a fiscal month number from <b>Month Number</b>, then use <b>Sort by column</b></div>
+
+<hr>
+<h1>🎚️ Dynamic Top N with a Slicer</h1>
+<p class="note">Interview scenario: the user picks TOP 2, TOP 3 or TOP 5. With no selection, show all products</p>
+
+<h2>Steps</h2>
+<ol>
+  <li>Create a separate table for the slicer, with <b>no relationship</b> to other tables</li>
+  <li>Create a <b>rank</b> measure</li>
+  <li>Create a measure that reads the slicer and returns only the Top N</li>
+</ol>
+
+<h2>💻 Code (video)</h2>
+<pre><code>-- 1. Slicer table (Modeling &gt; New table)
+Top Products = { "TOP 2", "TOP 3", "TOP 5" }
+
+-- 2. Rank
+Ranking =
+RANKX ( ALL ( 'Sales Sample 5'[Product] ), [Total Sales Value], , DESC, DENSE )
+
+-- 3. Dynamic Top N
+Top N Values =
+VAR Selected_Top = SELECTEDVALUE ( 'Top Products'[Value] )
+VAR Top_Products =
+    SWITCH (
+        Selected_Top,
+        "TOP 2", IF ( [Ranking] &lt;= 2, [Total Sales Value] ),
+        "TOP 3", IF ( [Ranking] &lt;= 3, [Total Sales Value] ),
+        "TOP 5", IF ( [Ranking] &lt;= 5, [Total Sales Value] ),
+        [Total Sales Value]      -- nothing selected
+    )
+RETURN
+    Top_Products</code></pre>
+<p>Put <code>'Top Products'[Value]</code> in the slicer. Put <code>Product</code> and <code>Top N Values</code> in the table. Products with a <b>blank</b> value are hidden.</p>
+
+<h2>📊 See it with data (shown in the video)</h2>
+<div class="scroll">
+<table>
+  <tr><th>Rank</th><th>Product</th><th>Sales</th><th style="width:30%">Chart</th><th>TOP 2</th><th>TOP 3</th><th>TOP 5</th></tr>
+  <tr class="in"><td>1</td><td>B</td><td>1,200</td><td><div class="bar" style="width:100%"></div></td><td>✅</td><td>✅</td><td>✅</td></tr>
+  <tr class="in"><td>2</td><td>D</td><td>1,040</td><td><div class="bar" style="width:87%"></div></td><td>✅</td><td>✅</td><td>✅</td></tr>
+  <tr class="in"><td>3</td><td>C</td><td>550</td><td><div class="bar" style="width:46%"></div></td><td></td><td>✅</td><td>✅</td></tr>
+  <tr class="in"><td>4</td><td>H</td><td>500</td><td><div class="bar" style="width:42%"></div></td><td></td><td></td><td>✅</td></tr>
+  <tr class="in"><td>5</td><td>G</td><td>340</td><td><div class="bar" style="width:28%"></div></td><td></td><td></td><td>✅</td></tr>
+  <tr class="out"><td>6</td><td>I</td><td>290</td><td><div class="bar" style="width:24%"></div></td><td></td><td></td><td></td></tr>
+  <tr class="out"><td>7</td><td>E</td><td>275</td><td><div class="bar" style="width:23%"></div></td><td></td><td></td><td></td></tr>
+  <tr class="out"><td>8</td><td>A</td><td>250</td><td><div class="bar" style="width:21%"></div></td><td></td><td></td><td></td></tr>
+</table>
+</div>
+
+<h2>⚠️ Problem: the Total row (not covered in the video)</h2>
+<p>With the video's measure, the Total row can still show <b>all sales</b>. The total of all products gets rank 1, so it passes the test.</p>
+
+<h2>✅ Fixed measure (Extra)</h2>
+<pre><code>Top N Values Fixed =
+VAR N =
+    SWITCH (
+        SELECTEDVALUE ( 'Top Products'[Value] ),
+        "TOP 2", 2,
+        "TOP 3", 3,
+        "TOP 5", 5
+    )
+RETURN
+    IF (
+        ISBLANK ( N ),
+        [Total Sales Value],
+        SUMX (
+            VALUES ( 'Sales Sample 5'[Product] ),
+            IF ( [Ranking] &lt;= N, [Total Sales Value] )
+        )
+    )</code></pre>
+<div class="scroll">
+<table>
+  <tr><th>Selection</th><th>Total row: video (expected)</th><th>Total row: fixed</th></tr>
+  <tr><td>TOP 2</td><td>4,445</td><td><b>2,240</b></td></tr>
+  <tr><td>TOP 3</td><td>4,445</td><td><b>2,790</b></td></tr>
+  <tr><td>TOP 5</td><td>4,445</td><td><b>3,630</b></td></tr>
+  <tr><td>Nothing</td><td>4,445</td><td>4,445</td></tr>
+</table>
+</div>
+<ul>
+  <li>Set the slicer to <b>single select</b>. With many items selected, <code>SELECTEDVALUE</code> is blank, so all products show</li>
+  <li>Ties can show more than N products</li>
+  <li>For any value of N, use a <b>numeric range parameter</b> instead of a text table</li>
+</ul>
+<p class="note">Code not run or tested. Table results are worked out by hand.</p>
+
+<div class="tip">🧠 <b>Remember:</b> Separate slicer table → <code>SELECTEDVALUE</code> → <code>RANKX</code> → show only rank ≤ N. <b>Check the Total row</b></div>
+
+</div>
+</body>
+</html>
