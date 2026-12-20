@@ -189,7 +189,143 @@ new_df = (source_df.join(current_df, on="employee_id", how="left_anti")
 (new_df.write
     .format("delta")
     .mode("append")
-    .saveAsTable("workspace.default.dim_employee"))`
+    .saveAsTable("workspace.default.dim_employee"))`,
+
+`# ADLS credentials, way 1: Unity Catalog (best, no password in code)
+# Step 1: in Azure, create "Access Connector for Azure Databricks"
+# Step 2: in the storage account, open Access Control (IAM) and give
+#         the connector the role "Storage Blob Data Contributor"
+# Step 3: in Databricks, open Catalog, then Credentials, create a
+#         storage credential and paste the connector resource ID
+# Step 4: create the external location and give permission
+spark.sql("""
+    CREATE EXTERNAL LOCATION IF NOT EXISTS sales_location
+    URL 'abfss://raw@mystorageaccount.dfs.core.windows.net/'
+    WITH (STORAGE CREDENTIAL my_credential)
+""")
+
+spark.sql("GRANT READ FILES, WRITE FILES ON EXTERNAL LOCATION sales_location TO data_engineers")`,
+
+`# ADLS credentials, way 2: service principal, save the secret first
+# Step 1: in Microsoft Entra ID, create an App registration
+# Step 2: copy the client ID and tenant ID, then create a client secret
+# Step 3: give the app the role "Storage Blob Data Contributor"
+# Step 4: run these in your computer terminal (Databricks CLI)
+#         databricks secrets create-scope adls_scope
+#         databricks secrets put-secret adls_scope client_id
+#         databricks secrets put-secret adls_scope tenant_id
+#         databricks secrets put-secret adls_scope client_secret
+# Never type the secret value inside a notebook`,
+
+`# ADLS connection with service principal (needs a classic cluster)
+account = "mystorageaccount.dfs.core.windows.net"
+client_id = dbutils.secrets.get(scope="adls_scope", key="client_id")
+tenant_id = dbutils.secrets.get(scope="adls_scope", key="tenant_id")
+client_secret = dbutils.secrets.get(scope="adls_scope", key="client_secret")
+
+spark.conf.set(f"fs.azure.account.auth.type.{account}", "OAuth")
+spark.conf.set(f"fs.azure.account.oauth.provider.type.{account}",
+               "org.apache.hadoop.fs.azurebfs.oauth2.ClientCredsTokenProvider")
+spark.conf.set(f"fs.azure.account.oauth2.client.id.{account}", client_id)
+spark.conf.set(f"fs.azure.account.oauth2.client.secret.{account}", client_secret)
+spark.conf.set(f"fs.azure.account.oauth2.client.endpoint.{account}",
+               f"https://login.microsoftonline.com/{tenant_id}/oauth2/token")`,
+
+`# ADLS connection with access key (only for practice)
+# save it first: databricks secrets put-secret adls_scope access_key
+account = "mystorageaccount.dfs.core.windows.net"
+
+spark.conf.set(f"fs.azure.account.key.{account}",
+               dbutils.secrets.get(scope="adls_scope", key="access_key"))`,
+
+`# ADLS path format: abfss://container@storageaccount.dfs.core.windows.net/folder
+adls_path = "abfss://raw@mystorageaccount.dfs.core.windows.net/sales/"
+
+display(dbutils.fs.ls(adls_path))`,
+
+`# get data from ADLS
+df_csv = (spark.read
+    .format("csv")
+    .option("header", True)
+    .option("inferSchema", True)
+    .load(adls_path + "csv/"))
+
+df_parquet = spark.read.format("parquet").load(adls_path + "parquet/")
+
+df_delta = spark.read.format("delta").load(adls_path + "delta/")`,
+
+`# write data to ADLS
+(df_csv.write
+    .format("delta")
+    .mode("overwrite")
+    .save("abfss://silver@mystorageaccount.dfs.core.windows.net/sales/"))`,
+
+`# Auto Loader: reads only the new files
+source_path = "abfss://raw@mystorageaccount.dfs.core.windows.net/orders/"
+schema_path = "abfss://raw@mystorageaccount.dfs.core.windows.net/_schema/orders/"
+checkpoint_path = "abfss://raw@mystorageaccount.dfs.core.windows.net/_checkpoint/orders/"
+
+stream_df = (spark.readStream
+    .format("cloudFiles")
+    .option("cloudFiles.format", "csv")
+    .option("cloudFiles.schemaLocation", schema_path)
+    .option("header", True)
+    .load(source_path))`,
+
+`# Auto Loader: write to a bronze table
+# checkpoint remembers which files are already loaded
+# availableNow loads all new files and then stops
+(stream_df.writeStream
+    .option("checkpointLocation", checkpoint_path)
+    .option("mergeSchema", True)
+    .trigger(availableNow=True)
+    .toTable("workspace.default.orders_bronze"))`,
+
+`# Auto Loader: when a new column comes in the file
+# addNewColumns: job stops once, run it again and the column is added
+stream_df = (spark.readStream
+    .format("cloudFiles")
+    .option("cloudFiles.format", "csv")
+    .option("cloudFiles.schemaLocation", schema_path)
+    .option("cloudFiles.schemaEvolutionMode", "addNewColumns")
+    .option("header", True)
+    .load(source_path))`,
+
+`# Auto Loader with upsert
+# the orders table must already be there
+def upsert_orders(batch_df, batch_id):
+    target = DeltaTable.forName(spark, "workspace.default.orders")
+
+    (target.alias("t")
+        .merge(batch_df.dropDuplicates(["order_id"]).alias("s"),
+               col("t.order_id") == col("s.order_id"))
+        .whenMatchedUpdateAll()
+        .whenNotMatchedInsertAll()
+        .execute())
+
+(stream_df.writeStream
+    .foreachBatch(upsert_orders)
+    .option("checkpointLocation",
+            "abfss://raw@mystorageaccount.dfs.core.windows.net/_checkpoint/orders_upsert/")
+    .trigger(availableNow=True)
+    .start())`,
+
+`# repartition: increase or decrease partitions, data moves (shuffle)
+df_new = df.repartition(8)
+
+df_new = df.repartition(8, col("department"))`,
+
+`# coalesce: only decrease partitions, avoids full shuffle
+df_new = df.coalesce(1)`,
+
+`# broadcast join: send the small table to every worker
+from pyspark.sql.functions import broadcast
+
+df_new = emp_df.join(broadcast(dept_df), on="department_id", how="inner")`,
+
+`# Z-order: keeps similar values in the same files, so filters run faster
+# use it on columns you filter often
+spark.sql("OPTIMIZE workspace.default.orders ZORDER BY (customer_id)")`
 ];
 
 // Turns code symbols into words, so the voice reads it clearly.
