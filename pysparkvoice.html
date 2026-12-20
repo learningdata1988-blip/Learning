@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PySpark with Voice</title>
+<style>
+  body{margin:0;background:#fff;color:#1d1f24;font-family:Segoe UI,Arial,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:20px}
+  h1{font-size:22px;margin:0 0 12px}
+  .bar{position:sticky;top:0;background:#fff;padding:8px 0}
+  .item{padding:8px 0}
+  .no{font-weight:600;margin-bottom:4px}
+  pre{background:#f4f5f7;border-radius:8px;padding:10px 12px;margin:0;font:13px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+  button{background:#c9633f;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;font-size:13px}
+  .item.on pre{background:#fdeee7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>PySpark with Voice</h1>
+  <div class="bar">
+    <button id="all">🔊 Listen all</button>
+    <button id="stop">⏹ Stop</button>
+  </div>
+  <div id="list"></div>
+</div>
+
+<script>
+// To add code: put it between backticks ( ` ) and add a comma after it.
+// The serial number is added automatically.
+const QUERIES = [
+`from pyspark.sql.functions import col, lit, when, current_date
+from pyspark.sql.functions import row_number, rank, dense_rank, lag, lead
+from pyspark.sql.functions import count, sum, avg, max
+from pyspark.sql.window import Window
+from delta.tables import DeltaTable`,
+
+`df = (spark.read
+    .format("csv")
+    .option("header", True)
+    .option("inferSchema", True)
+    .load("/Volumes/workspace/default/my_volume/employees.csv"))`,
+
+`df = spark.table("workspace.default.employees")`,
+
+`df_new = df.select(col("name"), col("department"), col("salary"))`,
+
+`df_new = df.filter(
+    (col("department") == "IT") & (col("salary") > 50000)
+)`,
+
+`df_new = df.filter(
+    (col("department") == "IT") | (col("department") == "Data")
+)`,
+
+`df_new = df.filter(col("department").isin("IT", "Data", "HR"))`,
+
+`df_new = df.orderBy(col("salary").desc())`,
+
+`df_new = df.orderBy(col("department").asc(), col("salary").desc())`,
+
+`df_new = df.withColumn("country", lit("India"))`,
+
+`df_new = df.withColumnRenamed("name", "employee_name")`,
+
+`df_new = df.drop("phone")`,
+
+`df_new = df.withColumn(
+    "salary_band",
+    when(col("salary") >= 80000, lit("High"))
+    .when(col("salary") >= 50000, lit("Medium"))
+    .otherwise(lit("Low"))
+)`,
+
+`df_new = df.withColumn(
+    "category",
+    when((col("salary") >= 80000) & (col("experience") >= 10), lit("Senior"))
+    .when((col("department") == "IT") | (col("department") == "Data"), lit("Tech"))
+    .otherwise(lit("Junior"))
+)`,
+
+`df_new = df.filter(col("phone").isNull())`,
+
+`df_new = df.fillna({"phone": "No phone", "salary": 0})`,
+
+`df_new = df.dropDuplicates(["email"])`,
+
+`df_new = (df.groupBy(col("department"))
+    .agg(
+        count(col("employee_id")).alias("total_employees"),
+        sum(col("salary")).alias("total_salary"),
+        avg(col("salary")).alias("avg_salary"),
+        max(col("salary")).alias("max_salary")
+    ))`,
+
+`window_spec = Window.partitionBy(col("department")).orderBy(col("salary").desc())
+
+df_new = df.withColumn("row_num", row_number().over(window_spec))`,
+
+`window_spec = Window.partitionBy(col("department")).orderBy(col("salary").desc())
+
+df_new = df.withColumn("salary_rank", rank().over(window_spec))`,
+
+`window_spec = Window.partitionBy(col("department")).orderBy(col("salary").desc())
+
+df_new = df.withColumn("salary_dense_rank", dense_rank().over(window_spec))`,
+
+`window_spec = Window.partitionBy(col("employee_id")).orderBy(col("order_date").asc())
+
+df_new = df.withColumn("previous_amount", lag(col("amount"), 1).over(window_spec))`,
+
+`window_spec = Window.partitionBy(col("employee_id")).orderBy(col("order_date").asc())
+
+df_new = df.withColumn("next_amount", lead(col("amount"), 1).over(window_spec))`,
+
+`df_new = emp_df.join(dept_df, on="department_id", how="inner")`,
+
+`df_new = emp_df.join(dept_df, on="department_id", how="left")`,
+
+`df_new = emp_df.join(dept_df, on="department_id", how="left_anti")`,
+
+`df_new = (emp_df.alias("e")
+    .join(emp_df.alias("m"),
+          on=col("e.manager_id") == col("m.employee_id"),
+          how="left")
+    .select(col("e.name").alias("employee"),
+            col("m.name").alias("manager")))`,
+
+`df.createOrReplaceTempView("emp_view")
+
+df_new = spark.sql("SELECT * FROM emp_view WHERE salary > 50000")`,
+
+`(df.write
+    .format("delta")
+    .mode("overwrite")
+    .saveAsTable("workspace.default.employees"))`,
+
+`(df.write
+    .format("delta")
+    .mode("append")
+    .saveAsTable("workspace.default.employees"))`,
+
+`(df.write
+    .format("csv")
+    .option("header", True)
+    .mode("overwrite")
+    .save("/Volumes/workspace/default/my_volume/output_csv"))`,
+
+`(df.write
+    .format("parquet")
+    .mode("overwrite")
+    .save("/Volumes/workspace/default/my_volume/output_parquet"))`,
+
+`# SCD type 1: update the old row, insert the new row
+source_df = spark.table("workspace.default.stg_employees")
+target = DeltaTable.forName(spark, "workspace.default.employees_scd1")
+
+(target.alias("t")
+    .merge(source_df.alias("s"),
+           col("t.employee_id") == col("s.employee_id"))
+    .whenMatchedUpdateAll()
+    .whenNotMatchedInsertAll()
+    .execute())`,
+
+`# SCD type 2, step 1: close the old row if something changed
+source_df = spark.table("workspace.default.stg_employees")
+target = DeltaTable.forName(spark, "workspace.default.dim_employee")
+
+(target.alias("t")
+    .merge(source_df.alias("s"),
+           (col("t.employee_id") == col("s.employee_id"))
+           & (col("t.is_current") == lit(True)))
+    .whenMatchedUpdate(
+        condition=(col("t.department") != col("s.department"))
+                  | (col("t.salary") != col("s.salary")),
+        set={"is_current": lit(False), "end_date": current_date()})
+    .execute())`,
+
+`# SCD type 2, step 2: insert new and changed rows
+current_df = (spark.table("workspace.default.dim_employee")
+    .filter(col("is_current") == lit(True)))
+
+new_df = (source_df.join(current_df, on="employee_id", how="left_anti")
+    .withColumn("start_date", current_date())
+    .withColumn("end_date", lit(None).cast("date"))
+    .withColumn("is_current", lit(True)))
+
+(new_df.write
+    .format("delta")
+    .mode("append")
+    .saveAsTable("workspace.default.dim_employee"))`
+];
+
+// Turns code symbols into words, so the voice reads it clearly.
+function toSpeech(code) {
+  return code
+    .replace(/([a-z])([A-Z])/g, "$1 $2")      // withColumn -> with Column
+    .toLowerCase()
+    .replace(/\bdf\b/g, "D F")
+    .replace(/#/g, " comment, ")
+    .replace(/==/g, " equals ")
+    .replace(/!=/g, " not equal to ")
+    .replace(/>=/g, " greater than or equal to ")
+    .replace(/<=/g, " less than or equal to ")
+    .replace(/>/g, " greater than ")
+    .replace(/</g, " less than ")
+    .replace(/=/g, " equals ")
+    .replace(/&/g, " and ")
+    .replace(/\|/g, " or ")
+    .replace(/\*/g, " star ")
+    .replace(/\//g, " slash ")
+    .replace(/\./g, " dot ")
+    .replace(/_/g, " ")
+    .replace(/["'{}\[\]:]/g, " ")
+    .replace(/[()]/g, ", ")
+    .replace(/\n/g, ", ");
+}
+
+const list = document.getElementById("list");
+let run = 0;   // changes on every click, so an old reading cannot continue
+
+function clearMarks() {
+  document.querySelectorAll(".item.on").forEach(el => el.classList.remove("on"));
+}
+
+function stop() {
+  run++;
+  speechSynthesis.cancel();
+  clearMarks();
+}
+
+// Reads block number i, then carries on with the next one.
+function speak(i) {
+  const myRun = run;
+  clearMarks();
+  list.children[i].classList.add("on");
+  list.children[i].scrollIntoView({ block: "nearest" });
+
+  const voice = new SpeechSynthesisUtterance("Number " + (i + 1) + ". " + toSpeech(QUERIES[i]));
+  voice.lang = "en-IN";
+  voice.rate = 0.85;            // 1 is normal speed, smaller is slower
+  voice.onend = () => {
+    if (myRun !== run) return;
+    if (i + 1 < QUERIES.length) speak(i + 1);
+    else clearMarks();
+  };
+  speechSynthesis.speak(voice);
+}
+
+QUERIES.forEach((code, i) => {
+  const item = document.createElement("div");
+  item.className = "item";
+  item.innerHTML = '<div class="no"></div><pre></pre>';
+  item.querySelector(".no").textContent = (i + 1) + ".";
+  item.querySelector("pre").textContent = code;
+  list.appendChild(item);
+});
+
+document.getElementById("all").onclick = () => { stop(); speak(0); };
+document.getElementById("stop").onclick = stop;
+</script>
+</body>
+</html>
