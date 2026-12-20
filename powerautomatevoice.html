@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Automate with Voice</title>
+<style>
+  body{margin:0;background:#fff;color:#1d1f24;font-family:Segoe UI,Arial,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:20px}
+  h1{font-size:22px;margin:0 0 6px}
+  .note{font-size:13px;color:#6b7080;margin:0 0 8px}
+  .bar{position:sticky;top:0;background:#fff;padding:8px 0}
+  button{background:#c9633f;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;font-size:13px}
+  .item{padding:14px 8px;border-radius:8px}
+  .item.on{background:#fdeee7}
+  h2{font-size:16px;margin:0 0 6px}
+  ul{margin:0 0 10px;padding-left:20px;line-height:1.6;font-size:14px}
+  .screen{display:flex;border:1px solid #cfd3db;border-radius:8px;overflow:hidden;background:#fff;font-size:11px}
+  .menu{width:34%;max-width:170px;background:#f4f5f7;padding:6px;border-right:1px solid #cfd3db}
+  .menu div{padding:3px 6px;border-radius:4px}
+  .menu .sel{background:#1a73c7;color:#fff;font-weight:600}
+  .main{flex:1;padding:8px;min-width:0}
+  .row{border:1px solid #e1e4ea;border-radius:4px;padding:5px 7px;margin-bottom:5px}
+  .row.hit{border:2px solid #d9480f;font-weight:600}
+  pre{background:#f4f5f7;border-radius:8px;padding:10px 12px;margin:0;font:13px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+  .flow{display:flex;flex-direction:column;align-items:center;font-size:13px}
+  .flow .row{width:100%;max-width:340px;box-sizing:border-box;text-align:center;margin:0;background:#fff}
+  .arrow{color:#6b7080;line-height:1.4}
+  .shot{display:block;max-width:100%;margin-top:8px;border:1px solid #cfd3db;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Power Automate with Voice</h1>
+  <p class="note">The pictures are simple drawings, not real screenshots. Orange box = thing to look at.</p>
+  <div class="bar">
+    <button id="all">🔊 Listen all</button>
+    <button id="stop">⏹ Stop</button>
+  </div>
+  <div id="list"></div>
+</div>
+
+<script>
+// Menu shown in the drawings.
+const MENU = ["Home", "Create", "Templates", "Learn", "My flows", "Approvals", "Solutions"];
+
+// title, points and code are read by the voice. screen and flow only draw the picture.
+// In screen and flow, a row starting with * gets the orange box.
+const TOPICS = [
+{ title: "What is Power Automate",
+    points: ["Power Automate does repeated work for you.",
+             "Every flow has a trigger, which starts it, and actions, which do the work.",
+             "You build at make.powerautomate.com."],
+    flow: ["*Trigger: something happens", "Action 1", "Action 2"] },
+
+  { title: "Types of flow",
+    points: ["Automated starts when something happens. Instant starts when you click a button.",
+             "Scheduled starts at a set time.",
+             "Desktop flow clicks and types on your computer."],
+    menu: "Create", screen: ["*Automated cloud flow", "*Instant cloud flow", "*Scheduled cloud flow", "Desktop flow"] },
+
+  { title: "Create your first flow",
+    points: ["Click Create, pick the flow type, give a name and choose the trigger.",
+             "Then click the plus button to add actions."],
+    menu: "Create", screen: ["Flow name: Daily report", "*Trigger: Recurrence", "*+ Add an action", "Save, then Test"] },
+
+  { title: "Prepare the Excel file",
+    points: ["Keep the file in OneDrive or SharePoint.",
+             "Select your data and press Control and T to make it a table. Flows can only read tables here.",
+             "Add a column with a unique value, such as EmpId."],
+    flow: ["Excel data", "*Control + T: make a table", "Save in OneDrive or SharePoint"] },
+
+  { title: "Read data from Excel",
+    points: ["Use the Excel Online Business action, List rows present in a table.",
+             "Pick the location, library, file and table.",
+             "It reads only 256 rows by default. Turn on Pagination in the action settings to read more."],
+    flow: ["Trigger", "*List rows present in a table", "Apply to each row", "Use the columns"] },
+
+  { title: "Make changes in Excel",
+    points: ["Add a row into a table adds new data.",
+             "Update a row and Delete a row need a key column and a key value.",
+             "Get a row reads one row by its key."],
+    code: `Action:      Update a row
+Key Column:  EmpId
+Key Value:   101
+Salary:      60000`,
+    flow: ["Find the row by EmpId", "*Update a row", "Excel table is changed"] },
+
+  { title: "Read a SharePoint list",
+    points: ["Use Get items. Pick the site and the list.",
+             "Filter Query brings only the rows you need.",
+             "eq means equals, gt means greater than."],
+    code: `Filter Query: Department eq 'IT'
+
+Filter Query: Salary gt 50000
+
+Top Count: 100`,
+    flow: ["Trigger", "*Get items", "Apply to each item"] },
+
+  { title: "Make changes in a SharePoint list",
+    points: ["Create item adds a row. Update item changes it. Delete item removes it.",
+             "Update and delete need the item ID."],
+    flow: ["Get items", "*Update item, using ID", "List is changed"] },
+
+  { title: "Start when a list changes",
+    points: ["Use the trigger, When an item is created or modified.",
+             "If the same flow updates the same item, it can run again and again. Add a trigger condition to stop this."],
+    code: `Trigger condition:
+@not(equals(triggerOutputs()?['body/Status/Value'], 'Done'))`,
+    flow: ["Item added or changed", "*Check: Status is not Done", "Do the work", "Set Status to Done"] },
+
+  { title: "Condition and loop",
+    points: ["Condition is like if and else.",
+             "Apply to each is like a for loop."],
+    code: `Condition: Salary is greater than 50000
+  If yes: send email
+  If no:  do nothing`,
+    flow: ["For each row", "*Condition", "Yes: act. No: skip"] },
+
+  { title: "Common expressions",
+    points: ["An expression is a small formula inside a flow."],
+    code: `items('Apply_to_each')?['Name']
+
+length(outputs('Get_items')?['body/value'])
+
+first(outputs('Get_items')?['body/value'])?['ID']
+
+formatDateTime(utcNow(), 'yyyy-MM-dd')` },
+
+  { title: "Excel to SharePoint: add or update",
+    points: ["Read the Excel rows. For each row, search the list with the unique id.",
+             "If nothing is found, create the item. Else update it."],
+    code: `Get items, Filter Query:
+EmpId eq '@{items('Apply_to_each')?['EmpId']}'
+
+Condition:
+length(outputs('Get_items')?['body/value']) is equal to 0`,
+    flow: ["List rows present in a table", "Apply to each row", "Get items with same EmpId", "*Found nothing?", "Yes: Create item. No: Update item"] },
+
+  { title: "SharePoint to Excel report",
+    points: ["Every morning, read the list and add the rows to an Excel table.",
+             "Then email the file link."],
+    flow: ["Recurrence: every day", "Get items", "*Add a row into a table, for each item", "Send an email"] },
+
+  { title: "Send email and approval",
+    points: ["Send an email V2 sends a mail.",
+             "Start and wait for an approval pauses the flow until someone says yes or no."],
+    flow: ["New request in the list", "*Start and wait for an approval", "If approved: update item", "Send an email"] },
+
+  { title: "Errors and run history",
+    points: ["Open the flow to see the 28 day run history.",
+             "Click a failed run to see the red step and its message.",
+             "Use Configure run after, so that an email goes out when a step fails."],
+    flow: ["Scope: Try, main actions", "*Run after: failed", "Scope: Catch, send email"] },
+
+  { title: "Dates from Excel",
+    points: ["Excel dates can come as numbers like 45000.",
+             "In the Excel action, open advanced options and set DateTime Format to ISO 8601."] }
+];
+
+const list = document.getElementById("list");
+let run = 0;   // changes on every click, so an old reading cannot continue
+
+function add(parent, tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text) el.textContent = text;
+  parent.appendChild(el);
+  return el;
+}
+
+TOPICS.forEach((topic, i) => {
+  const item = add(list, "div", "item");
+  add(item, "h2", "", (i + 1) + ". " + topic.title);
+
+  const ul = add(item, "ul");
+  topic.points.forEach(point => add(ul, "li", "", point));
+
+  if (topic.code) add(item, "pre", "", topic.code);
+
+  if (topic.screen) {
+  const screen = add(item, "div", "screen");
+  const menu = add(screen, "div", "menu");
+  MENU.forEach(name => add(menu, "div", name === topic.menu ? "sel" : "", name));
+  const main = add(screen, "div", "main");
+  topic.screen.forEach(row => {
+    const hit = row.startsWith("*");
+    add(main, "div", hit ? "row hit" : "row", hit ? row.slice(1) : row);
+  });
+  }
+
+  if (topic.flow) {
+    const flow = add(item, "div", "flow");
+    topic.flow.forEach((step, n) => {
+      if (n) add(flow, "div", "arrow", "↓");
+      const hit = step.startsWith("*");
+      add(flow, "div", hit ? "row hit" : "row", hit ? step.slice(1) : step);
+    });
+  }
+
+  // Your own screenshot: save it as powerautomate_images/1.png, 2.png and so on.
+  const shot = add(item, "img", "shot");
+  shot.alt = "Screenshot " + (i + 1);
+  shot.onerror = () => shot.remove();
+  shot.src = "powerautomate_images/" + (i + 1) + ".png";
+});
+
+function toSpeech(code) {
+  return code
+    .toLowerCase()
+    .replace(/--/g, " comment, ")
+    .replace(/=>|->/g, " arrow ")
+    .replace(/::/g, " as type ")
+    .replace(/:/g, " colon ")
+    .replace(/=/g, " equals ")
+    .replace(/\*/g, " star ")
+    .replace(/\//g, " slash ")
+    .replace(/@/g, " at ")
+    .replace(/\./g, " dot ")
+    .replace(/_/g, " ")
+    .replace(/['"<>]/g, " ")
+    .replace(/[()]/g, ", ")
+    .replace(/\n/g, ", ");
+}
+
+function clearMarks() {
+  document.querySelectorAll(".item.on").forEach(el => el.classList.remove("on"));
+}
+
+function stop() {
+  run++;
+  speechSynthesis.cancel();
+  clearMarks();
+}
+
+// Reads topic number i, then carries on with the next one.
+function speak(i) {
+  const myRun = run;
+  clearMarks();
+  list.children[i].classList.add("on");
+  list.children[i].scrollIntoView({ block: "start" });
+
+  const topic = TOPICS[i];
+  const voice = new SpeechSynthesisUtterance(
+    "Number " + (i + 1) + ". " + topic.title + ". " + topic.points.join(" ") + (topic.code ? " The code is. " + toSpeech(topic.code) : ""));
+  voice.lang = "en-IN";
+  voice.rate = 0.85;            // 1 is normal speed, smaller is slower
+  voice.onend = () => {
+    if (myRun !== run) return;
+    if (i + 1 < TOPICS.length) speak(i + 1);
+    else clearMarks();
+  };
+  speechSynthesis.speak(voice);
+}
+
+// The buttons stay on top, so leave room for them when scrolling.
+document.querySelectorAll(".item").forEach(el => el.style.scrollMarginTop = "55px");
+
+document.getElementById("all").onclick = () => { stop(); speak(0); };
+document.getElementById("stop").onclick = stop;
+</script>
+</body>
+</html>
